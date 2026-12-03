@@ -1,0 +1,99 @@
+/* Geometry adaptation from SMT-Ratio-B2B-Design; Business Hub colors stay local. */
+:root {
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 20px;
+  --ds-space-6: 24px;
+  --ds-control-md: 40px;
+  --ds-radius-control: 8px;
+  --ds-radius-card: 12px;
+  --ds-radius-page: 16px;
+}
+
+body { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.45; }
+.page { width: min(1680px, calc(100vw - 32px)); margin: var(--ds-space-4) auto; }
+.header { min-height: 64px; padding: var(--ds-space-3) var(--ds-space-4); border-radius: var(--ds-radius-page); gap: var(--ds-space-4); }
+.logo { font-size: 14px; letter-spacing: .04em; }
+.nav { gap: var(--ds-space-1); }
+.nav button, .btn { min-height: var(--ds-control-md); padding: 0 var(--ds-space-3); border-radius: var(--ds-radius-control); font-size: 13px; font-weight: 500; }
+button, input, select, textarea { border-radius: var(--ds-radius-control); }
+input, select, textarea { min-height: var(--ds-control-md); }
+.content { padding: var(--ds-space-6) var(--ds-space-2); }
+.view-head { margin-bottom: var(--ds-space-5); }
+.view-head h1, .hero h1 { font-size: 20px; line-height: 1.25; font-weight: 600; }
+.section-title { font-size: 14px; font-weight: 600; margin-bottom: var(--ds-space-4); }
+.hero { margin-top: var(--ds-space-4); padding: var(--ds-space-6); border-radius: var(--ds-radius-page); }
+.cards { gap: var(--ds-space-3); }
+.card { min-height: 132px; padding: var(--ds-space-4); border-radius: var(--ds-radius-card); }
+.card .icon { width: 32px; height: 32px; margin-bottom: var(--ds-space-3); border-radius: var(--ds-radius-control); }
+.card h3 { margin-bottom: var(--ds-space-2); font-size: 14px; font-weight: 600; }
+.workspace, .bottom, .table { border-radius: var(--ds-radius-card); }
+.workspace { gap: 0; margin-top: var(--ds-space-6); }
+.workspace > div, .bottom > div { padding: var(--ds-space-4); }
+.panel-title { padding-bottom: var(--ds-space-2); margin-bottom: var(--ds-space-3); font-size: 12px; font-weight: 600; }
+.flow-node, .uc-row, .link-row { padding: var(--ds-space-3); margin: var(--ds-space-2) 0; border-radius: var(--ds-radius-control); }
+.table-row { min-height: var(--ds-control-md); padding: var(--ds-space-3) var(--ds-space-4); font-size: 13px; }
+.table-head { font-size: 12px; font-weight: 600; }
+.hub-drawer { border-radius: var(--ds-radius-card); }
+.hub-drawer__header { padding: var(--ds-space-4); }
+.hub-drawer__body { padding: 0 var(--ds-space-4) var(--ds-space-4); }
+.hub-drawer__actions { padding: var(--ds-space-3) var(--ds-space-4); }
+.hub-drawer__actions > * { min-height: var(--ds-control-md); }
+
+/* Use Case layout is owned by css/use-case.css */
+
+/* Prototype context panel. */
+.context-panel { padding: 0; background: #fff; color: #1b2433; }
+.context-panel > h2 { padding: 28px 28px 20px; border: 0; border-bottom: 0; border-radius: 0; font-size: 22px; letter-spacing: .04em; color: #5b6880; text-transform: uppercase; }
+.context-panel > #prototype-uc, .context-panel > #prototype-comments { padding: 0 28px 24px; border: 0; background: #fff; }
+.context-panel > #prototype-comments { padding-top: 22px; border-top: 1px solid #e3e7ef; }
+.proto-section-head { gap: 8px; margin: 0 0 14px; min-height: 44px; }
+.proto-section-head h3 { font-size: 20px!important; font-weight: 700; color: #1b2433; }
+.proto-count { min-width: 30px; padding: 5px 10px; border-radius: 999px; background: #eef0f6; color: #4a5468; font-size: 14px; text-align: center; }
+.proto-add { min-height: 42px; padding: 0 16px; border: 0; border-radius: 12px; background: #eef0ff; color: #5145d8; font-size: 16px; font-weight: 700; }
+.proto-add-icon { width: auto; min-width: 0; height: 42px; border-radius: 12px!important; font-size: 16px; }
+.proto-row { margin: 8px 0; }
+.proto-row > button:first-child { min-height: 60px; padding: 0 20px; gap: 16px; border: 2px solid #e0e5ee; border-radius: 16px; }
+.proto-uc-badge { padding: 8px 12px; border-radius: 999px; background: #eef0ff; color: #4f46d8; font-size: 16px; font-weight: 700; }
+.proto-uc-name { font-size: 17px; font-weight: 500; }
+.proto-more { min-height: 58px; margin-top: 10px; border: 2px dashed #b9c4d8; border-radius: 16px; color: #4f46d8; font-size: 16px; justify-content: center; }
+.proto-more::before, .proto-more::after { display: none; }
+.proto-comment-search { width: 100%; min-height: 52px; box-sizing: border-box; margin: 2px 0 14px; padding: 0 16px; border: 2px solid #cbd5e4; border-radius: 14px; background: #fff; color: #1b2433; font-size: 16px; }
+.proto-comments-list { display: grid; gap: 8px; }
+.proto-comment { min-height: 70px; margin: 0; padding: 0 10px 0 12px; border: 2px solid #e0e5ee; border-radius: 16px; background: #fff; }
+.proto-comment summary { min-height: 68px; padding-right: 180px; gap: 14px; font-size: 17px; font-weight: 600; }
+.proto-comment summary::before { width: 36px; height: 36px; border-radius: 50%; background: #eef0ff; color: #4f46d8; font-size: 15px; }
+.proto-comment[open] { border-color: #5145e8; background: #f7f6ff; }
+.proto-comment-actions { top: 14px; right: 10px; gap: 5px; }
+.proto-comment-actions button { min-height: 42px; padding: 0 12px; border: 2px solid #cbd5e4; border-radius: 12px; background: #fff; color: #1b2433; font-size: 14px; font-weight: 600; }
+.proto-comment-actions button:last-child { color: #b42318; }
+.proto-comment p { padding-left: 50px; font-size: 14px; }
+.proto-comments-scroll { padding-right: 0; }
+
+@media (max-width: 900px) {
+  .page { width: calc(100vw - 20px); margin: 10px auto; }
+  .content { padding: var(--ds-space-5) var(--ds-space-1); }
+}
+
+/* IA header and filter bar; table styling remains owned by ia.css. */
+#ia > .view-head { display: flex; align-items: center; min-height: 104px; padding: 24px 40px; border-radius: 16px; }
+#ia > .view-head h1 { font-size: 28px; }
+.ia-head-actions { display: flex; align-items: center; gap: 12px; margin-left: auto; }
+.ia-head-actions .ia-excel-btn, .ia-head-actions .ia-add-module { width: auto; min-width: 150px; min-height: 48px; padding: 0 24px!important; border: 1px solid #cbd5e4!important; border-radius: 12px!important; background: #fff!important; color: #1f293b!important; font-size: 16px; font-weight: 700; }
+.ia-head-actions .ia-add-module { min-width: 150px; border-color: #5145d8!important; background: #5145d8!important; color: #fff!important; }
+.ia-toolbar { padding: 18px 40px 22px; border: 0; border-radius: 0; box-shadow: none; background: #fff; }
+.ia-toolbar-top { gap: 12px; }
+.ia-toolbar-bottom { margin-top: 0; }
+.ia-toolbar-bottom input { min-height: 56px; padding: 0 24px; border: 2px solid #cbd5e4; border-radius: 14px; font-size: 16px; }
+.ia-filter-button, .ia-toolbar-top select, .ia-toolbar-top .ia-btn { min-height: 52px; padding: 0 20px; border: 1px solid #cbd5e4; border-radius: 12px; background: #fff; color: #354156; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.ia-filter-button.active { border-color: #5145d8; background: #f0efff; color: #5145d8; }
+.ia-toolbar-top .ia-counts { font-size: 13px; color: #667085; }
+@media (max-width: 900px) {
+  #ia > .view-head { min-height: 0; padding: 18px 20px; }
+  .ia-head-actions { flex-wrap: wrap; }
+  .ia-head-actions .ia-excel-btn, .ia-head-actions .ia-add-module { min-width: 0; padding: 0 14px!important; }
+  .ia-toolbar { padding: 14px 20px; }
+  .ia-toolbar-top { flex-wrap: wrap; }
+}

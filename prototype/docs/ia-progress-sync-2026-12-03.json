@@ -1,0 +1,419 @@
+{
+  "generatedAt": "2026-12-03",
+  "source": "/Users/lethihuong/Downloads/AMS B2C B2B.xlsx",
+  "sourceRows": 54,
+  "iaRows": 54,
+  "mappedFunctions": 50,
+  "mappedRows": [
+    {
+      "sourceRow": 3,
+      "function": "Đăng nhập hệ thống",
+      "mappedTo": "Đăng nhập hệ thống",
+      "functionId": "IA-dang-nhap-he-thong",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 4,
+      "function": "Đăng xuất hệ thống",
+      "mappedTo": "Đăng xuất hệ thống",
+      "functionId": "IA-dang-xuat-he-thong",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 5,
+      "function": "Xem thông tin tài khoản",
+      "mappedTo": "Xem thông tin tài khoản",
+      "functionId": "IA-xem-thong-tin-tai-khoan",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 6,
+      "function": "Đổi mật khẩu",
+      "mappedTo": "Đổi mật khẩu",
+      "functionId": "IA-doi-mat-khau",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 7,
+      "function": "Đổi ngôn ngữ giao diện",
+      "mappedTo": "Đổi ngôn ngữ giao diện",
+      "functionId": "IA-doi-ngon-ngu-giao-dien",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 8,
+      "function": "Xem danh sách vụ việc",
+      "mappedTo": "Xem danh sách vụ việc",
+      "functionId": "IA-xem-danh-sach-vu-viec",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 9,
+      "function": "Tìm kiếm và lọc vụ việc",
+      "mappedTo": "Tìm kiếm và lọc vụ việc",
+      "functionId": "IA-tim-kiem-va-loc-vu-viec",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 10,
+      "function": "Xem tổng quan vụ việc",
+      "mappedTo": "Xem tổng quan vụ việc",
+      "functionId": "IA-xem-tong-quan-vu-viec",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 11,
+      "function": "Nhập thông tin vụ việc mới",
+      "mappedTo": "Nhập thông tin vụ việc mới",
+      "functionId": "IA-nhap-thong-tin-vu-viec-moi",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 12,
+      "function": "Tải lên video vụ việc",
+      "mappedTo": "Tải lên video vụ việc",
+      "functionId": "IA-tai-len-video-vu-viec",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 13,
+      "function": "Xem tóm tắt diễn biến từ AI",
+      "mappedTo": "Xem, sửa tóm tắt ban đầu và gửi phân tích",
+      "functionId": "IA-xem-sua-tom-tat-ban-dau-va-gui-phan-tich",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 14,
+      "function": "Xác nhận và gửi phân tích",
+      "mappedTo": "Xem, sửa tóm tắt ban đầu và gửi phân tích",
+      "functionId": "IA-xem-sua-tom-tat-ban-dau-va-gui-phan-tich",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 15,
+      "function": "Cập nhật thông tin vụ việc",
+      "mappedTo": "Cập nhật thông tin vụ việc",
+      "functionId": "IA-cap-nhat-thong-tin-vu-viec",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 16,
+      "function": "Thêm hoặc thay đổi video",
+      "mappedTo": "Thêm hoặc thay đổi video",
+      "functionId": "IA-them-hoac-thay-doi-video",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 17,
+      "function": "Đóng và mở lại vụ việc",
+      "mappedTo": "Đóng và mở lại vụ việc",
+      "functionId": "IA-dong-va-mo-lai-vu-viec",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 18,
+      "function": "Lưu trữ và khôi phục vụ việc",
+      "mappedTo": "Lưu trữ và khôi phục vụ việc",
+      "functionId": "IA-luu-tru-va-khoi-phuc-vu-viec",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 19,
+      "function": "Xem kho lưu trữ vụ việc",
+      "mappedTo": "Xem kho lưu trữ vụ việc",
+      "functionId": "IA-xem-kho-luu-tru-vu-viec",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 20,
+      "function": "Xem nhật ký hoạt động",
+      "mappedTo": "Xem nhật ký hoạt động",
+      "functionId": "IA-xem-nhat-ky-hoat-dong",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 21,
+      "function": "AI phân tích video tai nạn",
+      "mappedTo": "AI phân tích video tai nạn",
+      "functionId": "IA-ai-phan-tich-video-tai-nan",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 22,
+      "function": "Xem danh sách tình huống AI gợi ý",
+      "mappedTo": "Xem danh sách tình huống AI gợi ý",
+      "functionId": "IA-xem-danh-sach-tinh-huong-ai-goi-y",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 23,
+      "function": "Xem chi tiết tình huống đề xuất",
+      "mappedTo": "Xem chi tiết tình huống đề xuất",
+      "functionId": "IA-xem-chi-tiet-tinh-huong-de-xuat",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 24,
+      "function": "Xem giải thích lập luận của AI",
+      "mappedTo": "Xem giải thích lập luận của AI",
+      "functionId": "IA-xem-giai-thich-lap-luan-cua-ai",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 25,
+      "function": "Xem điều kiện áp dụng tình huống",
+      "mappedTo": "Xem chi tiết tình huống đề xuất",
+      "functionId": "IA-xem-chi-tiet-tinh-huong-de-xuat",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 26,
+      "function": "So sánh các tình huống đề xuất",
+      "mappedTo": "So sánh các tình huống đề xuất",
+      "functionId": "IA-so-sanh-cac-tinh-huong-de-xuat",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 27,
+      "function": "Xác nhận chọn tình huống",
+      "mappedTo": "Xác nhận chọn tình huống",
+      "functionId": "IA-xac-nhan-chon-tinh-huong",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 28,
+      "function": "Tìm và chọn tình huống thủ công",
+      "mappedTo": "Tìm và chọn tình huống thủ công",
+      "functionId": "IA-tim-va-chon-tinh-huong-thu-cong",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 29,
+      "function": "Xem tài liệu gốc KNIA",
+      "mappedTo": "Xem tài liệu gốc KNIA",
+      "functionId": "IA-xem-tai-lieu-goc-knia",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 30,
+      "function": "Bổ sung thông tin bối cảnh cho AI",
+      "mappedTo": "Bổ sung thông tin bối cảnh cho AI",
+      "functionId": "IA-bo-sung-thong-tin-boi-canh-cho-ai",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 31,
+      "function": "Chạy lại phân tích AI",
+      "mappedTo": "Chạy lại phân tích AI",
+      "functionId": "IA-chay-lai-phan-tich-ai",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 32,
+      "function": "Hỏi đáp với AI theo vụ việc",
+      "mappedTo": "Hỏi đáp với AI theo vụ việc",
+      "functionId": "IA-hoi-dap-voi-ai-theo-vu-viec",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 33,
+      "function": "Gửi hoặc thay video trong AI Chat",
+      "mappedTo": "Gửi hoặc thay video trong AI Chat",
+      "functionId": "IA-gui-hoac-thay-video-trong-ai-chat",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 34,
+      "function": "Xem lịch sử hội thoại AI Chat",
+      "mappedTo": "Xem lịch sử hội thoại AI Chat",
+      "functionId": "IA-xem-lich-su-hoi-thoai-ai-chat",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 35,
+      "function": "Xem đồng thời các nguồn video",
+      "mappedTo": "Xem đồng thời các nguồn video",
+      "functionId": "IA-xem-dong-thoi-cac-nguon-video",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 36,
+      "function": "Xem danh sách bằng chứng cốt lõi",
+      "mappedTo": "Xem danh sách bằng chứng cốt lõi",
+      "functionId": "IA-xem-danh-sach-bang-chung-cot-loi",
+      "status": "Đã hoàn thành"
+    },
+    {
+      "sourceRow": 37,
+      "function": "Đối chiếu bằng chứng trên video",
+      "mappedTo": "Xem đồng thời các nguồn video",
+      "functionId": "IA-xem-dong-thoi-cac-nguon-video",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 38,
+      "function": "Chọn hoặc loại trừ bằng chứng",
+      "mappedTo": "Chọn hoặc loại trừ bằng chứng",
+      "functionId": "IA-chon-hoac-loai-tru-bang-chung",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 39,
+      "function": "Thêm bằng chứng thủ công",
+      "mappedTo": "Thêm bằng chứng thủ công",
+      "functionId": "IA-them-bang-chung-thu-cong",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 41,
+      "function": "Phân tích lại bằng chứng",
+      "mappedTo": "Phân tích lại bằng chứng",
+      "functionId": "IA-phan-tich-lai-bang-chung",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 42,
+      "function": "Xem quyết định tranh chấp tham khảo",
+      "mappedTo": "Xem quyết định tranh chấp tham khảo",
+      "functionId": "IA-xem-quyet-dinh-tranh-chap-tham-khao",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 43,
+      "function": "Xem án lệ tham khảo",
+      "mappedTo": "Xem án lệ tham khảo",
+      "functionId": "IA-xem-an-le-tham-khao",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 44,
+      "function": "Xem và chốt yếu tố điều chỉnh",
+      "mappedTo": "Xem và chốt yếu tố điều chỉnh",
+      "functionId": "IA-xem-va-chot-yeu-to-dieu-chinh",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 45,
+      "function": "Thêm yếu tố điều chỉnh thủ công",
+      "mappedTo": "Thêm yếu tố điều chỉnh thủ công",
+      "functionId": "IA-them-yeu-to-dieu-chinh-thu-cong",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 46,
+      "function": "Đánh giá lại yếu tố điều chỉnh",
+      "mappedTo": "Đánh giá lại yếu tố điều chỉnh",
+      "functionId": "IA-danh-gia-lai-yeu-to-dieu-chinh",
+      "status": "Đang làm"
+    },
+    {
+      "sourceRow": 47,
+      "function": "Xác nhận tỷ lệ lỗi cuối cùng",
+      "mappedTo": "Xác nhận tỷ lệ lỗi cuối cùng",
+      "functionId": "IA-xac-nhan-ty-le-loi-cuoi-cung",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 48,
+      "function": "Tạo báo cáo nội bộ",
+      "mappedTo": "Tạo báo cáo nội bộ",
+      "functionId": "IA-tao-bao-cao-noi-bo",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 49,
+      "function": "Lưu phiên bản báo cáo mới",
+      "mappedTo": "Lưu phiên bản báo cáo mới",
+      "functionId": "IA-luu-phien-ban-bao-cao-moi",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 50,
+      "function": "Tải báo cáo PDF",
+      "mappedTo": "Tải báo cáo PDF",
+      "functionId": "IA-tai-bao-cao-pdf",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 51,
+      "function": "Soạn và gửi thông báo khách hàng",
+      "mappedTo": "Soạn và gửi thông báo khách hàng",
+      "functionId": "IA-soan-va-gui-thong-bao-khach-hang",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 52,
+      "function": "Xem lịch sử báo cáo và thông báo",
+      "mappedTo": "Xem lịch sử báo cáo và thông báo",
+      "functionId": "IA-xem-lich-su-bao-cao-va-thong-bao",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 53,
+      "function": "Xem lịch sử các lần AI phân tích",
+      "mappedTo": "Xem lịch sử các lần AI phân tích",
+      "functionId": "IA-xem-lich-su-cac-lan-ai-phan-tich",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 54,
+      "function": "Thống kê độ chính xác của AI",
+      "mappedTo": "Thống kê độ chính xác của AI",
+      "functionId": "IA-thong-ke-do-chinh-xac-cua-ai",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 55,
+      "function": "Cấu hình quy tắc phân tích AI",
+      "mappedTo": "Cấu hình quy tắc phân tích AI",
+      "functionId": "IA-cau-hinh-quy-tac-phan-tich-ai",
+      "status": "Chưa làm"
+    },
+    {
+      "sourceRow": 56,
+      "function": "Đối chiếu đề xuất AI và kết quả chốt",
+      "mappedTo": "Đối chiếu đề xuất AI và kết quả chốt",
+      "functionId": "IA-doi-chieu-de-xuat-ai-va-ket-qua-chot",
+      "status": "Chưa làm"
+    }
+  ],
+  "ambiguous": [
+    {
+      "functionId": "IA-xem-sua-tom-tat-ban-dau-va-gui-phan-tich",
+      "sourceRows": [
+        13,
+        14
+      ],
+      "reason": "Nhiều dòng B2B cùng map vào một chức năng IA; đã gộp ghi chú tiến độ."
+    },
+    {
+      "functionId": "IA-xem-chi-tiet-tinh-huong-de-xuat",
+      "sourceRows": [
+        23,
+        25
+      ],
+      "reason": "Nhiều dòng B2B cùng map vào một chức năng IA; đã gộp ghi chú tiến độ."
+    },
+    {
+      "functionId": "IA-xem-dong-thoi-cac-nguon-video",
+      "sourceRows": [
+        35,
+        37
+      ],
+      "reason": "Nhiều dòng B2B cùng map vào một chức năng IA; đã gộp ghi chú tiến độ."
+    }
+  ],
+  "unmapped": [
+    {
+      "sourceRow": 40,
+      "function": "Đánh dấu ảnh chụp mốc thời gian",
+      "reason": "Không có chức năng IA tương ứng"
+    }
+  ],
+  "moduleProgress": {
+    "Tài khoản và truy cập": 0.95,
+    "Quản lý vụ việc": 0.75,
+    "Phân tích và xử lý vụ việc": 0,
+    "Theo dõi và chất lượng": 0.05
+  }
+}

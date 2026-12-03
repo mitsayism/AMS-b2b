@@ -1,0 +1,82 @@
+[
+  {
+    "screen": "prototype",
+    "anchorRoot": "prototype",
+    "path": "div:nth-of-type(2) > div:nth-of-type(1)",
+    "region": null,
+    "id": "mwx1izvxtkp1",
+    "title": "DIV",
+    "text": "https://github.com/bang-creator/SMT-Ratio-B2B-Design đây mới là repo của prototype mới,",
+    "createdAt": "2026-11-26T04:16:34.605Z"
+  },
+  {
+    "screen": "flow",
+    "anchorRoot": "flow",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1)",
+    "region": null,
+    "id": "mwx1lythvz1r",
+    "title": "Liên kết nghiệp vụ4. Thương lượng (Tỷ lệ lỗi cuối) · node-m-5Use case×",
+    "text": "các thanh use case bỏ cái icon mũi tên bé, tên uc để 1 dòng, nếu mà dài quá thì ghi chấm chấm chấm,",
+    "createdAt": "2026-11-26T04:18:53.189Z"
+  },
+  {
+    "screen": "flow",
+    "anchorRoot": "flow",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1)",
+    "region": null,
+    "id": "mwx1mbcrjy2a",
+    "title": "Liên kết nghiệp vụ4. Thương lượng (Tỷ lệ lỗi cuối) · node-m-5Use case×",
+    "text": "các thanh màn hình bỏ icon mũi tên, tên màn hình chỉ cần để tên màn",
+    "createdAt": "2026-11-26T04:19:09.435Z"
+  },
+  {
+    "screen": "usecase",
+    "anchorRoot": "usecase",
+    "path": "div:nth-of-type(2) > article:nth-of-type(1)",
+    "region": null,
+    "id": "mwx1p3tb6bly",
+    "title": "UC-05 · Chạy AI phân tích videoSửa use caseMục tiêuTạo mô tả sự kiện,",
+    "text": "cho phép scroll từ phần mục tiêu trở xuống, tên của UC và nút sửa thì cố định , khi vào chế độ sửa thì cái layout vẫn như hiện tại chỉ là hiển thị border thể hiện user có thể ấn vào đó để sửa, nút lưu và xoá để gần nút sửa,",
+    "createdAt": "2026-11-26T04:21:19.631Z"
+  },
+  {
+    "screen": "usecase",
+    "anchorRoot": "usecase",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1)",
+    "region": null,
+    "id": "mwx1qxxycivc",
+    "title": "+ Thư mục+ Use caseTài khoản và truy cậpUC-22 · Đăng nhập và quản lý t",
+    "text": "button thêm thư mục giữ nguyên và cho dài ra, button + use case thay bằng hover vào dòng danh giới ngay dưới 1 use case thì hiển thị nút + ấn vào để thêm 1 uc mới, mã tự sinh có tên thì là mình có thể sửa thôi",
+    "createdAt": "2026-11-26T04:22:45.334Z"
+  },
+  {
+    "screen": "usecase",
+    "anchorRoot": "usecase",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1)",
+    "region": null,
+    "id": "mwx1s1gt8t4r",
+    "title": "+ Thư mục+ Use caseTài khoản và truy cậpUC-22 · Đăng nhập và quản lý t",
+    "text": "các thư mục có thể mở rộng và thu nhỏ, cho dài nhất 15 uc, dài hơn thì scroll , tên uc cho 1 dòng dài hơn thì ...",
+    "createdAt": "2026-11-26T04:23:36.557Z"
+  },
+  {
+    "screen": "prototype",
+    "anchorRoot": "prototype",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+    "region": null,
+    "id": "mwx1t3u3snf5",
+    "title": "+1 use case",
+    "text": "mình muốn nó ko phải 1 button mà là 1 cái line mà ở giữa có 1 số ghi +n ý, ấn vào thì cái dòng đó dài xuống dưới và thay +n bằng thu nhỏ",
+    "createdAt": "2026-11-26T04:24:26.283Z"
+  },
+  {
+    "screen": "prototype",
+    "anchorRoot": "prototype",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1) > div:nth-of-type(2)",
+    "region": null,
+    "id": "mwx1wa45z8yl",
+    "title": "Business commentsXem keyframe bằng chứngMở rộng bằng chứng để xem đầy",
+    "text": "button sửa vào xoá nằm cùng 1 hàng cạnh comment, và ấn vào sửa thì hiển thị cái border thể hiện có thể ấn vào để sửa. mấy thanh comment thì thành các thanh có border và có số thứ tự comment, ấn vào thì hiển thị comment ở trên hình nữa.",
+    "createdAt": "2026-11-26T04:26:54.389Z"
+  }
+]

@@ -1,0 +1,36 @@
+{
+  "createdAt": "2026-11-27T03:57:19.438013+00:00",
+  "dbPath": "/Users/lethihuong/Documents/AMS/business-hub-mockup/data/business-hub.sqlite3",
+  "state": [
+    {
+      "key": "business-comments",
+      "jsonType": "list",
+      "bytes": 13186,
+      "sha256": "7e9d796fce9c76126ef0a9f5aec35e4a73d08eb836ed0550b5189e8d98620734"
+    },
+    {
+      "key": "business-comments-migration",
+      "jsonType": "bool",
+      "bytes": 4,
+      "sha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b"
+    },
+    {
+      "key": "folders",
+      "jsonType": "dict",
+      "bytes": 573,
+      "sha256": "ddcc3c3574303f049b4dc9c5290514ff968b3710cc1aa6b4de51773328201a31"
+    },
+    {
+      "key": "ia",
+      "jsonType": "list",
+      "bytes": 5344,
+      "sha256": "62e9be7dbb4e023d76344d7ad851791a85f6a79f0a3fb80026fc184d802e7e8c"
+    },
+    {
+      "key": "usecases",
+      "jsonType": "dict",
+      "bytes": 1431,
+      "sha256": "4f9604ee0c8889c72085f679fc364a76ce7a3226532eca252141ef1dd1f0a274"
+    }
+  ]
+}

@@ -1,0 +1,6711 @@
+{
+  "flows": {
+    "flow-root-1794455460287": {
+      "id": "flow-root-1794455460287",
+      "name": "Quy trình AS-IS",
+      "nameLocked": false,
+      "lanes": [
+        {
+          "id": "lane-1794479850743-260-928",
+          "name": "Bên mình",
+          "color": "#ecfeff",
+          "order": 0
+        },
+        {
+          "id": "lane-1794479850743-261-712",
+          "name": "Bên thứ ba hoặc việc chung",
+          "color": "#f8fafc",
+          "order": 1
+        },
+        {
+          "id": "lane-1794479850743-262-166",
+          "name": "Bên đối phương",
+          "color": "#fff7ed",
+          "order": 2
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794479850743-263-181",
+          "type": "start",
+          "label": "Xảy ra tai nạn\nKhách hàng A và B",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 162,
+          "y": 83,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-264-362",
+          "type": "task",
+          "label": "Báo bảo hiểm\nKhách hàng A",
+          "laneId": "lane-1794479850743-260-928",
+          "x": 98,
+          "y": 182,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-265-914",
+          "type": "task",
+          "label": "Lập biên bản\nCảnh sát (nếu cần)",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 148,
+          "y": 182,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-266-213",
+          "type": "task",
+          "label": "Báo bảo hiểm\nKhách hàng B",
+          "laneId": "lane-1794479850743-262-166",
+          "x": 98,
+          "y": 182,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-267-561",
+          "type": "task",
+          "label": "Tiếp nhận, cử nhân viên\nBảo hiểm A",
+          "laneId": "lane-1794479850743-260-928",
+          "x": 98,
+          "y": 282,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-268-151",
+          "type": "task",
+          "label": "Tiếp nhận, cử nhân viên\nBảo hiểm B",
+          "laneId": "lane-1794479850743-262-166",
+          "x": 98,
+          "y": 282,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-269-913",
+          "type": "task",
+          "label": "Điều tra, thu thập chứng cứ\nBảo hiểm A và B",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 148,
+          "y": 386,
+          "childFlowId": "flow-1794479850743-259-752"
+        },
+        {
+          "id": "node-1794479850743-270-629",
+          "type": "task",
+          "label": "Giám định thiệt hại xe\nXưởng sửa chữa",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 46,
+          "y": 494,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-271-621",
+          "type": "task",
+          "label": "Chẩn đoán, điều trị\nBệnh viện (nếu bị thương)",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 250,
+          "y": 494,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-272-533",
+          "type": "task",
+          "label": "Đề xuất tỷ lệ lỗi\nBảo hiểm A",
+          "laneId": "lane-1794479850743-260-928",
+          "x": 98,
+          "y": 598,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-273-392",
+          "type": "task",
+          "label": "Đề xuất tỷ lệ lỗi\nBảo hiểm B",
+          "laneId": "lane-1794479850743-262-166",
+          "x": 98,
+          "y": 598,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-274-412",
+          "type": "decision",
+          "label": "Thống nhất tỷ lệ lỗi?\nBảo hiểm A và B",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 154,
+          "y": 722,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-275-612",
+          "type": "task",
+          "label": "Thương lượng bồi thường\nBảo hiểm A và B",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 56,
+          "y": 1152,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-276-179",
+          "type": "task",
+          "label": "Phân xử tỷ lệ lỗi\nHội đồng phân xử (KNIA)",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 148,
+          "y": 873,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-277-263",
+          "type": "task",
+          "label": "Ký xác nhận thỏa thuận\nKhách hàng A và B",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 56,
+          "y": 1256,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-278-596",
+          "type": "decision",
+          "label": "Chấp nhận kết quả?\nBảo hiểm A và B",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 154,
+          "y": 1001,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-279-73",
+          "type": "end",
+          "label": "Chi trả, đóng hồ sơ\nBảo hiểm A và B",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 64,
+          "y": 1367,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-280-250",
+          "type": "task",
+          "label": "Khởi kiện ra tòa\nBên không đồng ý",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 250,
+          "y": 1152,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-281-405",
+          "type": "task",
+          "label": "Xét xử, ra bản án\nTòa án",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 250,
+          "y": 1256,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850743-282-431",
+          "type": "end",
+          "label": "Thi hành án, chi trả\nBảo hiểm bên thua kiện",
+          "laneId": "lane-1794479850743-261-712",
+          "x": 250,
+          "y": 1367,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794479850743-283-859",
+          "source": "node-1794479850743-263-181",
+          "target": "node-1794479850743-264-362",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 170,
+              "y": 107
+            }
+          ],
+          "labelPosition": {
+            "x": 331,
+            "y": 107
+          }
+        },
+        {
+          "id": "edge-1794479850743-284-85",
+          "source": "node-1794479850743-263-181",
+          "target": "node-1794479850743-265-914",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 560,
+            "y": 162
+          }
+        },
+        {
+          "id": "edge-1794479850743-285-641",
+          "source": "node-1794479850743-263-181",
+          "target": "node-1794479850743-266-213",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 960,
+              "y": 107
+            }
+          ],
+          "labelPosition": {
+            "x": 794,
+            "y": 107
+          }
+        },
+        {
+          "id": "edge-1794479850743-286-585",
+          "source": "node-1794479850743-264-362",
+          "target": "node-1794479850743-267-561",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 262
+          }
+        },
+        {
+          "id": "edge-1794479850743-287-728",
+          "source": "node-1794479850743-266-213",
+          "target": "node-1794479850743-268-151",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 960,
+            "y": 262
+          }
+        },
+        {
+          "id": "edge-1794479850743-288-808",
+          "source": "node-1794479850743-267-561",
+          "target": "node-1794479850743-269-913",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": -12,
+          "waypoints": [
+            {
+              "x": 548,
+              "y": 312
+            }
+          ],
+          "labelPosition": {
+            "x": 400,
+            "y": 312
+          }
+        },
+        {
+          "id": "edge-1794479850743-289-193",
+          "source": "node-1794479850743-265-914",
+          "target": "node-1794479850743-269-913",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 560,
+            "y": 312
+          }
+        },
+        {
+          "id": "edge-1794479850743-290-719",
+          "source": "node-1794479850743-268-151",
+          "target": "node-1794479850743-269-913",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 12,
+          "waypoints": [
+            {
+              "x": 572,
+              "y": 312
+            }
+          ],
+          "labelPosition": {
+            "x": 725,
+            "y": 312
+          }
+        },
+        {
+          "id": "edge-1794479850743-291-119",
+          "source": "node-1794479850743-269-913",
+          "target": "node-1794479850743-270-629",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 458,
+              "y": 416
+            }
+          ],
+          "labelPosition": {
+            "x": 458,
+            "y": 455
+          }
+        },
+        {
+          "id": "edge-1794479850743-292-718",
+          "source": "node-1794479850743-269-913",
+          "target": "node-1794479850743-271-621",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 662,
+              "y": 416
+            }
+          ],
+          "labelPosition": {
+            "x": 662,
+            "y": 453
+          }
+        },
+        {
+          "id": "edge-1794479850743-293-922",
+          "source": "node-1794479850743-270-629",
+          "target": "node-1794479850743-272-533",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": -6,
+          "waypoints": [
+            {
+              "x": 164,
+              "y": 524
+            }
+          ],
+          "labelPosition": {
+            "x": 270,
+            "y": 524
+          }
+        },
+        {
+          "id": "edge-1794479850743-294-957",
+          "source": "node-1794479850743-270-629",
+          "target": "node-1794479850743-273-392",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": -6,
+          "waypoints": [
+            {
+              "x": 458,
+              "y": 570
+            },
+            {
+              "x": 954,
+              "y": 570
+            }
+          ],
+          "labelPosition": {
+            "x": 706,
+            "y": 570
+          }
+        },
+        {
+          "id": "edge-1794479850743-295-511",
+          "source": "node-1794479850743-271-621",
+          "target": "node-1794479850743-272-533",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 662,
+              "y": 584
+            },
+            {
+              "x": 176,
+              "y": 584
+            }
+          ],
+          "labelPosition": {
+            "x": 419,
+            "y": 584
+          }
+        },
+        {
+          "id": "edge-1794479850743-296-784",
+          "source": "node-1794479850743-271-621",
+          "target": "node-1794479850743-273-392",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 966,
+              "y": 524
+            }
+          ],
+          "labelPosition": {
+            "x": 855,
+            "y": 524
+          }
+        },
+        {
+          "id": "edge-1794479850743-297-770",
+          "source": "node-1794479850743-272-533",
+          "target": "node-1794479850743-274-412",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": -6,
+          "waypoints": [
+            {
+              "x": 554,
+              "y": 628
+            }
+          ],
+          "labelPosition": {
+            "x": 398,
+            "y": 628
+          }
+        },
+        {
+          "id": "edge-1794479850743-298-537",
+          "source": "node-1794479850743-273-392",
+          "target": "node-1794479850743-274-412",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 566,
+              "y": 628
+            }
+          ],
+          "labelPosition": {
+            "x": 727,
+            "y": 628
+          }
+        },
+        {
+          "id": "edge-1794479850743-299-934",
+          "source": "node-1794479850743-274-412",
+          "target": "node-1794479850743-275-612",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Có",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": -6,
+          "waypoints": [
+            {
+              "x": 554,
+              "y": 847.5
+            },
+            {
+              "x": 450,
+              "y": 847.5
+            },
+            {
+              "x": 450,
+              "y": 1130
+            },
+            {
+              "x": 462,
+              "y": 1130
+            }
+          ],
+          "labelPosition": {
+            "x": 450,
+            "y": 989
+          }
+        },
+        {
+          "id": "edge-1794479850743-300-942",
+          "source": "node-1794479850743-274-412",
+          "target": "node-1794479850743-276-179",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 566,
+              "y": 849
+            },
+            {
+              "x": 560,
+              "y": 849
+            }
+          ],
+          "labelPosition": {
+            "x": 560,
+            "y": 907
+          }
+        },
+        {
+          "id": "edge-1794479850743-301-155",
+          "source": "node-1794479850743-275-612",
+          "target": "node-1794479850743-277-263",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 468,
+            "y": 1236
+          }
+        },
+        {
+          "id": "edge-1794479850743-302-166",
+          "source": "node-1794479850743-277-263",
+          "target": "node-1794479850743-279-73",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 468,
+              "y": 1336
+            },
+            {
+              "x": 462,
+              "y": 1336
+            }
+          ],
+          "labelPosition": {
+            "x": 468,
+            "y": 1374
+          }
+        },
+        {
+          "id": "edge-1794479850743-303-468",
+          "source": "node-1794479850743-276-179",
+          "target": "node-1794479850743-278-596",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 560,
+            "y": 957
+          }
+        },
+        {
+          "id": "edge-1794479850743-304-495",
+          "source": "node-1794479850743-278-596",
+          "target": "node-1794479850743-275-612",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Có",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 554,
+              "y": 1128
+            },
+            {
+              "x": 474,
+              "y": 1128
+            }
+          ],
+          "labelPosition": {
+            "x": 514,
+            "y": 1128
+          }
+        },
+        {
+          "id": "edge-1794479850743-305-886",
+          "source": "node-1794479850743-278-596",
+          "target": "node-1794479850743-280-250",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 566,
+              "y": 1130
+            },
+            {
+              "x": 662,
+              "y": 1130
+            }
+          ],
+          "labelPosition": {
+            "x": 614,
+            "y": 1130
+          }
+        },
+        {
+          "id": "edge-1794479850743-306-283",
+          "source": "node-1794479850743-280-250",
+          "target": "node-1794479850743-281-405",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 662,
+            "y": 1234
+          }
+        },
+        {
+          "id": "edge-1794479850743-307-58",
+          "source": "node-1794479850743-281-405",
+          "target": "node-1794479850743-282-431",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 662,
+              "y": 1336
+            },
+            {
+              "x": 648,
+              "y": 1336
+            }
+          ],
+          "labelPosition": {
+            "x": 662,
+            "y": 1374
+          }
+        }
+      ],
+      "groups": [],
+      "orientation": "vertical",
+      "parentFlowId": null,
+      "source": null,
+      "createdAt": 1794455460287,
+      "updatedAt": 1794537935287
+    },
+    "flow-1794479850743-259-752": {
+      "id": "flow-1794479850743-259-752",
+      "name": "Điều tra, thu thập chứng cứ Bảo hiểm A và B",
+      "nameLocked": true,
+      "lanes": [
+        {
+          "id": "lane-1794479850786-308-746",
+          "name": "Giám định viên bảo hiểm",
+          "color": "#f0f9ff",
+          "order": 0
+        },
+        {
+          "id": "lane-1794479850786-309-503",
+          "name": "Khách hàng",
+          "color": "#ecfeff",
+          "order": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794479850786-310-317",
+          "type": "start",
+          "label": "Tóm tắt vụ việc\nXác định: các bên, diễn biến",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 112,
+          "y": 72,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-311-973",
+          "type": "task",
+          "label": "Đối chiếu bằng chứng\nLời khai, video, ảnh, hiện trường",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 98,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-312-144",
+          "type": "decision",
+          "label": "Đủ bằng chứng chưa?",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 104,
+          "y": 267,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-313-349",
+          "type": "task",
+          "label": "Bổ sung thông tin",
+          "laneId": "lane-1794479850786-309-503",
+          "x": 98,
+          "y": 397,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-314-673",
+          "type": "task",
+          "label": "Xác định lỗi từng bên\nVi phạm, khả năng tránh, đóng góp",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 98,
+          "y": 397,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-315-136",
+          "type": "task",
+          "label": "Tra tình huống tai nạn\nSách tiêu chí → tỷ lệ cơ sở",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 98,
+          "y": 497,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-316-694",
+          "type": "decision",
+          "label": "Có tình tiết đặc biệt?\nTình tiết trong sách tiêu chí",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 104,
+          "y": 629,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-317-359",
+          "type": "task",
+          "label": "Tra yếu tố tăng, giảm\nSách tiêu chí → căn cứ, tỷ lệ",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 98,
+          "y": 785,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-318-385",
+          "type": "task",
+          "label": "Đánh giá mức chắc chắn\nTừng tình tiết xác định được",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 98,
+          "y": 885,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-319-162",
+          "type": "task",
+          "label": "Tra tài liệu tham khảo\nÁn lệ, quyết định tranh chấp",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 98,
+          "y": 985,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-320-976",
+          "type": "task",
+          "label": "Soạn lập luận\nBảo vệ khách, dự đoán phản biện",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 98,
+          "y": 1085,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-321-747",
+          "type": "task",
+          "label": "Lập phương án tỷ lệ\nĐề xuất và phương án thay thế",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 98,
+          "y": 1185,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-322-715",
+          "type": "task",
+          "label": "Đặt mục tiêu thương lượng\nMong muốn, giới hạn, điều kiện",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 98,
+          "y": 1285,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479850786-323-665",
+          "type": "end",
+          "label": "Sang sơ đồ 2: thương lượng",
+          "laneId": "lane-1794479850786-308-746",
+          "x": 112,
+          "y": 1385,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794479850786-324-755",
+          "source": "node-1794479850786-310-317",
+          "target": "node-1794479850786-311-973",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 140
+          }
+        },
+        {
+          "id": "edge-1794479850786-325-403",
+          "source": "node-1794479850786-311-973",
+          "target": "node-1794479850786-312-144",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 240
+          }
+        },
+        {
+          "id": "edge-1794479850786-326-711",
+          "source": "node-1794479850786-312-144",
+          "target": "node-1794479850786-313-349",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 542,
+              "y": 309
+            }
+          ],
+          "labelPosition": {
+            "x": 394,
+            "y": 309
+          }
+        },
+        {
+          "id": "edge-1794479850786-327-421",
+          "source": "node-1794479850786-313-349",
+          "target": "node-1794479850786-311-973",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "right",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 650,
+              "y": 427
+            },
+            {
+              "x": 650,
+              "y": 190
+            }
+          ],
+          "labelPosition": {
+            "x": 451,
+            "y": 190
+          }
+        },
+        {
+          "id": "edge-1794479850786-328-880",
+          "source": "node-1794479850786-312-144",
+          "target": "node-1794479850786-314-673",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Có",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 377
+          }
+        },
+        {
+          "id": "edge-1794479850786-329-528",
+          "source": "node-1794479850786-314-673",
+          "target": "node-1794479850786-315-136",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 477
+          }
+        },
+        {
+          "id": "edge-1794479850786-330-740",
+          "source": "node-1794479850786-315-136",
+          "target": "node-1794479850786-316-694",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 577
+          }
+        },
+        {
+          "id": "edge-1794479850786-331-309",
+          "source": "node-1794479850786-316-694",
+          "target": "node-1794479850786-317-359",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Có",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 164,
+              "y": 765
+            },
+            {
+              "x": 170,
+              "y": 765
+            }
+          ],
+          "labelPosition": {
+            "x": 164,
+            "y": 827
+          }
+        },
+        {
+          "id": "edge-1794479850786-332-576",
+          "source": "node-1794479850786-316-694",
+          "target": "node-1794479850786-318-385",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 6,
+          "targetOffset": -6,
+          "waypoints": [
+            {
+              "x": 176,
+              "y": 763
+            },
+            {
+              "x": 64,
+              "y": 763
+            },
+            {
+              "x": 64,
+              "y": 867
+            },
+            {
+              "x": 164,
+              "y": 867
+            }
+          ],
+          "labelPosition": {
+            "x": 120,
+            "y": 763
+          }
+        },
+        {
+          "id": "edge-1794479850786-333-579",
+          "source": "node-1794479850786-317-359",
+          "target": "node-1794479850786-318-385",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 170,
+              "y": 865
+            },
+            {
+              "x": 176,
+              "y": 865
+            }
+          ],
+          "labelPosition": {
+            "x": 170,
+            "y": 903
+          }
+        },
+        {
+          "id": "edge-1794479850786-334-725",
+          "source": "node-1794479850786-318-385",
+          "target": "node-1794479850786-319-162",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 965
+          }
+        },
+        {
+          "id": "edge-1794479850786-335-603",
+          "source": "node-1794479850786-319-162",
+          "target": "node-1794479850786-320-976",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 1065
+          }
+        },
+        {
+          "id": "edge-1794479850786-336-524",
+          "source": "node-1794479850786-320-976",
+          "target": "node-1794479850786-321-747",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 1165
+          }
+        },
+        {
+          "id": "edge-1794479850786-337-155",
+          "source": "node-1794479850786-321-747",
+          "target": "node-1794479850786-322-715",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 1265
+          }
+        },
+        {
+          "id": "edge-1794479850786-338-520",
+          "source": "node-1794479850786-322-715",
+          "target": "node-1794479850786-323-665",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 1365
+          }
+        }
+      ],
+      "groups": [],
+      "orientation": "vertical",
+      "parentFlowId": "flow-root-1794455460287",
+      "source": {
+        "type": "node",
+        "id": "node-1794479850743-269-913"
+      },
+      "createdAt": 1794479850801,
+      "updatedAt": 1794479850801
+    },
+    "flow-root-1794455739322": {
+      "id": "flow-root-1794455739322",
+      "name": "Quy trình TO-BE",
+      "nameLocked": false,
+      "lanes": [
+        {
+          "id": "lane-1794479794805-212-748",
+          "name": "Bên mình",
+          "color": "#ecfeff",
+          "order": 0
+        },
+        {
+          "id": "lane-1794479794805-213-927",
+          "name": "Bên thứ ba hoặc việc chung",
+          "color": "#f8fafc",
+          "order": 1
+        },
+        {
+          "id": "lane-1794479794805-214-957",
+          "name": "Bên đối phương",
+          "color": "#fefce8",
+          "order": 2
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794479794805-215-657",
+          "type": "start",
+          "label": "Xảy ra tai nạn\nKhách hàng A và B",
+          "laneId": "lane-1794479794805-213-927",
+          "x": 156,
+          "y": 72,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-216-368",
+          "type": "task",
+          "label": "Báo bảo hiểm & gửi video\nKhách hàng A",
+          "laneId": "lane-1794479794805-212-748",
+          "x": 98,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-217-13",
+          "type": "task",
+          "label": "Lập biên bản & giám định\nCảnh sát, Xưởng, Bệnh viện (nếu cần)",
+          "laneId": "lane-1794479794805-213-927",
+          "x": 142,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-218-58",
+          "type": "task",
+          "label": "Báo bảo hiểm\nKhách hàng B",
+          "laneId": "lane-1794479794805-214-957",
+          "x": 98,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-219-945",
+          "type": "task",
+          "label": "Tiếp nhận & tải video lên phần mềm\nBảo hiểm A",
+          "laneId": "lane-1794479794805-212-748",
+          "x": 98,
+          "y": 260,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-220-306",
+          "type": "task",
+          "label": "Chọn tình huống tai nạn & duyệt bằng chứng do AMS đề xuất",
+          "laneId": "lane-1794479794805-212-748",
+          "x": 98,
+          "y": 360,
+          "note": "Thay thế 14 bước tự tóm tắt, tự tra sách tiêu chí & án lệ thủ công",
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-221-631",
+          "type": "task",
+          "label": "Chỉnh diễn giải & xuất hồ sơ\nphương án tỷ lệ lỗi",
+          "laneId": "lane-1794479794805-212-748",
+          "x": 98,
+          "y": 460,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-222-755",
+          "type": "task",
+          "label": "Tiếp nhận & thẩm định\nBảo hiểm B",
+          "laneId": "lane-1794479794805-214-957",
+          "x": 98,
+          "y": 260,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-223-300",
+          "type": "task",
+          "label": "Đối chiếu hồ sơ &\nthương lượng tỷ lệ lỗi",
+          "laneId": "lane-1794479794805-213-927",
+          "x": 142,
+          "y": 560,
+          "note": "Trao đổi dựa trên video, chart KNIA & chứng cứ chuẩn hóa",
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-224-993",
+          "type": "decision",
+          "label": "Thống nhất\ntỷ lệ lỗi?",
+          "laneId": "lane-1794479794805-213-927",
+          "x": 148,
+          "y": 660,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-225-17",
+          "type": "task",
+          "label": "Thỏa thuận bồi thường &\ngửi thông báo KH",
+          "laneId": "lane-1794479794805-213-927",
+          "x": 46,
+          "y": 1027,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-226-913",
+          "type": "task",
+          "label": "Ký xác nhận\nKhách hàng A và B",
+          "laneId": "lane-1794479794805-213-927",
+          "x": 50,
+          "y": 1280,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-227-558",
+          "type": "end",
+          "label": "Chi trả, đóng hồ sơ\nBảo hiểm A và B",
+          "laneId": "lane-1794479794805-213-927",
+          "x": 58,
+          "y": 1380,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-228-344",
+          "type": "task",
+          "label": "Phân xử tỷ lệ lỗi\nHội đồng phân xử (KNIA)",
+          "laneId": "lane-1794479794805-213-927",
+          "x": 142,
+          "y": 784,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-229-814",
+          "type": "decision",
+          "label": "Chấp nhận\nkết quả?",
+          "laneId": "lane-1794479794805-213-927",
+          "x": 148,
+          "y": 884,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-230-458",
+          "type": "decision",
+          "label": "Làm việc lại\nhay kiện lên tòa?",
+          "laneId": "lane-1794479794805-213-927",
+          "x": 250,
+          "y": 1150,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-231-315",
+          "type": "task",
+          "label": "Khởi kiện & xét xử\nTòa án",
+          "laneId": "lane-1794479794805-213-927",
+          "x": 234,
+          "y": 1280,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-232-468",
+          "type": "end",
+          "label": "Thi hành án, chi trả\nBảo hiểm bên thua kiện",
+          "laneId": "lane-1794479794805-213-927",
+          "x": 244,
+          "y": 1380,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794479794805-233-821",
+          "type": "task",
+          "label": "Điều tra thu thập chứng cứ\nBảo hiểm B",
+          "laneId": "lane-1794479794805-214-957",
+          "x": 98,
+          "y": 360,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794479794805-236-374",
+          "source": "node-1794479794805-215-657",
+          "target": "node-1794479794805-216-368",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 170,
+              "y": 96
+            }
+          ],
+          "labelPosition": {
+            "x": 328,
+            "y": 96
+          }
+        },
+        {
+          "id": "edge-1794479794805-237-543",
+          "source": "node-1794479794805-215-657",
+          "target": "node-1794479794805-217-13",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 554,
+            "y": 140
+          }
+        },
+        {
+          "id": "edge-1794479794805-238-884",
+          "source": "node-1794479794805-215-657",
+          "target": "node-1794479794805-218-58",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 948,
+              "y": 96
+            }
+          ],
+          "labelPosition": {
+            "x": 785,
+            "y": 96
+          }
+        },
+        {
+          "id": "edge-1794479794805-239-19",
+          "source": "node-1794479794805-216-368",
+          "target": "node-1794479794805-219-945",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 240
+          }
+        },
+        {
+          "id": "edge-1794479794805-240-372",
+          "source": "node-1794479794805-219-945",
+          "target": "node-1794479794805-220-306",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 340
+          }
+        },
+        {
+          "id": "edge-1794479794805-241-91",
+          "source": "node-1794479794805-220-306",
+          "target": "node-1794479794805-221-631",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 440
+          }
+        },
+        {
+          "id": "edge-1794479794805-242-989",
+          "source": "node-1794479794805-218-58",
+          "target": "node-1794479794805-222-755",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 948,
+            "y": 240
+          }
+        },
+        {
+          "id": "edge-1794479794805-243-783",
+          "source": "node-1794479794805-222-755",
+          "target": "node-1794479794805-233-821",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 948,
+            "y": 340
+          }
+        },
+        {
+          "id": "edge-1794479794805-244-350",
+          "source": "node-1794479794805-233-821",
+          "target": "node-1794479794805-223-300",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 12,
+          "waypoints": [
+            {
+              "x": 566,
+              "y": 390
+            }
+          ],
+          "labelPosition": {
+            "x": 716,
+            "y": 390
+          }
+        },
+        {
+          "id": "edge-1794479794805-245-535",
+          "source": "node-1794479794805-221-631",
+          "target": "node-1794479794805-223-300",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": -12,
+          "waypoints": [
+            {
+              "x": 542,
+              "y": 490
+            }
+          ],
+          "labelPosition": {
+            "x": 397,
+            "y": 490
+          }
+        },
+        {
+          "id": "edge-1794479794805-246-932",
+          "source": "node-1794479794805-217-13",
+          "target": "node-1794479794805-223-300",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 554,
+            "y": 390
+          }
+        },
+        {
+          "id": "edge-1794479794805-247-915",
+          "source": "node-1794479794805-223-300",
+          "target": "node-1794479794805-224-993",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 554,
+            "y": 640
+          }
+        },
+        {
+          "id": "edge-1794479794805-248-373",
+          "source": "node-1794479794805-224-993",
+          "target": "node-1794479794805-225-17",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Có",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": -6,
+          "waypoints": [
+            {
+              "x": 452,
+              "y": 702
+            }
+          ],
+          "labelPosition": {
+            "x": 452,
+            "y": 865
+          }
+        },
+        {
+          "id": "edge-1794479794805-249-175",
+          "source": "node-1794479794805-225-17",
+          "target": "node-1794479794805-226-913",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 458,
+              "y": 1184
+            },
+            {
+              "x": 462,
+              "y": 1184
+            }
+          ],
+          "labelPosition": {
+            "x": 458,
+            "y": 1136
+          }
+        },
+        {
+          "id": "edge-1794479794805-250-797",
+          "source": "node-1794479794805-226-913",
+          "target": "node-1794479794805-227-558",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 462,
+              "y": 1360
+            },
+            {
+              "x": 456,
+              "y": 1360
+            }
+          ],
+          "labelPosition": {
+            "x": 462,
+            "y": 1398
+          }
+        },
+        {
+          "id": "edge-1794479794805-251-977",
+          "source": "node-1794479794805-224-993",
+          "target": "node-1794479794805-228-344",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 554,
+            "y": 764
+          }
+        },
+        {
+          "id": "edge-1794479794805-252-778",
+          "source": "node-1794479794805-228-344",
+          "target": "node-1794479794805-229-814",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 554,
+            "y": 864
+          }
+        },
+        {
+          "id": "edge-1794479794805-253-919",
+          "source": "node-1794479794805-229-814",
+          "target": "node-1794479794805-225-17",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Có",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 464,
+              "y": 926
+            }
+          ],
+          "labelPosition": {
+            "x": 464,
+            "y": 977
+          }
+        },
+        {
+          "id": "edge-1794479794805-254-966",
+          "source": "node-1794479794805-229-814",
+          "target": "node-1794479794805-230-458",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 656,
+              "y": 926
+            }
+          ],
+          "labelPosition": {
+            "x": 656,
+            "y": 1035
+          }
+        },
+        {
+          "id": "edge-1794479794805-255-622",
+          "source": "node-1794479794805-230-458",
+          "target": "node-1794479794805-223-300",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Làm việc lại",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "right",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 768,
+              "y": 1192
+            },
+            {
+              "x": 768,
+              "y": 590
+            }
+          ],
+          "labelPosition": {
+            "x": 768,
+            "y": 891
+          }
+        },
+        {
+          "id": "edge-1794479794805-256-892",
+          "source": "node-1794479794805-230-458",
+          "target": "node-1794479794805-231-315",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Kiện lên tòa",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 656,
+              "y": 1260
+            },
+            {
+              "x": 646,
+              "y": 1260
+            }
+          ],
+          "labelPosition": {
+            "x": 646,
+            "y": 1318
+          }
+        },
+        {
+          "id": "edge-1794479794805-257-173",
+          "source": "node-1794479794805-231-315",
+          "target": "node-1794479794805-232-468",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 646,
+              "y": 1360
+            },
+            {
+              "x": 642,
+              "y": 1360
+            }
+          ],
+          "labelPosition": {
+            "x": 646,
+            "y": 1398
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "group-1794479794805-234-13",
+          "label": "Xử lý bằng AMS",
+          "nodeIds": [
+            "node-1794479794805-219-945",
+            "node-1794479794805-220-306",
+            "node-1794479794805-221-631"
+          ],
+          "childFlowId": null
+        },
+        {
+          "id": "group-1794479794805-235-738",
+          "label": "Xử lý bằng AMS",
+          "nodeIds": [
+            "node-1794479794805-224-993",
+            "node-1794479794805-225-17",
+            "node-1794479794805-228-344",
+            "node-1794479794805-229-814"
+          ],
+          "childFlowId": null
+        }
+      ],
+      "orientation": "vertical",
+      "parentFlowId": null,
+      "source": null,
+      "createdAt": 1794455739322,
+      "updatedAt": 1794479794845
+    },
+    "flow-root-1794464204170": {
+      "id": "flow-root-1794464204170",
+      "name": "Quy trình sử dụng AMS",
+      "nameLocked": false,
+      "lanes": [
+        {
+          "id": "lane-1794480036107-425-195",
+          "name": "Khách hàng",
+          "color": "#fefce8",
+          "order": 0
+        },
+        {
+          "id": "lane-1794480036107-426-600",
+          "name": "Nhân viên bảo hiểm (Bên mình)",
+          "color": "#ecfeff",
+          "order": 1
+        },
+        {
+          "id": "lane-1794480036107-427-157",
+          "name": "Phần mềm AMS & AI",
+          "color": "#f0f9ff",
+          "order": 2
+        },
+        {
+          "id": "lane-1794480036107-428-745",
+          "name": "Bảo hiểm bên kia",
+          "color": "#fff7ed",
+          "order": 3
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794480036107-429-795",
+          "type": "start",
+          "label": "Gửi thông tin &\nvideo vụ tai nạn",
+          "laneId": "lane-1794480036107-425-195",
+          "x": 112,
+          "y": 72,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-430-536",
+          "type": "task",
+          "label": "Tiếp nhận, tạo hồ sơ hoặc mở lại hồ sơ\n& tải video lên phần mềm",
+          "laneId": "lane-1794480036107-426-600",
+          "x": 120,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-431-87",
+          "type": "task",
+          "label": "AI xem video &\ngợi ý tình huống va chạm",
+          "laneId": "lane-1794480036107-427-157",
+          "x": 98,
+          "y": 260,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-432-807",
+          "type": "task",
+          "label": "Kiểm tra &\nchốt tình huống va chạm",
+          "laneId": "lane-1794480036107-426-600",
+          "x": 120,
+          "y": 360,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-433-62",
+          "type": "task",
+          "label": "AI phân tích & đưa ra\ndanh sách bằng chứng",
+          "laneId": "lane-1794480036107-427-157",
+          "x": 98,
+          "y": 460,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-434-638",
+          "type": "task",
+          "label": "Xem & chọn các bằng chứng\nphù hợp để sử dụng",
+          "laneId": "lane-1794480036107-426-600",
+          "x": 120,
+          "y": 560,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-435-442",
+          "type": "task",
+          "label": "AI gợi ý yếu tố &\ntỉ lệ tăng/giảm lỗi",
+          "laneId": "lane-1794480036107-427-157",
+          "x": 98,
+          "y": 660,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-436-483",
+          "type": "task",
+          "label": "Chọn & xác nhận\ntỉ lệ tăng/giảm lỗi",
+          "laneId": "lane-1794480036107-426-600",
+          "x": 120,
+          "y": 760,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-437-27",
+          "type": "task",
+          "label": "[TBD] Lập & gửi báo cáo\ncho bảo hiểm bên kia",
+          "laneId": "lane-1794480036107-426-600",
+          "x": 120,
+          "y": 860,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-438-842",
+          "type": "task",
+          "label": "[TBD] Xem báo cáo &\nphản hồi mức lỗi",
+          "laneId": "lane-1794480036107-428-745",
+          "x": 98,
+          "y": 960,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-439-601",
+          "type": "decision",
+          "label": "[TBD] Có đồng ý\ntỉ lệ lỗi không?",
+          "laneId": "lane-1794480036107-428-745",
+          "x": 104,
+          "y": 1067,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-440-882",
+          "type": "task",
+          "label": "[TBD] Soạn báo cáo",
+          "laneId": "lane-1794480036107-426-600",
+          "x": 120,
+          "y": 1197,
+          "childFlowId": "flow-1794480363925"
+        },
+        {
+          "id": "node-1794480036107-441-334",
+          "type": "task",
+          "label": "[TBD] Nhận thông báo\nkết quả xử lý",
+          "laneId": "lane-1794480036107-425-195",
+          "x": 98,
+          "y": 1397,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-442-872",
+          "type": "decision",
+          "label": "[TBD] Có đồng ý\nkết quả không?",
+          "laneId": "lane-1794480036107-425-195",
+          "x": 104,
+          "y": 1504,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-443-574",
+          "type": "end",
+          "label": "Chi trả, hoàn tất &\nđóng hồ sơ",
+          "laneId": "lane-1794480036107-426-600",
+          "x": 46,
+          "y": 1871,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-444-701",
+          "type": "decision",
+          "label": "Làm việc lại\nhay kiện lên tòa?",
+          "laneId": "lane-1794480036107-425-195",
+          "x": 104,
+          "y": 1641,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-445-875",
+          "type": "task",
+          "label": "Khởi kiện",
+          "laneId": "lane-1794480036107-425-195",
+          "x": 98,
+          "y": 1771,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480036107-446-731",
+          "type": "end",
+          "label": "Thi hành án, chi trả\n& đóng hồ sơ",
+          "laneId": "lane-1794480036107-426-600",
+          "x": 222,
+          "y": 1871,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480402180",
+          "type": "task",
+          "label": "[TBD] Soạn và gửi thông báo cho khách hàng",
+          "laneId": "lane-1794480036107-426-600",
+          "x": 120,
+          "y": 1297,
+          "childFlowId": "flow-1794480472029"
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794480036108-450-517",
+          "source": "node-1794480036107-429-795",
+          "target": "node-1794480036107-430-536",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 532,
+              "y": 96
+            }
+          ],
+          "labelPosition": {
+            "x": 380,
+            "y": 96
+          }
+        },
+        {
+          "id": "edge-1794480036108-451-624",
+          "source": "node-1794480036107-430-536",
+          "target": "node-1794480036107-431-87",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 904,
+              "y": 184
+            }
+          ],
+          "labelPosition": {
+            "x": 764,
+            "y": 184
+          }
+        },
+        {
+          "id": "edge-1794480036108-452-363",
+          "source": "node-1794480036107-431-87",
+          "target": "node-1794480036107-432-807",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 532,
+              "y": 290
+            }
+          ],
+          "labelPosition": {
+            "x": 677,
+            "y": 290
+          }
+        },
+        {
+          "id": "edge-1794480036108-453-522",
+          "source": "node-1794480036107-432-807",
+          "target": "node-1794480036107-433-62",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 904,
+              "y": 390
+            }
+          ],
+          "labelPosition": {
+            "x": 759,
+            "y": 390
+          }
+        },
+        {
+          "id": "edge-1794480036108-454-98",
+          "source": "node-1794480036107-433-62",
+          "target": "node-1794480036107-434-638",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 532,
+              "y": 490
+            }
+          ],
+          "labelPosition": {
+            "x": 677,
+            "y": 490
+          }
+        },
+        {
+          "id": "edge-1794480036108-455-475",
+          "source": "node-1794480036107-434-638",
+          "target": "node-1794480036107-435-442",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 904,
+              "y": 590
+            }
+          ],
+          "labelPosition": {
+            "x": 759,
+            "y": 590
+          }
+        },
+        {
+          "id": "edge-1794480036108-456-818",
+          "source": "node-1794480036107-435-442",
+          "target": "node-1794480036107-436-483",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 532,
+              "y": 690
+            }
+          ],
+          "labelPosition": {
+            "x": 682,
+            "y": 690
+          }
+        },
+        {
+          "id": "edge-1794480036108-457-450",
+          "source": "node-1794480036107-436-483",
+          "target": "node-1794480036107-437-27",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 532,
+            "y": 840
+          }
+        },
+        {
+          "id": "edge-1794480036108-458-243",
+          "source": "node-1794480036107-437-27",
+          "target": "node-1794480036107-438-842",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 1244,
+              "y": 890
+            }
+          ],
+          "labelPosition": {
+            "x": 929,
+            "y": 890
+          }
+        },
+        {
+          "id": "edge-1794480036108-459-431",
+          "source": "node-1794480036107-438-842",
+          "target": "node-1794480036107-439-601",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 1244,
+            "y": 1040
+          }
+        },
+        {
+          "id": "edge-1794480036108-461-275",
+          "source": "node-1794480036107-439-601",
+          "target": "node-1794480036107-440-882",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Đồng ý",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 532,
+              "y": 1109
+            }
+          ],
+          "labelPosition": {
+            "x": 850,
+            "y": 1109
+          }
+        },
+        {
+          "id": "edge-1794480036108-463-749",
+          "source": "node-1794480036107-441-334",
+          "target": "node-1794480036107-442-872",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 1477
+          }
+        },
+        {
+          "id": "edge-1794480036108-464-413",
+          "source": "node-1794480036107-442-872",
+          "target": "node-1794480036107-443-574",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Đồng ý",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 444,
+              "y": 1546
+            }
+          ],
+          "labelPosition": {
+            "x": 444,
+            "y": 1709
+          }
+        },
+        {
+          "id": "edge-1794480036108-465-416",
+          "source": "node-1794480036107-442-872",
+          "target": "node-1794480036107-444-701",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 1615
+          }
+        },
+        {
+          "id": "edge-1794480036108-467-745",
+          "source": "node-1794480036107-444-701",
+          "target": "node-1794480036107-445-875",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Kiện lên tòa",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 1751
+          }
+        },
+        {
+          "id": "edge-1794480036108-468-457",
+          "source": "node-1794480036107-445-875",
+          "target": "node-1794480036107-446-731",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 620,
+              "y": 1801
+            }
+          ],
+          "labelPosition": {
+            "x": 431,
+            "y": 1801
+          }
+        },
+        {
+          "id": "edge-1794480123549",
+          "source": "node-1794480036107-444-701",
+          "target": "node-1794480036107-430-536",
+          "sourceHandle": "left",
+          "targetHandle": "left",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "làm việc lại",
+          "color": "#475569",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 58,
+              "y": 1683
+            },
+            {
+              "x": 58,
+              "y": 190
+            }
+          ],
+          "labelPosition": {
+            "x": 58,
+            "y": 937
+          }
+        },
+        {
+          "id": "edge-1794480418990",
+          "source": "node-1794480036107-440-882",
+          "target": "node-1794480402180",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 532,
+            "y": 1277
+          }
+        },
+        {
+          "id": "edge-1794480427580",
+          "source": "node-1794480402180",
+          "target": "node-1794480036107-441-334",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 170,
+              "y": 1327
+            }
+          ],
+          "labelPosition": {
+            "x": 315,
+            "y": 1327
+          }
+        },
+        {
+          "id": "edge-1794480589949",
+          "source": "node-1794480036107-439-601",
+          "target": "node-1794480036107-430-536",
+          "sourceHandle": "right",
+          "targetHandle": "right",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không (đàm phán lại)",
+          "color": "#475569",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 1356,
+              "y": 1109
+            },
+            {
+              "x": 1356,
+              "y": 196
+            }
+          ],
+          "labelPosition": {
+            "x": 1356,
+            "y": 653
+          }
+        }
+      ],
+      "groups": [
+        {
+          "id": "group-1794480036107-447-337",
+          "label": "Chọn tình huống tai nạn",
+          "nodeIds": [
+            "node-1794480036107-430-536",
+            "node-1794480036107-431-87",
+            "node-1794480036107-432-807"
+          ],
+          "childFlowId": "flow-1794474233100"
+        },
+        {
+          "id": "group-1794480036108-448-464",
+          "label": "chọn bằng chứng",
+          "nodeIds": [
+            "node-1794480036107-433-62",
+            "node-1794480036107-434-638"
+          ],
+          "childFlowId": "flow-1794478651525"
+        },
+        {
+          "id": "group-1794480036108-449-701",
+          "label": "Chốt tỷ lệ tăng giảm",
+          "nodeIds": [
+            "node-1794480036107-435-442",
+            "node-1794480036107-436-483"
+          ],
+          "childFlowId": "flow-1794477623257"
+        }
+      ],
+      "orientation": "vertical",
+      "parentFlowId": null,
+      "source": null,
+      "createdAt": 1794464204170,
+      "updatedAt": 1794480755220
+    },
+    "flow-1794474233100": {
+      "id": "flow-1794474233100",
+      "name": "Chọn tình huống tai nạn",
+      "orientation": "vertical",
+      "parentFlowId": "flow-root-1794464204170",
+      "source": {
+        "type": "group",
+        "id": "group-1794480036107-447-337"
+      },
+      "nameLocked": false,
+      "createdAt": 1794474233100,
+      "updatedAt": 1794480755220,
+      "lanes": [
+        {
+          "id": "lane-1794475921211-257-793",
+          "name": "Nhân viên bảo hiểm",
+          "color": "#ecfeff",
+          "order": 0
+        },
+        {
+          "id": "lane-1794475921211-258-773",
+          "name": "Phần mềm AMS & AI",
+          "color": "#f0f9ff",
+          "order": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794475921211-259-435",
+          "type": "start",
+          "label": "Tạo hồ sơ mới,\nđiền thông tin & tải video",
+          "laneId": "lane-1794475921211-257-793",
+          "x": 152,
+          "y": 72,
+          "childFlowId": "flow-1794475935012"
+        },
+        {
+          "id": "node-1794475921211-260-420",
+          "type": "task",
+          "label": "AI xem video & xếp hạng\ncác tình huống va chạm ứng viên\nCó thể bấm “So sánh ứng viên”",
+          "laneId": "lane-1794475921211-258-773",
+          "x": 98,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794475921211-261-744",
+          "type": "decision",
+          "label": "AI nhận diện ra\nkết quả không?",
+          "laneId": "lane-1794475921211-258-773",
+          "x": 104,
+          "y": 273,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794475921211-262-841",
+          "type": "decision",
+          "label": "Dùng gợi ý AI\nhay tự chọn?",
+          "laneId": "lane-1794475921211-257-793",
+          "x": 144,
+          "y": 416,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794475921211-263-215",
+          "type": "decision",
+          "label": "Báo lỗi: Chạy lại AI\nhay tự chọn?",
+          "laneId": "lane-1794475921211-258-773",
+          "x": 104,
+          "y": 416,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794475921211-264-277",
+          "type": "task",
+          "label": "Chọn 1 tình huống\ntừ gợi ý của AI",
+          "laneId": "lane-1794475921211-257-793",
+          "x": 36,
+          "y": 546,
+          "childFlowId": "flow-1794476918425"
+        },
+        {
+          "id": "node-1794475921211-265-563",
+          "type": "task",
+          "label": "Tự tìm & chọn tình huống\nva chạm thủ công",
+          "laneId": "lane-1794475921211-257-793",
+          "x": 230,
+          "y": 546,
+          "childFlowId": "flow-1794476152933"
+        },
+        {
+          "id": "node-1794475921211-266-293",
+          "type": "task",
+          "label": "Xác nhận tình huống\nva chạm áp dụng",
+          "laneId": "lane-1794475921211-257-793",
+          "x": 138,
+          "y": 646,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794475921211-269-176",
+          "type": "end",
+          "label": "Lưu kết quả & sang\nbước xem bằng chứng",
+          "laneId": "lane-1794475921211-258-773",
+          "x": 112,
+          "y": 946,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794475921211-270-150",
+          "source": "node-1794475921211-259-435",
+          "target": "node-1794475921211-260-420",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 600,
+              "y": 96
+            }
+          ],
+          "labelPosition": {
+            "x": 439,
+            "y": 96
+          }
+        },
+        {
+          "id": "edge-1794475921211-271-436",
+          "source": "node-1794475921211-260-420",
+          "target": "node-1794475921211-261-744",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 600,
+            "y": 240
+          }
+        },
+        {
+          "id": "edge-1794475921211-272-10",
+          "source": "node-1794475921211-261-744",
+          "target": "node-1794475921211-262-841",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Có",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 210,
+              "y": 315
+            }
+          ],
+          "labelPosition": {
+            "x": 362,
+            "y": 315
+          }
+        },
+        {
+          "id": "edge-1794475921211-273-31",
+          "source": "node-1794475921211-262-841",
+          "target": "node-1794475921211-264-277",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Theo AI",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 108,
+              "y": 458
+            }
+          ],
+          "labelPosition": {
+            "x": 108,
+            "y": 502
+          }
+        },
+        {
+          "id": "edge-1794475921211-274-743",
+          "source": "node-1794475921211-261-744",
+          "target": "node-1794475921211-263-215",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không (Báo lỗi)",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 600,
+            "y": 390
+          }
+        },
+        {
+          "id": "edge-1794475921211-275-182",
+          "source": "node-1794475921211-263-215",
+          "target": "node-1794475921211-260-420",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Chạy lại AI",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "right",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 718,
+              "y": 458
+            },
+            {
+              "x": 718,
+              "y": 190
+            }
+          ],
+          "labelPosition": {
+            "x": 718,
+            "y": 324
+          }
+        },
+        {
+          "id": "edge-1794475921211-276-743",
+          "source": "node-1794475921211-263-215",
+          "target": "node-1794475921211-265-563",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Tự chọn",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 308,
+              "y": 458
+            }
+          ],
+          "labelPosition": {
+            "x": 416,
+            "y": 458
+          }
+        },
+        {
+          "id": "edge-1794475921211-277-856",
+          "source": "node-1794475921211-262-841",
+          "target": "node-1794475921211-265-563",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Tự chọn",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": -6,
+          "waypoints": [
+            {
+              "x": 210,
+              "y": 526
+            },
+            {
+              "x": 296,
+              "y": 526
+            }
+          ],
+          "labelPosition": {
+            "x": 253,
+            "y": 526
+          }
+        },
+        {
+          "id": "edge-1794475921211-278-863",
+          "source": "node-1794475921211-265-563",
+          "target": "node-1794475921211-266-293",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 302,
+              "y": 626
+            },
+            {
+              "x": 216,
+              "y": 626
+            }
+          ],
+          "labelPosition": {
+            "x": 259,
+            "y": 626
+          }
+        },
+        {
+          "id": "edge-1794475921211-279-488",
+          "source": "node-1794475921211-264-277",
+          "target": "node-1794475921211-266-293",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": -6,
+          "waypoints": [
+            {
+              "x": 204,
+              "y": 576
+            }
+          ],
+          "labelPosition": {
+            "x": 204,
+            "y": 611
+          }
+        },
+        {
+          "id": "edge-1794477805584",
+          "source": "node-1794475921211-266-293",
+          "target": "node-1794475921211-269-176",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569"
+        }
+      ],
+      "groups": []
+    },
+    "flow-1794477623257": {
+      "id": "flow-1794477623257",
+      "name": "Chốt tỷ lệ tăng giảm",
+      "orientation": "vertical",
+      "parentFlowId": "flow-root-1794464204170",
+      "source": {
+        "type": "group",
+        "id": "group-1794480036108-449-701"
+      },
+      "nameLocked": false,
+      "createdAt": 1794477623257,
+      "updatedAt": 1794480294646,
+      "lanes": [
+        {
+          "id": "lane-1794478870221-97-30",
+          "name": "Nhân viên bảo hiểm (Bên mình)",
+          "color": "#ecfeff",
+          "order": 0
+        },
+        {
+          "id": "lane-1794478870221-98-437",
+          "name": "Phần mềm AMS & AI",
+          "color": "#f0f9ff",
+          "order": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794478870221-99-13",
+          "type": "start",
+          "label": "Đã chốt tình huống va chạm\n(có tỷ lệ lỗi cơ bản A : B)",
+          "laneId": "lane-1794478870221-97-30",
+          "x": 182,
+          "y": 72,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478870221-100-265",
+          "type": "task",
+          "label": "AI phân tích video & gợi ý\nyếu tố tăng/giảm lỗi (+/- %)",
+          "laneId": "lane-1794478870221-98-437",
+          "x": 98,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478870221-101-176",
+          "type": "task",
+          "label": "Hiển thị danh sách yếu tố\n& thanh cân bằng tỷ lệ lỗi A : B",
+          "laneId": "lane-1794478870221-98-437",
+          "x": 98,
+          "y": 260,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478870221-102-139",
+          "type": "task",
+          "label": "Xem yếu tố tăng/giảm\n& cập nhật trạng thái áp dụng",
+          "laneId": "lane-1794478870221-97-30",
+          "x": 168,
+          "y": 360,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478870221-103-395",
+          "type": "task",
+          "label": "Tính lại tỷ lệ lỗi cuối\ntheo yếu tố đã chọn",
+          "laneId": "lane-1794478870221-98-437",
+          "x": 98,
+          "y": 460,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478870221-104-506",
+          "type": "decision",
+          "label": "Tỷ lệ lỗi sau điều chỉnh\nđã phù hợp chưa?",
+          "laneId": "lane-1794478870221-97-30",
+          "x": 174,
+          "y": 579,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478870221-105-356",
+          "type": "task",
+          "label": "Nhắn chat yêu cầu AI thay đổi tỷ lệ,\nchọn tỷ lệ khác hoặc sửa yếu tố",
+          "laneId": "lane-1794478870221-97-30",
+          "x": 76,
+          "y": 722,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478870221-106-113",
+          "type": "task",
+          "label": "AI phân tích lại & cập nhật\nyếu tố / mức tỷ lệ lỗi mới",
+          "laneId": "lane-1794478870221-98-437",
+          "x": 98,
+          "y": 822,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478870221-107-638",
+          "type": "task",
+          "label": "Mở popup xác nhận\ntỷ lệ lỗi cuối trước Export",
+          "laneId": "lane-1794478870221-97-30",
+          "x": 300,
+          "y": 722,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478870221-108-925",
+          "type": "end",
+          "label": "Lưu snapshot tỷ lệ xác nhận\n& chuyển sang Export",
+          "laneId": "lane-1794478870221-97-30",
+          "x": 232,
+          "y": 929,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794478870221-109-516",
+          "source": "node-1794478870221-99-13",
+          "target": "node-1794478870221-100-265",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 650,
+              "y": 96
+            }
+          ],
+          "labelPosition": {
+            "x": 494,
+            "y": 96
+          }
+        },
+        {
+          "id": "edge-1794478870221-110-262",
+          "source": "node-1794478870221-100-265",
+          "target": "node-1794478870221-101-176",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 650,
+            "y": 240
+          }
+        },
+        {
+          "id": "edge-1794478870221-111-684",
+          "source": "node-1794478870221-101-176",
+          "target": "node-1794478870221-102-139",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 240,
+              "y": 290
+            }
+          ],
+          "labelPosition": {
+            "x": 399,
+            "y": 290
+          }
+        },
+        {
+          "id": "edge-1794478870221-112-190",
+          "source": "node-1794478870221-102-139",
+          "target": "node-1794478870221-103-395",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 650,
+              "y": 390
+            }
+          ],
+          "labelPosition": {
+            "x": 486,
+            "y": 390
+          }
+        },
+        {
+          "id": "edge-1794478870221-113-912",
+          "source": "node-1794478870221-103-395",
+          "target": "node-1794478870221-104-506",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 240,
+              "y": 490
+            }
+          ],
+          "labelPosition": {
+            "x": 404,
+            "y": 490
+          }
+        },
+        {
+          "id": "edge-1794478870221-114-325",
+          "source": "node-1794478870221-104-506",
+          "target": "node-1794478870221-105-356",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Chưa phù hợp",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 240,
+              "y": 702
+            },
+            {
+              "x": 148,
+              "y": 702
+            }
+          ],
+          "labelPosition": {
+            "x": 194,
+            "y": 702
+          }
+        },
+        {
+          "id": "edge-1794478870221-115-744",
+          "source": "node-1794478870221-105-356",
+          "target": "node-1794478870221-106-113",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 148,
+              "y": 802
+            },
+            {
+              "x": 650,
+              "y": 802
+            }
+          ],
+          "labelPosition": {
+            "x": 399,
+            "y": 802
+          }
+        },
+        {
+          "id": "edge-1794478870221-116-656",
+          "source": "node-1794478870221-106-113",
+          "target": "node-1794478870221-101-176",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Cập nhật gợi ý mới",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "right",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 778,
+              "y": 852
+            },
+            {
+              "x": 778,
+              "y": 290
+            }
+          ],
+          "labelPosition": {
+            "x": 778,
+            "y": 571
+          }
+        },
+        {
+          "id": "edge-1794478870221-117-729",
+          "source": "node-1794478870221-104-506",
+          "target": "node-1794478870221-107-638",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Đã phù hợp",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 372,
+              "y": 621
+            }
+          ],
+          "labelPosition": {
+            "x": 372,
+            "y": 672
+          }
+        },
+        {
+          "id": "edge-1794478870221-118-553",
+          "source": "node-1794478870221-107-638",
+          "target": "node-1794478870221-108-925",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0
+        }
+      ],
+      "groups": []
+    },
+    "flow-1794478651525": {
+      "id": "flow-1794478651525",
+      "name": "Chọn bằng chứng",
+      "orientation": "vertical",
+      "parentFlowId": "flow-root-1794464204170",
+      "source": {
+        "type": "group",
+        "id": "group-1794480036108-448-464"
+      },
+      "nameLocked": true,
+      "createdAt": 1794478651525,
+      "updatedAt": 1794478877755,
+      "lanes": [
+        {
+          "id": "lane-1794478718013-65-157",
+          "name": "Nhân viên bảo hiểm (Bên mình)",
+          "color": "#ecfeff",
+          "order": 0
+        },
+        {
+          "id": "lane-1794478718013-66-703",
+          "name": "Phần mềm AMS & AI",
+          "color": "#f0f9ff",
+          "order": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794478718013-67-483",
+          "type": "start",
+          "label": "Bắt đầu kiểm tra\nbằng chứng cho hồ sơ",
+          "laneId": "lane-1794478718013-65-157",
+          "x": 182,
+          "y": 72,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478718013-68-11",
+          "type": "task",
+          "label": "AI đối chiếu tình huống, phân tích video\n& trích xuất bằng chứng cốt lõi",
+          "laneId": "lane-1794478718013-66-703",
+          "x": 98,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478718013-69-390",
+          "type": "task",
+          "label": "Hiển thị danh sách bằng chứng\n(mốc thời gian, khung hình, % tin cậy, nhận định)",
+          "laneId": "lane-1794478718013-66-703",
+          "x": 98,
+          "y": 260,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478718013-70-230",
+          "type": "task",
+          "label": "Xem chi tiết bằng chứng,\nquyết định tranh chấp & án lệ tham khảo",
+          "laneId": "lane-1794478718013-65-157",
+          "x": 168,
+          "y": 360,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478718013-71-526",
+          "type": "task",
+          "label": "Click mốc thời gian / khung hình\nđể tua video & phóng to ảnh căn cứ",
+          "laneId": "lane-1794478718013-65-157",
+          "x": 168,
+          "y": 460,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478718013-72-888",
+          "type": "decision",
+          "label": "Bằng chứng này\ncó phù hợp không?",
+          "laneId": "lane-1794478718013-65-157",
+          "x": 174,
+          "y": 573,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478718013-73-714",
+          "type": "task",
+          "label": "Loại bỏ bằng chứng không phù hợp\n(không đưa vào báo cáo)",
+          "laneId": "lane-1794478718013-65-157",
+          "x": 168,
+          "y": 709,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478718013-74-715",
+          "type": "task",
+          "label": "Khôi phục bằng chứng đã loại\n(nếu cần dùng lại)",
+          "laneId": "lane-1794478718013-65-157",
+          "x": 168,
+          "y": 809,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478718013-75-154",
+          "type": "decision",
+          "label": "Đã đủ bằng chứng\ncho báo cáo chưa?",
+          "laneId": "lane-1794478718013-65-157",
+          "x": 174,
+          "y": 935,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478718013-76-168",
+          "type": "task",
+          "label": "Nhắn chat hỏi AI hoặc yêu cầu\nchỉnh sửa / bổ sung bằng chứng",
+          "laneId": "lane-1794478718013-65-157",
+          "x": 66,
+          "y": 1084,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478718013-77-528",
+          "type": "task",
+          "label": "AI rà soát lại video, trả lời\n& cập nhật / bổ sung bằng chứng",
+          "laneId": "lane-1794478718013-66-703",
+          "x": 98,
+          "y": 1184,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478718013-78-837",
+          "type": "task",
+          "label": "Xác nhận danh sách bằng chứng\nđược chọn",
+          "laneId": "lane-1794478718013-65-157",
+          "x": 290,
+          "y": 1084,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794478718013-79-432",
+          "type": "end",
+          "label": "Chuyển sang chốt tỷ lệ lỗi",
+          "laneId": "lane-1794478718013-65-157",
+          "x": 192,
+          "y": 1282,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794478718013-80-543",
+          "source": "node-1794478718013-67-483",
+          "target": "node-1794478718013-68-11",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 660,
+              "y": 96
+            }
+          ],
+          "labelPosition": {
+            "x": 484,
+            "y": 96
+          }
+        },
+        {
+          "id": "edge-1794478718013-81-132",
+          "source": "node-1794478718013-68-11",
+          "target": "node-1794478718013-69-390",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 660,
+            "y": 240
+          }
+        },
+        {
+          "id": "edge-1794478718013-82-751",
+          "source": "node-1794478718013-69-390",
+          "target": "node-1794478718013-70-230",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 240,
+              "y": 290
+            }
+          ],
+          "labelPosition": {
+            "x": 394,
+            "y": 290
+          }
+        },
+        {
+          "id": "edge-1794478718013-83-753",
+          "source": "node-1794478718013-70-230",
+          "target": "node-1794478718013-71-526",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 240,
+            "y": 440
+          }
+        },
+        {
+          "id": "edge-1794478718013-84-490",
+          "source": "node-1794478718013-71-526",
+          "target": "node-1794478718013-72-888",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 240,
+            "y": 540
+          }
+        },
+        {
+          "id": "edge-1794478718013-85-54",
+          "source": "node-1794478718013-72-888",
+          "target": "node-1794478718013-73-714",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không phù hợp (Loại)",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 234,
+              "y": 689
+            },
+            {
+              "x": 240,
+              "y": 689
+            }
+          ],
+          "labelPosition": {
+            "x": 240,
+            "y": 747
+          }
+        },
+        {
+          "id": "edge-1794478718013-86-973",
+          "source": "node-1794478718013-73-714",
+          "target": "node-1794478718013-74-715",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Cần khôi phục",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 234,
+              "y": 789
+            },
+            {
+              "x": 240,
+              "y": 789
+            }
+          ],
+          "labelPosition": {
+            "x": 234,
+            "y": 851
+          }
+        },
+        {
+          "id": "edge-1794478718013-87-726",
+          "source": "node-1794478718013-74-715",
+          "target": "node-1794478718013-75-154",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": -12,
+          "waypoints": [
+            {
+              "x": 240,
+              "y": 889
+            },
+            {
+              "x": 228,
+              "y": 889
+            }
+          ],
+          "labelPosition": {
+            "x": 228,
+            "y": 899
+          }
+        },
+        {
+          "id": "edge-1794478718013-88-779",
+          "source": "node-1794478718013-73-714",
+          "target": "node-1794478718013-75-154",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Giữ trạng thái loại",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 246,
+              "y": 787
+            },
+            {
+              "x": 346,
+              "y": 787
+            },
+            {
+              "x": 346,
+              "y": 885.5
+            },
+            {
+              "x": 240,
+              "y": 885.5
+            }
+          ],
+          "labelPosition": {
+            "x": 293,
+            "y": 886
+          }
+        },
+        {
+          "id": "edge-1794478718013-89-929",
+          "source": "node-1794478718013-72-888",
+          "target": "node-1794478718013-75-154",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Phù hợp (Giữ lại)",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 6,
+          "targetOffset": 12,
+          "waypoints": [
+            {
+              "x": 246,
+              "y": 687.5
+            },
+            {
+              "x": 356,
+              "y": 687.5
+            },
+            {
+              "x": 356,
+              "y": 897.5
+            },
+            {
+              "x": 252,
+              "y": 897.5
+            }
+          ],
+          "labelPosition": {
+            "x": 356,
+            "y": 796
+          }
+        },
+        {
+          "id": "edge-1794478718013-90-325",
+          "source": "node-1794478718013-75-154",
+          "target": "node-1794478718013-76-168",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Cần hỏi / Thêm / Sửa",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 234,
+              "y": 1064
+            },
+            {
+              "x": 138,
+              "y": 1064
+            }
+          ],
+          "labelPosition": {
+            "x": 186,
+            "y": 1064
+          }
+        },
+        {
+          "id": "edge-1794478718013-91-253",
+          "source": "node-1794478718013-76-168",
+          "target": "node-1794478718013-77-528",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 138,
+              "y": 1164
+            },
+            {
+              "x": 660,
+              "y": 1164
+            }
+          ],
+          "labelPosition": {
+            "x": 399,
+            "y": 1164
+          }
+        },
+        {
+          "id": "edge-1794478718013-92-80",
+          "source": "node-1794478718013-77-528",
+          "target": "node-1794478718013-69-390",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Cập nhật danh sách",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "right",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 808,
+              "y": 1214
+            },
+            {
+              "x": 808,
+              "y": 290
+            }
+          ],
+          "labelPosition": {
+            "x": 808,
+            "y": 752
+          }
+        },
+        {
+          "id": "edge-1794478718013-93-580",
+          "source": "node-1794478718013-75-154",
+          "target": "node-1794478718013-68-11",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Chạy lại reasoning bước 2",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "left",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 98,
+              "y": 977
+            },
+            {
+              "x": 98,
+              "y": 190
+            }
+          ],
+          "labelPosition": {
+            "x": 98,
+            "y": 584
+          }
+        },
+        {
+          "id": "edge-1794478718013-94-872",
+          "source": "node-1794478718013-75-154",
+          "target": "node-1794478718013-78-837",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Đã đủ",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 246,
+              "y": 1064
+            },
+            {
+              "x": 362,
+              "y": 1064
+            }
+          ],
+          "labelPosition": {
+            "x": 304,
+            "y": 1064
+          }
+        },
+        {
+          "id": "edge-1794478718013-95-325",
+          "source": "node-1794478718013-78-837",
+          "target": "node-1794478718013-79-432",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0
+        }
+      ],
+      "groups": []
+    },
+    "flow-1794480363925": {
+      "id": "flow-1794480363925",
+      "name": "Soạn báo cáo",
+      "orientation": "vertical",
+      "parentFlowId": "flow-root-1794464204170",
+      "source": {
+        "type": "node",
+        "id": "node-1794480036107-440-882"
+      },
+      "nameLocked": true,
+      "createdAt": 1794480363925,
+      "updatedAt": 1794480531698,
+      "lanes": [
+        {
+          "id": "lane-1794480371790-470-167",
+          "name": "Nhân viên bảo hiểm (Bên mình)",
+          "color": "#ecfeff",
+          "order": 0
+        },
+        {
+          "id": "lane-1794480371790-471-419",
+          "name": "Phần mềm AMS & AI",
+          "color": "#f0f9ff",
+          "order": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794480371790-472-485",
+          "type": "start",
+          "label": "[TBD] Đã chốt tình huống, bằng chứng\n& tỷ lệ tăng/giảm lỗi",
+          "laneId": "lane-1794480371790-470-167",
+          "x": 152,
+          "y": 72,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480371790-473-852",
+          "type": "task",
+          "label": "[TBD] Bấm tạo / xem trước\nbáo cáo nội bộ",
+          "laneId": "lane-1794480371790-470-167",
+          "x": 138,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480371790-474-768",
+          "type": "task",
+          "label": "[TBD] Kiểm tra điều kiện dữ liệu\n(chart, bằng chứng, tỷ lệ lỗi)",
+          "laneId": "lane-1794480371790-471-419",
+          "x": 158,
+          "y": 260,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480371790-475-775",
+          "type": "decision",
+          "label": "[TBD] Đủ điều kiện\ntạo báo cáo chưa?",
+          "laneId": "lane-1794480371790-471-419",
+          "x": 164,
+          "y": 367,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480371790-476-136",
+          "type": "task",
+          "label": "[TBD] Hiển thị cảnh báo\ncác mục còn thiếu",
+          "laneId": "lane-1794480371790-471-419",
+          "x": 36,
+          "y": 497,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480371790-477-476",
+          "type": "task",
+          "label": "[TBD] Tổng hợp dự thảo báo cáo PDF\n(khóa sửa dữ kiện, bằng chứng, tỷ lệ)",
+          "laneId": "lane-1794480371790-471-419",
+          "x": 250,
+          "y": 497,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480371790-478-1",
+          "type": "task",
+          "label": "[TBD] Xem trước bản dự thảo\nbáo cáo nội bộ",
+          "laneId": "lane-1794480371790-470-167",
+          "x": 138,
+          "y": 597,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480371790-479-71",
+          "type": "decision",
+          "label": "[TBD] Cần chỉnh sửa\ndiễn giải / ghi chú không?",
+          "laneId": "lane-1794480371790-470-167",
+          "x": 144,
+          "y": 704,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480371790-480-599",
+          "type": "task",
+          "label": "[TBD] Sửa nội dung diễn giải / ghi chú\ncủa nhân viên",
+          "laneId": "lane-1794480371790-470-167",
+          "x": 46,
+          "y": 834,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480371790-481-992",
+          "type": "task",
+          "label": "[TBD] Bấm xác nhận lưu\nbáo cáo nội bộ",
+          "laneId": "lane-1794480371790-470-167",
+          "x": 240,
+          "y": 834,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480371790-482-446",
+          "type": "task",
+          "label": "[TBD] Lưu snapshot báo cáo (v1, v2...),\nghi log & cho phép tải PDF",
+          "laneId": "lane-1794480371790-471-419",
+          "x": 158,
+          "y": 934,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480371790-483-495",
+          "type": "end",
+          "label": "[TBD] Hoàn tất báo cáo nội bộ &\nsẵn sàng gửi cho bên kia",
+          "laneId": "lane-1794480371790-470-167",
+          "x": 152,
+          "y": 1034,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794480371790-484-435",
+          "source": "node-1794480371790-472-485",
+          "target": "node-1794480371790-473-852",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 210,
+            "y": 140
+          }
+        },
+        {
+          "id": "edge-1794480371790-485-63",
+          "source": "node-1794480371790-473-852",
+          "target": "node-1794480371790-474-768",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 650,
+              "y": 190
+            }
+          ],
+          "labelPosition": {
+            "x": 466,
+            "y": 190
+          }
+        },
+        {
+          "id": "edge-1794480371790-486-383",
+          "source": "node-1794480371790-474-768",
+          "target": "node-1794480371790-475-775",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 650,
+            "y": 340
+          }
+        },
+        {
+          "id": "edge-1794480371790-487-358",
+          "source": "node-1794480371790-475-775",
+          "target": "node-1794480371790-476-136",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Chưa đủ",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 528,
+              "y": 409
+            }
+          ],
+          "labelPosition": {
+            "x": 528,
+            "y": 453
+          }
+        },
+        {
+          "id": "edge-1794480371790-488-53",
+          "source": "node-1794480371790-476-136",
+          "target": "node-1794480371790-472-485",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Bổ sung lại",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "right",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 618,
+              "y": 527
+            },
+            {
+              "x": 618,
+              "y": 238
+            },
+            {
+              "x": 306,
+              "y": 238
+            },
+            {
+              "x": 306,
+              "y": 96
+            }
+          ],
+          "labelPosition": {
+            "x": 462,
+            "y": 238
+          }
+        },
+        {
+          "id": "edge-1794480371790-489-356",
+          "source": "node-1794480371790-475-775",
+          "target": "node-1794480371790-477-476",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Đủ điều kiện",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 650,
+              "y": 477
+            },
+            {
+              "x": 742,
+              "y": 477
+            }
+          ],
+          "labelPosition": {
+            "x": 696,
+            "y": 477
+          }
+        },
+        {
+          "id": "edge-1794480371790-490-88",
+          "source": "node-1794480371790-477-476",
+          "target": "node-1794480371790-478-1",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 742,
+              "y": 577
+            },
+            {
+              "x": 210,
+              "y": 577
+            }
+          ],
+          "labelPosition": {
+            "x": 476,
+            "y": 577
+          }
+        },
+        {
+          "id": "edge-1794480371790-491-965",
+          "source": "node-1794480371790-478-1",
+          "target": "node-1794480371790-479-71",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 210,
+            "y": 677
+          }
+        },
+        {
+          "id": "edge-1794480371790-492-643",
+          "source": "node-1794480371790-479-71",
+          "target": "node-1794480371790-480-599",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Có",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 210,
+              "y": 814
+            },
+            {
+              "x": 118,
+              "y": 814
+            }
+          ],
+          "labelPosition": {
+            "x": 164,
+            "y": 814
+          }
+        },
+        {
+          "id": "edge-1794480371790-493-377",
+          "source": "node-1794480371790-480-599",
+          "target": "node-1794480371790-478-1",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Cập nhật xem trước",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "left",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 0,
+              "y": 864
+            },
+            {
+              "x": 0,
+              "y": 627
+            }
+          ],
+          "labelPosition": {
+            "x": 0,
+            "y": 746
+          }
+        },
+        {
+          "id": "edge-1794480371790-494-504",
+          "source": "node-1794480371790-479-71",
+          "target": "node-1794480371790-481-992",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không / Đã ổn",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 312,
+              "y": 746
+            }
+          ],
+          "labelPosition": {
+            "x": 312,
+            "y": 790
+          }
+        },
+        {
+          "id": "edge-1794480371790-495-591",
+          "source": "node-1794480371790-481-992",
+          "target": "node-1794480371790-482-446",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 650,
+              "y": 864
+            }
+          ],
+          "labelPosition": {
+            "x": 517,
+            "y": 864
+          }
+        },
+        {
+          "id": "edge-1794480371790-496-225",
+          "source": "node-1794480371790-482-446",
+          "target": "node-1794480371790-483-495",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 210,
+              "y": 964
+            }
+          ],
+          "labelPosition": {
+            "x": 384,
+            "y": 964
+          }
+        }
+      ],
+      "groups": []
+    },
+    "flow-1794480472029": {
+      "id": "flow-1794480472029",
+      "name": "Soạn và gửi thông báo cho khách hàng",
+      "orientation": "vertical",
+      "parentFlowId": "flow-root-1794464204170",
+      "source": {
+        "type": "node",
+        "id": "node-1794480402180"
+      },
+      "nameLocked": false,
+      "createdAt": 1794480472029,
+      "updatedAt": 1794480501662,
+      "lanes": [
+        {
+          "id": "lane-1794480477940-498-973",
+          "name": "Nhân viên bảo hiểm (Bên mình)",
+          "color": "#ecfeff",
+          "order": 0
+        },
+        {
+          "id": "lane-1794480477940-499-155",
+          "name": "Phần mềm AMS & AI",
+          "color": "#f0f9ff",
+          "order": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794480477940-501-393",
+          "type": "start",
+          "label": "[TBD] Đã chốt tỷ lệ lỗi sau thương lượng\n& có báo cáo nguồn hợp lệ",
+          "laneId": "lane-1794480477940-498-973",
+          "x": 112,
+          "y": 72,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480477940-502-485",
+          "type": "task",
+          "label": "[TBD] Kiểm tra điều kiện\n(đã xác nhận tỷ lệ chốt / tranh chấp)",
+          "laneId": "lane-1794480477940-499-155",
+          "x": 158,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480477940-503-417",
+          "type": "task",
+          "label": "[TBD] AI tạo dự thảo thông báo gồm\ncác khối nội dung & khối tranh chấp",
+          "laneId": "lane-1794480477940-499-155",
+          "x": 158,
+          "y": 260,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480477940-504-623",
+          "type": "task",
+          "label": "[TBD] Chọn kênh gửi (Kakao / Email / SMS),\nbật-tắt & chỉnh sửa các khối nội dung",
+          "laneId": "lane-1794480477940-498-973",
+          "x": 98,
+          "y": 360,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480477940-505-183",
+          "type": "task",
+          "label": "[TBD] Bấm \"Duyệt nội dung\" thông báo",
+          "laneId": "lane-1794480477940-498-973",
+          "x": 98,
+          "y": 460,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480477940-506-822",
+          "type": "decision",
+          "label": "[TBD] Các khối đang bật\nđều có nội dung hợp lệ?",
+          "laneId": "lane-1794480477940-499-155",
+          "x": 164,
+          "y": 586,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480477940-507-790",
+          "type": "task",
+          "label": "[TBD] Cảnh báo yêu cầu điền đủ nội dung\ncho các khối đang bật",
+          "laneId": "lane-1794480477940-499-155",
+          "x": 46,
+          "y": 735,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480477940-508-92",
+          "type": "task",
+          "label": "[TBD] Ghi nhận trạng thái đã duyệt\n& cho phép gửi thông báo",
+          "laneId": "lane-1794480477940-499-155",
+          "x": 260,
+          "y": 735,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480477940-509-77",
+          "type": "task",
+          "label": "[TBD] Bấm \"Gửi thông báo\" cho khách hàng",
+          "laneId": "lane-1794480477940-498-973",
+          "x": 98,
+          "y": 835,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794480477940-510-709",
+          "type": "end",
+          "label": "[TBD] Gửi thông báo qua kênh đã chọn,\nlưu phiên bản (v1, v2...) & ghi log",
+          "laneId": "lane-1794480477940-499-155",
+          "x": 158,
+          "y": 935,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794480477940-513-318",
+          "source": "node-1794480477940-501-393",
+          "target": "node-1794480477940-502-485",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 608,
+              "y": 96
+            }
+          ],
+          "labelPosition": {
+            "x": 438,
+            "y": 96
+          }
+        },
+        {
+          "id": "edge-1794480477940-514-556",
+          "source": "node-1794480477940-502-485",
+          "target": "node-1794480477940-503-417",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 608,
+            "y": 240
+          }
+        },
+        {
+          "id": "edge-1794480477940-515-991",
+          "source": "node-1794480477940-503-417",
+          "target": "node-1794480477940-504-623",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 170,
+              "y": 290
+            }
+          ],
+          "labelPosition": {
+            "x": 338,
+            "y": 290
+          }
+        },
+        {
+          "id": "edge-1794480477940-516-506",
+          "source": "node-1794480477940-504-623",
+          "target": "node-1794480477940-505-183",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 440
+          }
+        },
+        {
+          "id": "edge-1794480477940-517-200",
+          "source": "node-1794480477940-505-183",
+          "target": "node-1794480477940-506-822",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 608,
+              "y": 490
+            }
+          ],
+          "labelPosition": {
+            "x": 425,
+            "y": 490
+          }
+        },
+        {
+          "id": "edge-1794480477940-518-801",
+          "source": "node-1794480477940-506-822",
+          "target": "node-1794480477940-507-790",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Chưa hợp lệ",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 602,
+              "y": 715
+            },
+            {
+              "x": 496,
+              "y": 715
+            }
+          ],
+          "labelPosition": {
+            "x": 549,
+            "y": 715
+          }
+        },
+        {
+          "id": "edge-1794480477940-519-535",
+          "source": "node-1794480477940-507-790",
+          "target": "node-1794480477940-504-623",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Bổ sung nội dung",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "right",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 596,
+              "y": 765
+            },
+            {
+              "x": 596,
+              "y": 538.5
+            },
+            {
+              "x": 310,
+              "y": 538.5
+            },
+            {
+              "x": 310,
+              "y": 390
+            }
+          ],
+          "labelPosition": {
+            "x": 453,
+            "y": 539
+          }
+        },
+        {
+          "id": "edge-1794480477940-520-34",
+          "source": "node-1794480477940-506-822",
+          "target": "node-1794480477940-508-92",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Hợp lệ",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 614,
+              "y": 715
+            },
+            {
+              "x": 710,
+              "y": 715
+            }
+          ],
+          "labelPosition": {
+            "x": 662,
+            "y": 715
+          }
+        },
+        {
+          "id": "edge-1794480477940-521-284",
+          "source": "node-1794480477940-508-92",
+          "target": "node-1794480477940-509-77",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 710,
+              "y": 815
+            },
+            {
+              "x": 170,
+              "y": 815
+            }
+          ],
+          "labelPosition": {
+            "x": 440,
+            "y": 815
+          }
+        },
+        {
+          "id": "edge-1794480477940-522-548",
+          "source": "node-1794480477940-509-77",
+          "target": "node-1794480477940-510-709",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 608,
+              "y": 865
+            }
+          ],
+          "labelPosition": {
+            "x": 430,
+            "y": 865
+          }
+        }
+      ],
+      "groups": []
+    },
+    "flow-1794475935012": {
+      "id": "flow-1794475935012",
+      "name": "Tạo hồ sơ mới,\nđiền thông tin & tải video",
+      "orientation": "vertical",
+      "parentFlowId": "flow-1794474233100",
+      "source": {
+        "type": "node",
+        "id": "node-1794475921211-259-435"
+      },
+      "nameLocked": false,
+      "createdAt": 1794475935012,
+      "updatedAt": 1794476015221,
+      "lanes": [
+        {
+          "id": "lane-1794476015197-284-594",
+          "name": "Nhân viên bảo hiểm",
+          "color": "#ecfeff",
+          "order": 0
+        },
+        {
+          "id": "lane-1794476015197-285-336",
+          "name": "Phần mềm AMS",
+          "color": "#f0f9ff",
+          "order": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794476015197-286-779",
+          "type": "start",
+          "label": "Bấm Tạo hồ sơ mới",
+          "laneId": "lane-1794476015197-284-594",
+          "x": 178,
+          "y": 90,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-287-384",
+          "type": "task",
+          "label": "Hiển thị biểu mẫu\ntạo hồ sơ mới",
+          "laneId": "lane-1794476015197-285-336",
+          "x": 138,
+          "y": 196,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-288-258",
+          "type": "task",
+          "label": "Nhập Mã hợp đồng (*)",
+          "laneId": "lane-1794476015197-284-594",
+          "x": 164,
+          "y": 296,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-289-701",
+          "type": "task",
+          "label": "Tự động tra cứu & điền\nBiển số xe, Tên khách hàng",
+          "laneId": "lane-1794476015197-285-336",
+          "x": 138,
+          "y": 396,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-290-876",
+          "type": "task",
+          "label": "Nhập Thời điểm tai nạn (*)\n& Vị trí tai nạn (*)",
+          "laneId": "lane-1794476015197-284-594",
+          "x": 164,
+          "y": 496,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-291-505",
+          "type": "note",
+          "label": "Bắt buộc (*): Mã HĐ, Biển số, Tên KH,\nThời điểm & Vị trí tai nạn\n(Biển số & Tên KH tự điền theo Mã HĐ)",
+          "laneId": "lane-1794476015197-285-336",
+          "x": 142,
+          "y": 82,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-292-297",
+          "type": "task",
+          "label": "Tải lên video tai nạn\n(tối đa 4 nguồn, mỗi nguồn 1 video)\nAI đọc video & tạo summary",
+          "laneId": "lane-1794476015197-284-594",
+          "x": 164,
+          "y": 596,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-293-218",
+          "type": "note",
+          "label": "Bắt buộc ít nhất 1 video hợp lệ\n(MP4/MOV, tối đa 180 giây, 200 MB)",
+          "laneId": "lane-1794476015197-284-594",
+          "x": 76,
+          "y": 696,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-294-121",
+          "type": "task",
+          "label": "Xem, sửa hoặc xác nhận summary\n& nộp hồ sơ phân tích",
+          "laneId": "lane-1794476015197-284-594",
+          "x": 292,
+          "y": 698,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-295-863",
+          "type": "task",
+          "label": "Kiểm tra trường bắt buộc\n& điều kiện ít nhất 1 video",
+          "laneId": "lane-1794476015197-285-336",
+          "x": 138,
+          "y": 800,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-296-18",
+          "type": "decision",
+          "label": "Thông tin & video\nhợp lệ chưa?",
+          "laneId": "lane-1794476015197-285-336",
+          "x": 144,
+          "y": 907,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-297-682",
+          "type": "task",
+          "label": "Không cho phép tạo vụ việc",
+          "laneId": "lane-1794476015197-285-336",
+          "x": 36,
+          "y": 1037,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-298-160",
+          "type": "task",
+          "label": "Lưu hồ sơ mới &\nkhởi tạo dữ liệu video",
+          "laneId": "lane-1794476015197-285-336",
+          "x": 230,
+          "y": 1037,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476015197-299-644",
+          "type": "end",
+          "label": "Chuyển sang\nAI phân tích video",
+          "laneId": "lane-1794476015197-285-336",
+          "x": 152,
+          "y": 1137,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794476015197-300-853",
+          "source": "node-1794476015197-286-779",
+          "target": "node-1794476015197-287-384",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": -6,
+          "waypoints": [
+            {
+              "x": 236,
+              "y": 167
+            },
+            {
+              "x": 676,
+              "y": 167
+            }
+          ],
+          "labelPosition": {
+            "x": 456,
+            "y": 167
+          }
+        },
+        {
+          "id": "edge-1794476015197-301-388",
+          "source": "node-1794476015197-287-384",
+          "target": "node-1794476015197-288-258",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 236,
+              "y": 226
+            }
+          ],
+          "labelPosition": {
+            "x": 423,
+            "y": 226
+          }
+        },
+        {
+          "id": "edge-1794476015197-302-58",
+          "source": "node-1794476015197-288-258",
+          "target": "node-1794476015197-289-701",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 682,
+              "y": 326
+            }
+          ],
+          "labelPosition": {
+            "x": 495,
+            "y": 326
+          }
+        },
+        {
+          "id": "edge-1794476015197-303-606",
+          "source": "node-1794476015197-289-701",
+          "target": "node-1794476015197-290-876",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 236,
+              "y": 426
+            }
+          ],
+          "labelPosition": {
+            "x": 418,
+            "y": 426
+          }
+        },
+        {
+          "id": "edge-1794476015197-304-846",
+          "source": "node-1794476015197-290-876",
+          "target": "node-1794476015197-292-297",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 236,
+            "y": 576
+          }
+        },
+        {
+          "id": "edge-1794476015197-305-817",
+          "source": "node-1794476015197-292-297",
+          "target": "node-1794476015197-294-121",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 364,
+              "y": 626
+            }
+          ],
+          "labelPosition": {
+            "x": 364,
+            "y": 662
+          }
+        },
+        {
+          "id": "edge-1794476015197-306-935",
+          "source": "node-1794476015197-294-121",
+          "target": "node-1794476015197-295-863",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 682,
+              "y": 728
+            }
+          ],
+          "labelPosition": {
+            "x": 559,
+            "y": 728
+          }
+        },
+        {
+          "id": "edge-1794476015197-307-788",
+          "source": "node-1794476015197-295-863",
+          "target": "node-1794476015197-296-18",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 682,
+            "y": 880
+          }
+        },
+        {
+          "id": "edge-1794476015197-308-985",
+          "source": "node-1794476015197-291-505",
+          "target": "node-1794476015197-287-384",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "none",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 682,
+              "y": 176
+            },
+            {
+              "x": 688,
+              "y": 176
+            }
+          ],
+          "labelPosition": {
+            "x": 682,
+            "y": 190
+          }
+        },
+        {
+          "id": "edge-1794476015197-309-419",
+          "source": "node-1794476015197-292-297",
+          "target": "node-1794476015197-293-218",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "none",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 236,
+              "y": 676
+            },
+            {
+              "x": 144,
+              "y": 676
+            }
+          ],
+          "labelPosition": {
+            "x": 190,
+            "y": 676
+          }
+        },
+        {
+          "id": "edge-1794476015197-310-558",
+          "source": "node-1794476015197-296-18",
+          "target": "node-1794476015197-297-682",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Thiếu / Lỗi",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 580,
+              "y": 949
+            }
+          ],
+          "labelPosition": {
+            "x": 580,
+            "y": 993
+          }
+        },
+        {
+          "id": "edge-1794476015197-311-885",
+          "source": "node-1794476015197-297-682",
+          "target": "node-1794476015197-290-876",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Nhập bổ sung",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "right",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 670,
+              "y": 1067
+            },
+            {
+              "x": 670,
+              "y": 778
+            },
+            {
+              "x": 336,
+              "y": 778
+            },
+            {
+              "x": 336,
+              "y": 526
+            }
+          ],
+          "labelPosition": {
+            "x": 503,
+            "y": 778
+          }
+        },
+        {
+          "id": "edge-1794476015197-312-475",
+          "source": "node-1794476015197-296-18",
+          "target": "node-1794476015197-298-160",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Hợp lệ",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 682,
+              "y": 1017
+            },
+            {
+              "x": 774,
+              "y": 1017
+            }
+          ],
+          "labelPosition": {
+            "x": 728,
+            "y": 1017
+          }
+        },
+        {
+          "id": "edge-1794476015197-313-770",
+          "source": "node-1794476015197-298-160",
+          "target": "node-1794476015197-299-644",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 774,
+              "y": 1117
+            },
+            {
+              "x": 682,
+              "y": 1117
+            }
+          ],
+          "labelPosition": {
+            "x": 728,
+            "y": 1117
+          }
+        }
+      ],
+      "groups": []
+    },
+    "flow-1794476152933": {
+      "id": "flow-1794476152933",
+      "name": "Tự tìm & chọn tình huống\nva chạm thủ công",
+      "orientation": "vertical",
+      "parentFlowId": "flow-1794474233100",
+      "source": {
+        "type": "node",
+        "id": "node-1794475921211-265-563"
+      },
+      "nameLocked": false,
+      "createdAt": 1794476152933,
+      "updatedAt": 1794476163319,
+      "lanes": [
+        {
+          "id": "lane-1794476163309-315-161",
+          "name": "Nhân viên bảo hiểm",
+          "color": "#ecfeff",
+          "order": 0
+        },
+        {
+          "id": "lane-1794476163309-316-943",
+          "name": "Phần mềm AMS",
+          "color": "#f0f9ff",
+          "order": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794476163309-317-317",
+          "type": "start",
+          "label": "Chọn Tự tìm tình huống\nva chạm thủ công",
+          "laneId": "lane-1794476163309-315-161",
+          "x": 112,
+          "y": 72,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476163309-318-131",
+          "type": "task",
+          "label": "Mở danh mục & bộ lọc\ntình huống va chạm",
+          "laneId": "lane-1794476163309-316-943",
+          "x": 98,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476163309-319-922",
+          "type": "task",
+          "label": "Nhập từ khóa / mã tình huống\nhoặc lọc loại đường, loại va chạm",
+          "laneId": "lane-1794476163309-315-161",
+          "x": 98,
+          "y": 260,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476163309-320-399",
+          "type": "task",
+          "label": "Tìm kiếm & hiển thị\ndanh sách tình huống phù hợp",
+          "laneId": "lane-1794476163309-316-943",
+          "x": 98,
+          "y": 360,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476163309-321-880",
+          "type": "decision",
+          "label": "Có kết quả\nphù hợp không?",
+          "laneId": "lane-1794476163309-316-943",
+          "x": 104,
+          "y": 467,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476163309-322-593",
+          "type": "task",
+          "label": "Báo không tìm thấy,\ngợi ý đổi từ khóa / bộ lọc",
+          "laneId": "lane-1794476163309-316-943",
+          "x": 98,
+          "y": 597,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476163309-323-494",
+          "type": "task",
+          "label": "Chọn xem 1 tình huống\n(mô tả & tỉ lệ lỗi gốc)",
+          "laneId": "lane-1794476163309-315-161",
+          "x": 98,
+          "y": 597,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476163309-324-524",
+          "type": "decision",
+          "label": "Đúng tình huống\ncần tìm chưa?",
+          "laneId": "lane-1794476163309-315-161",
+          "x": 104,
+          "y": 704,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476163309-325-31",
+          "type": "task",
+          "label": "Bấm Áp dụng tình huống",
+          "laneId": "lane-1794476163309-315-161",
+          "x": 98,
+          "y": 834,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476163309-326-273",
+          "type": "end",
+          "label": "Lưu tình huống &\ntỉ lệ lỗi gốc cho hồ sơ",
+          "laneId": "lane-1794476163309-316-943",
+          "x": 112,
+          "y": 934,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794476163309-327-372",
+          "source": "node-1794476163309-317-317",
+          "target": "node-1794476163309-318-131",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 510,
+              "y": 96
+            }
+          ],
+          "labelPosition": {
+            "x": 374,
+            "y": 96
+          }
+        },
+        {
+          "id": "edge-1794476163309-328-130",
+          "source": "node-1794476163309-318-131",
+          "target": "node-1794476163309-319-922",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 170,
+              "y": 190
+            }
+          ],
+          "labelPosition": {
+            "x": 299,
+            "y": 190
+          }
+        },
+        {
+          "id": "edge-1794476163309-329-608",
+          "source": "node-1794476163309-319-922",
+          "target": "node-1794476163309-320-399",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 510,
+              "y": 284
+            }
+          ],
+          "labelPosition": {
+            "x": 391,
+            "y": 284
+          }
+        },
+        {
+          "id": "edge-1794476163309-330-270",
+          "source": "node-1794476163309-320-399",
+          "target": "node-1794476163309-321-880",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 510,
+            "y": 440
+          }
+        },
+        {
+          "id": "edge-1794476163309-331-470",
+          "source": "node-1794476163309-321-880",
+          "target": "node-1794476163309-322-593",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 510,
+            "y": 577
+          }
+        },
+        {
+          "id": "edge-1794476163309-332-910",
+          "source": "node-1794476163309-322-593",
+          "target": "node-1794476163309-319-922",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Tìm lại",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "right",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 628,
+              "y": 627
+            },
+            {
+              "x": 628,
+              "y": 296
+            }
+          ],
+          "labelPosition": {
+            "x": 450,
+            "y": 296
+          }
+        },
+        {
+          "id": "edge-1794476163309-333-516",
+          "source": "node-1794476163309-321-880",
+          "target": "node-1794476163309-323-494",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Có",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 170,
+              "y": 509
+            }
+          ],
+          "labelPosition": {
+            "x": 302,
+            "y": 509
+          }
+        },
+        {
+          "id": "edge-1794476163309-334-269",
+          "source": "node-1794476163309-323-494",
+          "target": "node-1794476163309-324-524",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 677
+          }
+        },
+        {
+          "id": "edge-1794476163309-335-536",
+          "source": "node-1794476163309-324-524",
+          "target": "node-1794476163309-319-922",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Chưa đúng",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "left",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 32,
+              "y": 746
+            },
+            {
+              "x": 32,
+              "y": 290
+            }
+          ],
+          "labelPosition": {
+            "x": 32,
+            "y": 518
+          }
+        },
+        {
+          "id": "edge-1794476163309-336-976",
+          "source": "node-1794476163309-324-524",
+          "target": "node-1794476163309-325-31",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Đúng",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 170,
+            "y": 814
+          }
+        },
+        {
+          "id": "edge-1794476163309-337-927",
+          "source": "node-1794476163309-325-31",
+          "target": "node-1794476163309-326-273",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 510,
+              "y": 864
+            }
+          ],
+          "labelPosition": {
+            "x": 376,
+            "y": 864
+          }
+        }
+      ],
+      "groups": []
+    },
+    "flow-1794476918425": {
+      "id": "flow-1794476918425",
+      "name": "Chọn 1 tình huống\ntừ gợi ý của AI",
+      "orientation": "vertical",
+      "parentFlowId": "flow-1794474233100",
+      "source": {
+        "type": "node",
+        "id": "node-1794475921211-264-277"
+      },
+      "nameLocked": false,
+      "createdAt": 1794476918425,
+      "updatedAt": 1794477040278,
+      "lanes": [
+        {
+          "id": "lane-1794476926490-339-3",
+          "name": "Nhân viên bảo hiểm",
+          "color": "#ecfeff",
+          "order": 0
+        },
+        {
+          "id": "lane-1794476926490-340-178",
+          "name": "Phần mềm AMS & AI",
+          "color": "#f0f9ff",
+          "order": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794476926490-341-663",
+          "type": "start",
+          "label": "Mở màn hình kết quả\nAI gợi ý tình huống",
+          "laneId": "lane-1794476926490-339-3",
+          "x": 162,
+          "y": 72,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476926490-342-318",
+          "type": "task",
+          "label": "Hiển thị danh sách tình huống\nxếp hạng & tỉ lệ lỗi gốc & tỷ lệ tự tin",
+          "laneId": "lane-1794476926490-340-178",
+          "x": 98,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476926490-343-315",
+          "type": "task",
+          "label": "Click chọn 1 tình huống\nđể xem chi tiết",
+          "laneId": "lane-1794476926490-339-3",
+          "x": 148,
+          "y": 260,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476926490-344-972",
+          "type": "task",
+          "label": "Hiện vai trò 2 xe (A/B) &\nbảng đối chiếu điều kiện + mốc video & video hoặc hình ảnh minh hoạ tình huống",
+          "laneId": "lane-1794476926490-340-178",
+          "x": 98,
+          "y": 360,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476926490-345-721",
+          "type": "decision",
+          "label": "Cần đối chiếu\nmốc trên video không?",
+          "laneId": "lane-1794476926490-339-3",
+          "x": 154,
+          "y": 467,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476926490-346-785",
+          "type": "task",
+          "label": "Click vào mốc thời gian\ntrên bảng đối chiếu",
+          "laneId": "lane-1794476926490-339-3",
+          "x": 148,
+          "y": 597,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476926490-347-644",
+          "type": "task",
+          "label": "Tua video đến đúng\nkhoảnh khắc tương ứng",
+          "laneId": "lane-1794476926490-340-178",
+          "x": 98,
+          "y": 697,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476926490-348-904",
+          "type": "decision",
+          "label": "Tình huống này\nđã phù hợp chưa?",
+          "laneId": "lane-1794476926490-339-3",
+          "x": 154,
+          "y": 810,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476926490-349-515",
+          "type": "task",
+          "label": "Nhắn chat yêu cầu AI\nđổi tình huống phù hợp hơn",
+          "laneId": "lane-1794476926490-339-3",
+          "x": 46,
+          "y": 946,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476926490-350-426",
+          "type": "task",
+          "label": "AI phản hồi & đề xuất\ntình huống mới",
+          "laneId": "lane-1794476926490-340-178",
+          "x": 98,
+          "y": 1046,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476926490-351-789",
+          "type": "task",
+          "label": "Bấm Tiếp tục để chốt\ntình huống đã chọn",
+          "laneId": "lane-1794476926490-339-3",
+          "x": 250,
+          "y": 946,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794476926490-352-780",
+          "type": "end",
+          "label": "Lưu tình huống & chuyển sang\ngợi ý tăng/giảm lỗi",
+          "laneId": "lane-1794476926490-340-178",
+          "x": 112,
+          "y": 1146,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794476926490-353-979",
+          "source": "node-1794476926490-341-663",
+          "target": "node-1794476926490-342-318",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 620,
+              "y": 96
+            }
+          ],
+          "labelPosition": {
+            "x": 459,
+            "y": 96
+          }
+        },
+        {
+          "id": "edge-1794476926490-354-185",
+          "source": "node-1794476926490-342-318",
+          "target": "node-1794476926490-343-315",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 220,
+              "y": 190
+            }
+          ],
+          "labelPosition": {
+            "x": 379,
+            "y": 190
+          }
+        },
+        {
+          "id": "edge-1794476926490-355-696",
+          "source": "node-1794476926490-343-315",
+          "target": "node-1794476926490-344-972",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 620,
+              "y": 284
+            }
+          ],
+          "labelPosition": {
+            "x": 461,
+            "y": 284
+          }
+        },
+        {
+          "id": "edge-1794476926490-356-282",
+          "source": "node-1794476926490-344-972",
+          "target": "node-1794476926490-345-721",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 220,
+              "y": 390
+            }
+          ],
+          "labelPosition": {
+            "x": 374,
+            "y": 390
+          }
+        },
+        {
+          "id": "edge-1794476926490-357-570",
+          "source": "node-1794476926490-345-721",
+          "target": "node-1794476926490-346-785",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Có",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 214,
+              "y": 577
+            },
+            {
+              "x": 220,
+              "y": 577
+            }
+          ],
+          "labelPosition": {
+            "x": 220,
+            "y": 635
+          }
+        },
+        {
+          "id": "edge-1794476926490-358-474",
+          "source": "node-1794476926490-346-785",
+          "target": "node-1794476926490-347-644",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 620,
+              "y": 627
+            }
+          ],
+          "labelPosition": {
+            "x": 461,
+            "y": 627
+          }
+        },
+        {
+          "id": "edge-1794476926490-359-858",
+          "source": "node-1794476926490-347-644",
+          "target": "node-1794476926490-348-904",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 226,
+              "y": 727
+            }
+          ],
+          "labelPosition": {
+            "x": 382,
+            "y": 727
+          }
+        },
+        {
+          "id": "edge-1794476926490-360-530",
+          "source": "node-1794476926490-345-721",
+          "target": "node-1794476926490-348-904",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 6,
+          "targetOffset": -6,
+          "waypoints": [
+            {
+              "x": 226,
+              "y": 575.5
+            },
+            {
+              "x": 114,
+              "y": 575.5
+            },
+            {
+              "x": 114,
+              "y": 779.5
+            },
+            {
+              "x": 214,
+              "y": 779.5
+            }
+          ],
+          "labelPosition": {
+            "x": 114,
+            "y": 678
+          }
+        },
+        {
+          "id": "edge-1794476926490-361-134",
+          "source": "node-1794476926490-348-904",
+          "target": "node-1794476926490-343-315",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Xem gợi ý khác",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "left",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 98,
+              "y": 852
+            },
+            {
+              "x": 98,
+              "y": 290
+            }
+          ],
+          "labelPosition": {
+            "x": 98,
+            "y": 571
+          }
+        },
+        {
+          "id": "edge-1794476926490-362-55",
+          "source": "node-1794476926490-348-904",
+          "target": "node-1794476926490-349-515",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Chưa phù hợp",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 214,
+              "y": 926
+            },
+            {
+              "x": 118,
+              "y": 926
+            }
+          ],
+          "labelPosition": {
+            "x": 166,
+            "y": 926
+          }
+        },
+        {
+          "id": "edge-1794476926490-363-988",
+          "source": "node-1794476926490-349-515",
+          "target": "node-1794476926490-350-426",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 118,
+              "y": 1020
+            },
+            {
+              "x": 620,
+              "y": 1020
+            }
+          ],
+          "labelPosition": {
+            "x": 369,
+            "y": 1020
+          }
+        },
+        {
+          "id": "edge-1794476926490-364-643",
+          "source": "node-1794476926490-350-426",
+          "target": "node-1794476926490-343-315",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Đề xuất mới",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "right",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 738,
+              "y": 1076
+            },
+            {
+              "x": 738,
+              "y": 296
+            }
+          ],
+          "labelPosition": {
+            "x": 738,
+            "y": 686
+          }
+        },
+        {
+          "id": "edge-1794476926490-365-910",
+          "source": "node-1794476926490-348-904",
+          "target": "node-1794476926490-351-789",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Phù hợp",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 226,
+              "y": 926
+            },
+            {
+              "x": 322,
+              "y": 926
+            }
+          ],
+          "labelPosition": {
+            "x": 274,
+            "y": 926
+          }
+        },
+        {
+          "id": "edge-1794476926490-366-507",
+          "source": "node-1794476926490-351-789",
+          "target": "node-1794476926490-352-780",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 322,
+              "y": 1030
+            },
+            {
+              "x": 514,
+              "y": 1030
+            },
+            {
+              "x": 514,
+              "y": 1128
+            },
+            {
+              "x": 620,
+              "y": 1128
+            }
+          ],
+          "labelPosition": {
+            "x": 418,
+            "y": 1030
+          }
+        }
+      ],
+      "groups": []
+    },
+    "flow-1794477451920": {
+      "id": "flow-1794477451920",
+      "name": "Thương lượng tỷ lệ lỗi",
+      "orientation": "vertical",
+      "parentFlowId": "flow-1794474233100",
+      "source": {
+        "type": "group",
+        "id": "group-1794477274430"
+      },
+      "nameLocked": false,
+      "createdAt": 1794477451920,
+      "updatedAt": 1794477487577,
+      "lanes": [
+        {
+          "id": "lane-1794477459159-368-155",
+          "name": "Nhân viên bảo hiểm",
+          "color": "#ecfeff",
+          "order": 0
+        },
+        {
+          "id": "lane-1794477459159-369-913",
+          "name": "Phần mềm AMS & AI",
+          "color": "#f0f9ff",
+          "order": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-1794477459159-370-949",
+          "type": "start",
+          "label": "Chuyển sang bước đánh giá\nyếu tố tăng/giảm lỗi",
+          "laneId": "lane-1794477459159-368-155",
+          "x": 112,
+          "y": 72,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794477459159-371-763",
+          "type": "task",
+          "label": "AI phân tích yếu tố tăng/giảm\n(+/- %) & lý do giải thích",
+          "laneId": "lane-1794477459159-369-913",
+          "x": 98,
+          "y": 160,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794477459159-372-783",
+          "type": "task",
+          "label": "Hiển thị tỉ lệ lỗi gốc,\ndanh sách yếu tố & lập luận về yếu tố",
+          "laneId": "lane-1794477459159-369-913",
+          "x": 98,
+          "y": 260,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794477459159-373-75",
+          "type": "task",
+          "label": "Xem yếu tố & cập nhật\ntrạng thái từng yếu tố",
+          "laneId": "lane-1794477459159-368-155",
+          "x": 98,
+          "y": 360,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794477459159-374-527",
+          "type": "task",
+          "label": "Tự động tính & cập nhật lại\ntỉ lệ lỗi (Xe A % : Xe B %)",
+          "laneId": "lane-1794477459159-369-913",
+          "x": 98,
+          "y": 460,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794477459159-375-675",
+          "type": "decision",
+          "label": "Cần dùng AI điều chỉnh\nhay chọn tỉ lệ khác?",
+          "laneId": "lane-1794477459159-368-155",
+          "x": 104,
+          "y": 586,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794477459159-376-369",
+          "type": "task",
+          "label": "Nhắn AI đổi tỉ lệ lỗi\nhoặc tự chọn tỉ lệ khác",
+          "laneId": "lane-1794477459159-368-155",
+          "x": 98,
+          "y": 735,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794477459159-377-219",
+          "type": "task",
+          "label": "AI gợi ý lập luận & cập nhật\ntỉ lệ lỗi mới theo yêu cầu",
+          "laneId": "lane-1794477459159-369-913",
+          "x": 98,
+          "y": 835,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794477459159-378-307",
+          "type": "decision",
+          "label": "Đã chốt được\ntỉ lệ lỗi đề xuất chưa?",
+          "laneId": "lane-1794477459159-368-155",
+          "x": 104,
+          "y": 942,
+          "childFlowId": null
+        },
+        {
+          "id": "node-1794477459159-379-933",
+          "type": "end",
+          "label": "Lưu yếu tố & tỉ lệ lỗi,\nsang xem bằng chứng",
+          "laneId": "lane-1794477459159-369-913",
+          "x": 112,
+          "y": 1072,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-1794477459159-380-64",
+          "source": "node-1794477459159-370-949",
+          "target": "node-1794477459159-371-763",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 522,
+              "y": 96
+            }
+          ],
+          "labelPosition": {
+            "x": 385,
+            "y": 96
+          }
+        },
+        {
+          "id": "edge-1794477459159-381-599",
+          "source": "node-1794477459159-371-763",
+          "target": "node-1794477459159-372-783",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [],
+          "labelPosition": {
+            "x": 522,
+            "y": 240
+          }
+        },
+        {
+          "id": "edge-1794477459159-382-461",
+          "source": "node-1794477459159-372-783",
+          "target": "node-1794477459159-373-75",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 170,
+              "y": 290
+            }
+          ],
+          "labelPosition": {
+            "x": 305,
+            "y": 290
+          }
+        },
+        {
+          "id": "edge-1794477459159-383-891",
+          "source": "node-1794477459159-373-75",
+          "target": "node-1794477459159-374-527",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 522,
+              "y": 390
+            }
+          ],
+          "labelPosition": {
+            "x": 387,
+            "y": 390
+          }
+        },
+        {
+          "id": "edge-1794477459159-384-169",
+          "source": "node-1794477459159-374-527",
+          "target": "node-1794477459159-375-675",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 170,
+              "y": 490
+            }
+          ],
+          "labelPosition": {
+            "x": 300,
+            "y": 490
+          }
+        },
+        {
+          "id": "edge-1794477459159-385-752",
+          "source": "node-1794477459159-375-675",
+          "target": "node-1794477459159-376-369",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Có",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": -6,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 164,
+              "y": 715
+            },
+            {
+              "x": 170,
+              "y": 715
+            }
+          ],
+          "labelPosition": {
+            "x": 170,
+            "y": 773
+          }
+        },
+        {
+          "id": "edge-1794477459159-386-756",
+          "source": "node-1794477459159-376-369",
+          "target": "node-1794477459159-377-219",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 522,
+              "y": 765
+            }
+          ],
+          "labelPosition": {
+            "x": 387,
+            "y": 765
+          }
+        },
+        {
+          "id": "edge-1794477459159-387-141",
+          "source": "node-1794477459159-377-219",
+          "target": "node-1794477459159-378-307",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 6,
+          "waypoints": [
+            {
+              "x": 176,
+              "y": 865
+            }
+          ],
+          "labelPosition": {
+            "x": 303,
+            "y": 865
+          }
+        },
+        {
+          "id": "edge-1794477459159-388-882",
+          "source": "node-1794477459159-375-675",
+          "target": "node-1794477459159-378-307",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Không",
+          "color": "#475569",
+          "sourceHandle": "bottom",
+          "targetHandle": "top",
+          "sourceOffset": 6,
+          "targetOffset": -6,
+          "waypoints": [
+            {
+              "x": 176,
+              "y": 713.5
+            },
+            {
+              "x": 64,
+              "y": 713.5
+            },
+            {
+              "x": 64,
+              "y": 917.5
+            },
+            {
+              "x": 164,
+              "y": 917.5
+            }
+          ],
+          "labelPosition": {
+            "x": 64,
+            "y": 816
+          }
+        },
+        {
+          "id": "edge-1794477459159-389-860",
+          "source": "node-1794477459159-378-307",
+          "target": "node-1794477459159-373-75",
+          "lineStyle": "dashed",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Chỉnh lại",
+          "color": "#475569",
+          "sourceHandle": "left",
+          "targetHandle": "left",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 52,
+              "y": 984
+            },
+            {
+              "x": 52,
+              "y": 390
+            }
+          ],
+          "labelPosition": {
+            "x": 52,
+            "y": 687
+          }
+        },
+        {
+          "id": "edge-1794477459159-390-819",
+          "source": "node-1794477459159-378-307",
+          "target": "node-1794477459159-379-933",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Đã chốt",
+          "color": "#475569",
+          "sourceHandle": "right",
+          "targetHandle": "top",
+          "sourceOffset": 0,
+          "targetOffset": 0,
+          "waypoints": [
+            {
+              "x": 522,
+              "y": 984
+            }
+          ],
+          "labelPosition": {
+            "x": 384,
+            "y": 984
+          }
+        }
+      ],
+      "groups": []
+    }
+  },
+  "rootOrder": [
+    "flow-root-1794455460287",
+    "flow-root-1794455739322",
+    "flow-root-1794464204170"
+  ],
+  "sequenceLinks": [
+    {
+      "id": "seq-1794478965604-8127",
+      "fromFlowId": "flow-1794474233100",
+      "toFlowId": "flow-1794478651525",
+      "label": "",
+      "createdAt": 1794478965604
+    },
+    {
+      "id": "seq-1794478974901-2047",
+      "fromFlowId": "flow-1794478651525",
+      "toFlowId": "flow-1794477623257",
+      "label": "",
+      "createdAt": 1794478974901
+    }
+  ],
+  "savedAt": 1796193889973
+}

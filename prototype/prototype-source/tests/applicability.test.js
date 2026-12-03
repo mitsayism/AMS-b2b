@@ -1,0 +1,14 @@
+const assert = require('assert');
+const { renderApplicability, secondsFromTime, makeApplicability } = require('../applicability.js');
+assert.strictEqual(secondsFromTime('00:09.8'), 9.8);
+assert.strictEqual(secondsFromTime('00:08~00:15'), 8);
+assert.strictEqual(secondsFromTime('invalid'), null);
+const markup = renderApplicability('A <script> {c1} & {missing}', [{id:'c1', highlight:'<b>lane</b>',time:'00:09.8',cam:1}]);
+assert(markup.includes('&lt;script&gt;'));
+assert(markup.includes('&lt;b&gt;lane&lt;/b&gt;'));
+assert(markup.includes('type="button"'));
+assert(markup.includes('{missing}'));
+const data = makeApplicability({desc:'Đi thẳng',conditions:[{id:'x',name:'1. 차선 (Cùng làn)',frame:'00:09.5'}]});
+assert(data.kniaProse.includes('{x}'));
+assert.strictEqual(data.kniaBasis[0].time,'00:09.5');
+console.log('Applicability checks passed');

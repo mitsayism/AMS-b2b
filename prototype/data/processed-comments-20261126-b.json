@@ -1,0 +1,52 @@
+[
+  {
+    "screen": "usecase",
+    "anchorRoot": "usecase",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1)",
+    "region": null,
+    "id": "mwx5w5npycve",
+    "title": "+ Thư mục▾ Tài khoản và truy cậpUC-22 · Đăng nhập và quản lý tài khoản",
+    "text": "ý là croll tất cả ko phải scroll trong mỗi thư mục",
+    "createdAt": "2026-11-26T06:18:47.077Z"
+  },
+  {
+    "screen": "usecase",
+    "anchorRoot": "usecase",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1) > input:nth-of-type(1)",
+    "region": null,
+    "id": "mwx78o9dfclq",
+    "title": "Tìm use case",
+    "text": "cố định",
+    "createdAt": "2026-11-26T06:56:30.673Z"
+  },
+  {
+    "screen": "usecase",
+    "anchorRoot": "usecase",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+    "region": null,
+    "id": "mwx78t21vdyc",
+    "title": "+ Thư mục",
+    "text": "cố định",
+    "createdAt": "2026-11-26T06:56:36.889Z"
+  },
+  {
+    "screen": "prototype",
+    "anchorRoot": "prototype",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1)",
+    "region": null,
+    "id": "mwx7hxa3lr58",
+    "title": "Thông tin nghiệp vụUse case liên quanUC-04 · Xem và đối chiếu videoUC-",
+    "text": "thme một cái dải để chỉnh độ rộng hai view",
+    "createdAt": "2026-11-26T07:03:42.267Z"
+  },
+  {
+    "screen": "prototype",
+    "anchorRoot": "prototype",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1) > div:nth-of-type(2) > details:nth-of-type(1)",
+    "region": null,
+    "id": "mwx7i9hd2r07",
+    "title": "2. Loại bằng chứngNgười dùng có thể loại bằng chứng khỏi kết quả.",
+    "text": "bỏ cái viền xám ở dưới",
+    "createdAt": "2026-11-26T07:03:58.081Z"
+  }
+]

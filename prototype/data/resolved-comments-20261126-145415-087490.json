@@ -1,0 +1,35 @@
+[
+  {
+    "screen": "prototype",
+    "anchorRoot": "prototype",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1)",
+    "region": null,
+    "id": "mwx8de171r2v",
+    "title": "UC-04 · Xem và đối chiếu videoTổng quanMục tiêuNhân viên kiểm tra diễn",
+    "text": "cố định nút quay lại và tên UC, còn lại scroll, áp dụng cho tất cả chỗ cần hiển thị chi tiết UC",
+    "createdAt": "2026-11-26T07:28:10.315Z",
+    "resolved": true
+  },
+  {
+    "screen": "flow",
+    "anchorRoot": "flow",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1)",
+    "region": null,
+    "id": "mwx8o704y1bk",
+    "title": "Liên kết nghiệp vụĐối chiếu hồ sơ & thương lượng tỷ lệ lỗi · node-1794",
+    "text": "xoá text đối chiếu hồ sơ...",
+    "createdAt": "2026-11-26T07:36:34.421Z",
+    "resolved": true
+  },
+  {
+    "screen": "usecase",
+    "anchorRoot": "usecase",
+    "path": "div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(2)",
+    "region": null,
+    "id": "mwx8uwq2gptm",
+    "title": "Tổng quanMục tiêuTạo mô tả sự kiện, keyframe và chart ứng viên từ vide",
+    "text": "cần thay đổi màu và level của các thông tin để mình nhìn cho dễ, áp dụng cho tất cả block trong 1 UC",
+    "createdAt": "2026-11-26T07:41:47.690Z",
+    "resolved": true
+  }
+]

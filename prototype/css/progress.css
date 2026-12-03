@@ -1,0 +1,180 @@
+/* Progress-from-IA summary strip, progress bars, blocker badges, and column picker. */
+.ia-progress-summary {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ia-summary-card {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--hub-border, #dce3ee);
+  border-radius: 10px;
+  background: #fff;
+}
+.ia-summary-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--hub-text-muted, #64748b);
+}
+.ia-summary-value {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--hub-text, #1f2937);
+}
+.ia-summary-card.is-blocked .ia-summary-value { color: #b42318; }
+.ia-summary-card.is-done .ia-summary-value { color: #16734f; }
+
+.ia-pct-cell {
+  display: grid;
+  gap: 4px;
+  min-width: 72px;
+}
+.ia-pct-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--hub-text, #1f2937);
+}
+.ia-pct-badge {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #eeefff;
+  color: #5145d8;
+  font-weight: 700;
+}
+.ia-pct-bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #e5e8ef;
+  overflow: hidden;
+}
+.ia-pct-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #5145d8;
+}
+.ia-pct-fill.is-done { background: #16a34a; }
+.ia-pct-fill.is-warn { background: #d97706; }
+
+.ia-status-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  justify-self: start;
+  width: max-content;
+  max-width: 100%;
+  height: auto;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: #f1f4fa;
+  color: #475569;
+}
+.ia-pct-cell {
+  align-self: center;
+}
+.ia-function-row {
+  gap: 10px;
+}
+.ia-status-pill.is-doing { background: #eef2ff; color: #4338ca; }
+.ia-status-pill.is-done { background: #eaf8f1; color: #16734f; }
+.ia-status-pill.is-risk { background: #fff8df; color: #9a6700; }
+.ia-status-pill.is-blocked { background: #fef2f2; color: #b91c1c; }
+
+.ia-blocker-cell {
+  font-size: 12px;
+  line-height: 1.35;
+  color: #b42318;
+  max-width: 220px;
+}
+.ia-blocker-empty { color: #94a3b8; }
+
+.ia-cols-dialog {
+  width: min(440px, 92vw);
+}
+.ia-cols-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0 16px;
+}
+.ia-cols-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--hub-border, #dce3ee);
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ia-cols-item input:disabled + span { color: var(--hub-text-muted, #64748b); }
+.ia-cols-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ia-drawer-divider {
+  margin: 16px 0 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--hub-border, #dce3ee);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #5145d8;
+}
+.ia-drawer-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.ia-drawer-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ia-drawer-overall-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 8px 0 12px;
+}
+.ia-drawer-overall-row input {
+  width: 90px;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--hub-border-control, #cbd5e4);
+  border-radius: 8px;
+}
+
+@media (max-width: 1100px) {
+  .ia-progress-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .ia-progress-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ia-cols-grid { grid-template-columns: 1fr; }
+}
+
+/* Sticky function & description columns during horizontal scroll */
+#ia #ia-table-host { overflow: auto; }
+#ia .ia-function-row { width: max-content; min-width: 100%; }
+#ia .ia-function-row > :first-child { position: sticky; left: 0; z-index: 2; background: #fff; }
+#ia .ia-column-head > :first-child { z-index: 4; background: #f0effb; }
+#ia .ia-excel-view th:nth-child(4),
+#ia .ia-excel-view td.ia-sticky-col-fn { position: sticky; left: 0; z-index: 3; }
+#ia .ia-excel-view th:nth-child(4) { z-index: 7; }
+

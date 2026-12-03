@@ -1,0 +1,112 @@
+[
+  {
+    "screen": "ia",
+    "anchorRoot": "ia",
+    "path": "div:nth-of-type(3) > div:nth-of-type(1)",
+    "region": null,
+    "id": "mwx1zwuq70jk",
+    "title": "Level 1Level 2 (Function Group)Level 3 (Sub-group)Level 4 (Function)De",
+    "text": "nút gắn flow hover vào mới thấy, và pop up mở ra, tất cả pop up nút đóng đổi thành nút x ở bên phải phía trên",
+    "createdAt": "2026-11-26T04:29:43.826Z",
+    "resolved": true
+  },
+  {
+    "screen": "usecase",
+    "anchorRoot": "usecase",
+    "path": "div:nth-of-type(2) > article:nth-of-type(1) > div:nth-of-type(1)",
+    "region": null,
+    "id": "mwx7llk2vjel",
+    "title": "FlowQuy trình TO-BE · Chọn tình huống tai nạn & duyệt bằng chứng do AM",
+    "text": "cho rộng ra nữa, tên flow chỉ cần hiển thị tên flow con thôi còn tên thư mục gốc ko cần",
+    "createdAt": "2026-11-26T07:06:33.698Z",
+    "resolved": true
+  },
+  {
+    "screen": "ia",
+    "anchorRoot": "ia",
+    "path": "div:nth-of-type(3) > div:nth-of-type(1) > section:nth-of-type(1) > button:nth-of-type(1)",
+    "region": null,
+    "id": "mwx7tvpam8cp",
+    "title": "▾MODULETài khoản và truy cập3 chức năng · 0/3 xong",
+    "text": "xoá text mấy chức năng và tiến độ xong",
+    "createdAt": "2026-11-26T07:13:00.094Z",
+    "resolved": true
+  },
+  {
+    "screen": "ia",
+    "anchorRoot": "ia",
+    "path": "div:nth-of-type(3) > div:nth-of-type(1) > section:nth-of-type(1) > button:nth-of-type(3)",
+    "region": null,
+    "id": "mwx7u65800te",
+    "title": "▾NHÓM CHỨC NĂNGTruy cập tài khoản2 chức năng",
+    "text": "xoá text số chức năng",
+    "createdAt": "2026-11-26T07:13:13.628Z",
+    "resolved": true
+  },
+  {
+    "screen": "ia",
+    "anchorRoot": "ia",
+    "path": "div:nth-of-type(3) > div:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(11) > div:nth-of-type(3) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+    "region": null,
+    "id": "mwx7vn4zoe73",
+    "title": "+ Gắn use case",
+    "text": "chỉ để nút + bỏ tẽtx Gắn user case",
+    "createdAt": "2026-11-26T07:14:22.307Z",
+    "resolved": true
+  },
+  {
+    "screen": "ia",
+    "anchorRoot": "ia",
+    "path": "div:nth-of-type(3) > div:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(11) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+    "region": null,
+    "id": "mwx7wee4hp8h",
+    "title": "+ Gắn màn",
+    "text": "bỏ text gắn màn chỉ để nút +, và áp dụng cho cả nút gắn use case hover và mới hiển thị nút +",
+    "createdAt": "2026-11-26T07:14:57.628Z",
+    "resolved": true
+  },
+  {
+    "screen": "prototype",
+    "anchorRoot": "prototype",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1)",
+    "region": null,
+    "id": "mwx81dnvtgst",
+    "title": "Thông tin nghiệp vụ← Quay lạiUC-05 · Chạy AI phân tích video- Mục tiêu",
+    "text": "format hiển thị cần giống hiển thị trong UC chi tiết",
+    "createdAt": "2026-11-26T07:18:49.963Z",
+    "resolved": true
+  },
+  {
+    "screen": "ia",
+    "anchorRoot": "ia",
+    "path": "div:nth-of-type(3) > div:nth-of-type(1) > section:nth-of-type(3) > div:nth-of-type(11) > div:nth-of-type(4) > div:nth-of-type(1) > div:nth-of-type(1) > span:nth-of-type(1) > button:nth-of-type(1)",
+    "region": null,
+    "id": "mwx82qpfro5k",
+    "title": "SCR-CUSTOMER-NOTIFY",
+    "text": "các chip UC và SCR phải hover vào mới hiênt hị nút x để xoá",
+    "createdAt": "2026-11-26T07:19:53.524Z",
+    "resolved": true
+  },
+  {
+    "screen": "ia",
+    "anchorRoot": "ia",
+    "path": "div:nth-of-type(3) > div:nth-of-type(1) > section:nth-of-type(1) > button:nth-of-type(2)",
+    "region": null,
+    "id": "mwx8fpmb9n2o",
+    "title": "▾Đăng nhập và phiên làm việc2 chức năng",
+    "text": "xoá text số chức năng",
+    "createdAt": "2026-11-26T07:29:58.643Z",
+    "resolved": true
+  },
+  {
+    "screen": "ia",
+    "anchorRoot": "ia",
+    "path": "div:nth-of-type(3) > div:nth-of-type(1) > section:nth-of-type(2) > button:nth-of-type(4)",
+    "region": null,
+    "id": "mwx8hbuz06wu",
+    "title": "+ Thêm chức năng",
+    "text": "xoá butotn này, thay bằng hover vào dưới 1 dòng chức năng thì hiển thị nút cộng để bấm vào sẽ thêm chức năng",
+    "createdAt": "2026-11-26T07:31:14.123Z",
+    "resolved": true
+  }
+]

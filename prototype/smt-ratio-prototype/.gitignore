@@ -1,0 +1,12 @@
+.secrets/
+output/
+ds-extraction/raw/
+.playwright-mcp/
+node_modules/
+dist/
+dist-package/
+storybook-static/
+*.tsbuildinfo
+scratch/*.png
+.DS_Store
+.codex-bridge/

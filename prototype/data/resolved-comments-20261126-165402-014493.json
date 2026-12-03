@@ -1,0 +1,13 @@
+[
+  {
+    "screen": "prototype",
+    "anchorRoot": "prototype",
+    "path": "div:nth-of-type(2) > aside:nth-of-type(1) > div:nth-of-type(1) > button:nth-of-type(1)",
+    "region": null,
+    "id": "mwx80zq3j3am",
+    "title": "← Quay lại",
+    "text": "xoá text quay lại",
+    "createdAt": "2026-11-26T07:18:31.899Z",
+    "resolved": true
+  }
+]
