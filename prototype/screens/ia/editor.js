@@ -984,7 +984,6 @@
       if (!group) { group = { name: module, rows: [] }; moduleGroups.push(group); }
       group.rows.push(row);
     });
-    console.log("IA Excel render", visible.length, moduleGroups.length, visible[0]);
     moduleGroups.forEach((moduleGroup) => {
       moduleIndex += 1;
       const moduleClass = moduleColors[moduleIndex % moduleColors.length];
@@ -1092,6 +1091,7 @@
               }
             });
             tr.onclick = (event) => { if (!excelSelecting && !event.target.closest("td[data-merge-column]")) drawer(row); };
+            tbody.append(tr);
           });
         });
       });
