@@ -154,12 +154,13 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !els.sidebar.hidden) closeSidebar(); });
   (async () => {
     const catalogVersion = 'business-rules-catalog-20261203-v3';
+    rules = structuredClone(seedRules);
+    selectedId = rules[0]?.id || null;
+    renderFilters(); renderTable(); renderSidebar();
     const stored = await hubStore?.load(stateKey, null);
-    if (!localStorage.getItem(catalogVersion)) {
-      rules = structuredClone(seedRules);
-      await hubStore?.save(stateKey, rules);
-      localStorage.setItem(catalogVersion, 'true');
-    } else rules = structuredClone(stored || seedRules);
+    if (stored && Array.isArray(stored) && stored.length) rules = structuredClone(stored);
+    else if (!localStorage.getItem(catalogVersion)) await hubStore?.save(stateKey, rules);
+    localStorage.setItem(catalogVersion, 'true');
     const demoMode = new URLSearchParams(location.search).get('br');
     if (demoMode === 'empty' || demoMode === 'retired') setMode(demoMode);
     else { selectedId = rules[0]?.id || null; renderFilters(); renderTable(); renderSidebar(); }

@@ -19,7 +19,8 @@ const hubStore = {
     }
   },
   async load(key, fallback) {
-    if (location.protocol !== "file:") {
+    const production = window.hubSupabase && !["localhost", "127.0.0.1"].includes(location.hostname);
+    if (!production && location.protocol !== "file:") {
       try {
         const r = await fetch("/api/state/" + encodeURIComponent(key), {
           cache: "no-store",
@@ -51,6 +52,10 @@ const hubStore = {
         "Đã lưu tạm trong trình duyệt. Mở Business Hub qua server để lưu trên máy.",
       );
       return false;
+    }
+    const production = window.hubSupabase && !["localhost", "127.0.0.1"].includes(location.hostname);
+    if (production) {
+      try { await window.hubSupabase.state('/api/state/' + encodeURIComponent(key), { method: 'POST', body: JSON.stringify(value) }); this.status = { online: true, lastError: null }; this.writeLocal(key, value); return true; } catch (e) { this.status = { online: false, lastError: e }; }
     }
     try {
       const headers = { "Content-Type": "application/json" };
