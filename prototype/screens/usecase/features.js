@@ -999,6 +999,29 @@
       grip.addEventListener("pointerup", up);
     };
   }
+  window.useCaseImportApi = {
+    list: () => Object.entries(UC_DATA).map(([id, value]) => ({ id, ...structuredClone(value) })),
+    ids: () => Object.keys(UC_DATA),
+    commit: async (records) => {
+      const nextOverrides = { ...ucOverrides };
+      const known = new Set(Object.keys(UC_DATA));
+      const importedGroup = "Imported Markdown";
+      records.forEach((record) => {
+        const value = { title: record.title, body: record.body, businessRuleIds: record.businessRuleIds || [] };
+        nextOverrides[record.id] = value;
+        UC_DATA[record.id] = value;
+        if (!known.has(record.id)) {
+          groups[importedGroup] ||= [];
+          if (!groups[importedGroup].includes(record.id)) groups[importedGroup].push(record.id);
+        }
+      });
+      if (!(await hubStore.save("usecases", nextOverrides))) return false;
+      if (!(await hubStore.save("folders", groups))) return false;
+      ucOverrides = nextOverrides;
+      renderGroups();
+      return true;
+    },
+  };
   document.addEventListener("DOMContentLoaded", async () => {
     groups = await hubStore.load(
       "folders",

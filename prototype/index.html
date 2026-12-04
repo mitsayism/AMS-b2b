@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="css/design-comments.css?v=2026-12-03-sync9">
     <link rel="stylesheet" href="css/design-system-adaptation.css?v=2026-12-03-sync9">
     <link rel="stylesheet" href="css/layout-normalization.css?v=2026-12-03-sync9">
+    <link rel="stylesheet" href="css/markdown-import.css?v=2026-12-04-md1">
 </head>
 
 <body>
@@ -131,8 +132,8 @@
                 <div class="view-head uc-top-bar">
                     <div>
                         <h1>Use Case Storyboard</h1>
-                    </div><button class="btn" onclick="window.goBackView?.() || showView('overview')">← Quay
-                        lại</button>
+                    </div><div class="hub-head-actions"><button class="btn" type="button" data-md-import-usecase>Nhập Markdown</button><button class="btn" onclick="window.goBackView?.() || showView('overview')">← Quay
+                        lại</button></div>
                 </div>
                 <div class="uc-browser">
                     <aside class="uc-list"><input aria-label="Tìm mã hoặc tên" placeholder="Tìm mã hoặc tên…"></aside>
@@ -346,6 +347,7 @@
                     <p class="muted">Một nguồn duy nhất cho các quy tắc nghiệp vụ; nơi khác chỉ hiển thị mã BR.</p>
                 </div>
                 <div class="hub-head-actions">
+                    <button class="btn" type="button" data-md-import-business-rule>Nhập Markdown</button>
                     <button class="btn primary" type="button" data-br-add>+ Thêm rule</button>
                     <button class="btn" onclick="showView('overview')">← Business Map</button>
                 </div>
@@ -454,6 +456,9 @@
                 <script src="shared/supabase.js?v=2026-12-03-supabase1"></script>
                 <script src="shared/state.js?v=2026-12-03-supabase1"></script>
                 <script src="shared/ui.js?v=2026-12-03-confirm1"></script>
+                <script src="shared/markdown-import.js?v=2026-12-04-md1"></script>
+                <script src="shared/markdown-import-sync.js?v=2026-12-04-md2"></script>
+                <script src="shared/markdown-import-ui.js?v=2026-12-04-md1"></script>
                 <script src="shared/progress.js?v=2026-12-03-prog1"></script>
                 <script src="usecase-data.js?v=2026-12-03-sync10"></script>
                 <script src="screens/flow/links.js?v=2026-12-03-confirm1"></script>

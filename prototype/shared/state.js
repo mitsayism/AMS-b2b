@@ -79,5 +79,30 @@ const hubStore = {
       alert("Không lưu được lên backend; dữ liệu chưa được ghi."); return false;
     }
   },
+  async saveBatch(states) {
+    if (!states || typeof states !== "object" || !Object.keys(states).length) return false;
+    if (location.protocol === "file:") {
+      Object.entries(states).forEach(([key, value]) => this.writeLocal(key, value));
+      return false;
+    }
+    const production = window.hubSupabase && !["localhost", "127.0.0.1"].includes(location.hostname);
+    if (production) {
+      await window.hubSupabase.stateBatch(states);
+      Object.entries(states).forEach(([key, value]) => this.writeLocal(key, value));
+      return true;
+    }
+    try {
+      const headers = { "Content-Type": "application/json" };
+      if (window.hubActiveCR) headers["X-Active-CR"] = window.hubActiveCR;
+      const response = await fetch("/api/state/batch", { method: "POST", cache: "no-store", headers, body: JSON.stringify({ states }) });
+      if (!response.ok) throw Error("HTTP " + response.status);
+      Object.entries(states).forEach(([key, value]) => this.writeLocal(key, value));
+      this.status = { online: true, lastError: null };
+      return true;
+    } catch (e) {
+      this.status = { online: false, lastError: e };
+      throw e;
+    }
+  },
 };
 window.hubStore = hubStore;

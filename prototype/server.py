@@ -25,6 +25,7 @@ ALLOWED = {
     'business-comments-migration',
     'flow-links',
     'business-rules',
+    'usecase-links',
 }
 
 
@@ -217,6 +218,26 @@ def compute_audit_entries(key, old_val, new_val):
     return entries
 
 
+def save_state_batch(values, cr_code=''):
+    """Persist related state keys in one SQLite transaction."""
+    if not isinstance(values, dict) or not values:
+        raise ValueError('Batch state phải là object không rỗng')
+    invalid = set(values) - ALLOWED
+    if invalid:
+        raise ValueError(f'Key state không được phép: {sorted(invalid)}')
+    with LOCK, connect() as db:
+        for key, data in values.items():
+            old_row = db.execute('SELECT body FROM state WHERE key=?', (key,)).fetchone()
+            old_val = json.loads(old_row['body']) if old_row else None
+            db.execute(
+                'INSERT INTO state(key,body) VALUES (?,?) ON CONFLICT(key) DO UPDATE SET body=excluded.body',
+                (key, json.dumps(data, ensure_ascii=False)),
+            )
+            for atype, aid, act, fld, bef, aft in compute_audit_entries(key, old_val, data)[:40]:
+                insert_audit(db, atype, aid, act, fld, bef, aft, cr_code)
+    return True
+
+
 def insert_audit(db, artefact_type, artefact_id, action, field='', before_val='', after_val='', cr_code=''):
     db.execute(
         '''INSERT INTO audit_log(created_at, artefact_type, artefact_id, action, field, before_val, after_val, cr_code)
@@ -371,6 +392,9 @@ class Handler(SimpleHTTPRequestHandler):
                         'INSERT OR IGNORE INTO comments(id,body) VALUES (?,?)',
                         [(x['id'], json.dumps(x, ensure_ascii=False)) for x in data],
                     )
+                self.reply(200, {'ok': True})
+            elif path == '/api/state/batch':
+                save_state_batch(data.get('states') if isinstance(data, dict) and 'states' in data else data, active_cr)
                 self.reply(200, {'ok': True})
             elif path.startswith('/api/state/'):
                 key = path.rsplit('/', 1)[-1]

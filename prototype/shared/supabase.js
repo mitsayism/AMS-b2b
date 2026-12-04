@@ -22,6 +22,13 @@
     return { ok: true };
   }
 
+  async function stateBatch(states) {
+    for (const [keyName, value] of Object.entries(states || {})) {
+      await request('/hub_state?on_conflict=key', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: json({ key: keyName, body: value }) });
+    }
+    return { ok: true };
+  }
+
   async function comments(url, opts) {
     const method = opts.method || 'GET';
     if (method === 'GET') return (await request('/hub_design_comments?select=body&order=updated_at.asc')).map((x) => x.body);
@@ -55,5 +62,5 @@
     throw Error('Unsupported Supabase fallback route');
   }
 
-  window.hubSupabase = { request, state, comments, cr };
+  window.hubSupabase = { request, state, stateBatch, comments, cr };
 })();

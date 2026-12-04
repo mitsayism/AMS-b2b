@@ -11,6 +11,7 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - UC-15, UC-26, UC-27, UC-30, UC-31, UC-32, UC-43, UC-44, UC-45 và UC-49 đã loại khỏi catalog hoạt động.
 - UC-14 hấp thụ mục tiêu của UC-15: điều chỉnh, thương lượng và chốt tỷ lệ lỗi.
 - Summary là field trong UC-02; keyframe/moment là phần của UC-37, không tạo Use Case riêng.
+- UC-50–UC-56 là các Use Case thao tác và gợi ý nhanh qua AI Chat, được mô tả đầy đủ trong `docs/business-hub-import/02-use-cases-ai-chat.md`; UC-23 tiếp tục là hỏi đáp thuần, không thay đổi dữ liệu.
 
 ## Danh mục
 
@@ -140,28 +141,33 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 
 **Module:** Phân tích và chọn chart
 
-- **Mục tiêu:** Tạo mô tả sự kiện, keyframe và chart ứng viên từ video.
+- **Mục tiêu:** Tạo một phiên kết quả gồm mô tả sự kiện, mốc/keyframe và toàn bộ chart ứng viên từ video.
 - **Primary actor:** Nhân viên bảo hiểm.
 - **Secondary actor:** Hệ thống AI; kho video.
 - **Stakeholders & lợi ích:** Nhân viên cần đề xuất nhanh; Reviewer cần dữ liệu truy vết.
 - **Phạm vi:** AMS B2B / hệ thống hỗ trợ xử lý bồi thường.
 - **Mức:** User goal
 - **Đảm bảo tối thiểu:** Dữ liệu và phiên bản trước được giữ; thao tác thất bại không tự thay đổi quyết định nghiệp vụ.
-- **Đảm bảo khi thành công:** Kết quả do người dùng xác nhận được lưu cùng người thao tác, thời điểm và căn cứ.
+- **Đảm bảo khi thành công:** Một phiên phân tích mới được lưu, hiển thị trong Chat ở dạng tóm tắt và ngoài Chat theo format chi tiết của màn hình.
 - **Precondition:** Có video hợp lệ.
 - **Trigger:** Nhân viên bắt đầu phân tích.
 - **Main flow:**
-  1. Hệ thống đọc các nguồn video.
-  2. AI nhận diện phương tiện, hướng di chuyển và sự kiện.
-  3. AI trích xuất keyframe và mốc va chạm.
-  4. AI map mô tả với chart KNIA.
-  5. Hệ thống xếp hạng chart và hiển thị lý do.
-- **Alternative flow:** 2a. AI nhận diện thiếu một yếu tố → đánh dấu cần bổ sung và vẫn trả phần đã xác định.
-- **Exception flow:** AI lỗi, timeout hoặc confidence thấp: giữ kết quả cũ, báo trạng thái và cho chạy lại.
-- **Postcondition:** Có kết quả phân tích hoặc trạng thái lỗi có thể xử lý.
-- **Business rules:** AI chỉ phân tích và đề xuất; không tự chọn chart hoặc tự chốt tỷ lệ. Bắt buộc ít nhất một video hợp lệ.
-- **NFR:** Phải lưu phiên phân tích, thời gian, model và trạng thái.
-- **Open issues:** Chưa chốt ngưỡng hiển thị chart ứng viên.
+  1. Hệ thống đọc tất cả video sẵn sàng của vụ việc.
+  2. AI tạo tóm tắt từng nguồn, tóm tắt chung, tình tiết nhận diện, mốc va chạm, range/moment và keyframe.
+  3. AI đối chiếu tình tiết với KNIA và tạo danh sách toàn bộ chart ứng viên cùng mức phù hợp và căn cứ.
+  4. Hệ thống lưu phiên, model, đầu vào, dữ liệu chưa xác định và kết quả.
+  5. Chat hiển thị bản tóm tắt và liên kết `Xem kết quả chi tiết`; màn hình ngoài Chat hiển thị format chi tiết của phiên đó.
+  6. Nhân viên chuyển sang chọn/so sánh chart hoặc bổ sung dữ liệu còn thiếu.
+- **Alternative flow:**
+  - 2a. AI thiếu dữ liệu → Chat hỏi dữ liệu cụ thể, kèm lựa chọn hợp lệ, nhập câu trả lời khác và `Để xử lý sau`; phần đã xác định vẫn được lưu.
+  - 6a. Nhân viên bổ sung dữ liệu → chuyển UC-06 để tạo phiên mới; không sửa âm thầm phiên hiện tại.
+- **Exception flow:**
+  - 1a. Không còn video sẵn sàng → không chạy và yêu cầu bổ sung video.
+  - 2b. AI lỗi, timeout hoặc output không hợp lệ → giữ phiên hiện hành cũ, báo trạng thái và cho thử lại.
+- **Postcondition:** Có phiên phân tích hiện hành mới hoặc phiên cũ vẫn giữ nguyên khi chạy lỗi.
+- **Business rules:** BR-11; BR-25; BR-34; BR-75; BR-76; BR-77; BR-78; BR-79; BR-80; BR-229; BR-239; BR-279.
+- **NFR:** Lưu phiên, model, thời điểm, đầu vào, trạng thái, căn cứ và dữ liệu chưa xác định.
+- **Open issues:** Chưa đặt ngưỡng lọc chart ứng viên; hiện hiển thị toàn bộ ứng viên AI trả về.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
 ---
@@ -181,17 +187,22 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Precondition:** Có phiên phân tích lỗi, thiếu hoặc nhân viên yêu cầu chạy lại.
 - **Trigger:** Nhân viên chọn phân tích lại hoặc hỏi AI.
 - **Main flow:**
-  1. Hệ thống hiển thị lý do dừng hoặc điểm chưa chắc chắn.
-  2. Nhân viên bổ sung câu trả lời, mốc hoặc dữ kiện.
-  3. Hệ thống kiểm tra dữ kiện bổ sung.
-  4. AI chạy lại phân tích.
-  5. Hệ thống lưu phiên mới và cập nhật chart ứng viên.
-- **Alternative flow:** 2a. Nhân viên không bổ sung dữ kiện → chạy lại bằng video hiện có.
-- **Exception flow:** Nếu kết quả mới vẫn không phù hợp, giữ phiên mới để user tự đánh giá và chọn chart thủ công; không tạo trạng thái bắt buộc riêng.
-- **Postcondition:** Có phiên phân tích mới; phiên cũ vẫn truy xuất được.
-- **Business rules:** Có thể chạy lại bằng text, mốc/range video hoặc không bổ sung dữ kiện; mỗi lần chạy tạo phiên mới và giữ phiên cũ. Mọi phiên cho phép chọn chart thủ công.
+  1. Hệ thống hiển thị bước cần chạy lại, lý do dừng hoặc dữ liệu chưa chắc chắn.
+  2. Nhân viên nhập context, range/moment, chọn gợi ý trả lời hoặc chạy lại bằng dữ liệu hiện có.
+  3. Hệ thống kiểm tra dữ kiện bổ sung và yêu cầu nhân viên xác nhận chạy lại đúng bước.
+  4. AI tạo phiên mới chỉ cho bước đã chọn, dùng kết quả đã cố định của bước trước làm đầu vào.
+  5. Khi phiên thành công, hệ thống lưu phiên mới và chuyển danh sách chart ứng viên mới thành hiện hành; phiên cũ vẫn có trong lịch sử.
+  6. Chat và màn hình chính cùng hiển thị phiên hiện hành mới.
+- **Alternative flow:**
+  - 2a. Nhân viên không bổ sung dữ kiện → xác nhận chạy lại bằng dữ liệu hiện có → tiếp tục bước 4.
+  - 5a. Kết quả chưa phù hợp → người dùng tiếp tục đánh giá hoặc chọn chart KNIA thủ công.
+- **Exception flow:**
+  - 4a. Đã có job cùng bước đang chạy → không tạo job trùng.
+  - 4b. AI lỗi/timeout → giữ phiên và danh sách chart hiện hành cũ, cho thử lại.
+- **Postcondition:** Một phiên bước hiện tại mới trở thành hiện hành sau khi thành công; hoặc dữ liệu hiện hành giữ nguyên.
+- **Business rules:** BR-34; BR-77; BR-78; BR-81; BR-82; BR-224; BR-225; BR-272; BR-280.
 - **NFR:** Hiển thị tiến trình và cho phép hủy tác vụ đang chạy.
-- **Open issues:** Chưa chốt số lần chạy lại tối đa.
+- **Open issues:** Không có giới hạn số lần chạy lại; timeout kỹ thuật của job chưa chốt.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
 ---
@@ -224,7 +235,7 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Open issues:** Chưa chốt quyền sửa chart gốc KNIA.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-52 trong [bản dự thảo UC thao tác Chat](docs/ai-chat-action-use-cases-draft.md); UC này giữ các điều kiện nghiệp vụ đích. Chưa đồng bộ thay đổi này vào runtime.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-52 trong [gói import UC AI Chat](docs/business-hub-import/02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
 
 ---
 
@@ -286,7 +297,7 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Open issues:** Chưa chốt có bắt buộc lý do khi loại trừ hay không.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-53 trong [bản dự thảo UC thao tác Chat](docs/ai-chat-action-use-cases-draft.md); UC này giữ các điều kiện nghiệp vụ đích. Chưa đồng bộ thay đổi này vào runtime.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-53 trong [gói import UC AI Chat](docs/business-hub-import/02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
 
 ---
 
@@ -427,12 +438,12 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Exception flow:** Nếu phép tính lỗi hoặc dữ liệu không đọc được: báo lỗi, giữ tỷ lệ trước đó, cho thử lại.
 - **Exception flow:** 7a. Thiếu lý do khi thay đổi tỷ lệ → không cho chốt.
 - **Postcondition:** Tỷ lệ lỗi cuối và trạng thái các yếu tố được lưu; hoặc tỷ lệ vẫn ở trạng thái dự kiến.
-- **Business rules:** Yếu tố mới mặc định ở `Đang thương lượng`; chỉ `Đồng thuận` ảnh hưởng tỷ lệ. AI không được chọn yếu tố không có căn cứ.
+- **Business rules:** BR-13; BR-14; BR-15; BR-16; BR-17; BR-18; BR-19; BR-20; BR-21; BR-42; BR-116; BR-117; BR-118; BR-119; BR-121; BR-122; BR-123; BR-124; BR-175; BR-263; BR-264; BR-265; BR-266; BR-267. Luồng thủ công dùng popup; luồng AI Chat xác nhận tỷ lệ cuối trực tiếp trên card và không mở popup thứ hai.
 - **NFR:** Lưu lịch sử kéo lane, người thao tác, thời điểm và tỷ lệ trước/sau.
 - **Open issues:** Chưa chốt actor có quyền chốt thay điều tra viên và cơ chế xác nhận từ đối phương.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-55 / UC-54 trong [bản dự thảo UC thao tác Chat](docs/ai-chat-action-use-cases-draft.md); UC này giữ các điều kiện nghiệp vụ đích. Chưa đồng bộ thay đổi này vào runtime.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-55 / UC-54 trong [gói import UC AI Chat](docs/business-hub-import/02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
 
 ---
 
@@ -573,23 +584,28 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 
 **Module:** Theo dõi và chất lượng
 
-- **Mục tiêu:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Primary actor:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Secondary actor:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Stakeholders & lợi ích:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Phạm vi:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Mức:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Precondition:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Trigger:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Đảm bảo tối thiểu:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Đảm bảo khi thành công:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Main flow:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Alternative flow:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Exception flow:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Postcondition:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Business rules:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **NFR:** Chưa quyết định nghiệp vụ, cần bổ sung sau.
-- **Open issues:** Cần bổ sung và phê duyệt nghiệp vụ.
+- **Mục tiêu:** So sánh kết quả giữa các phiên AI của cùng một vụ việc để nhận biết khác biệt trước khi tiếp tục xử lý.
+- **Primary actor:** Nhân viên bảo hiểm.
+- **Secondary actor:** Hệ thống lưu phiên AI; AI giải thích khác biệt.
+- **Stakeholders & lợi ích:** Nhân viên cần kiểm tra tác động của chạy lại; reviewer cần truy vết phiên hiện hành.
+- **Phạm vi:** AMS B2B / hệ thống hỗ trợ xử lý bồi thường.
+- **Mức:** User goal.
+- **Precondition:** Vụ việc có ít nhất hai phiên phân tích hoặc phiên kết quả để đối chiếu.
+- **Trigger:** Nhân viên mở chức năng so sánh kết quả phân tích.
+- **Đảm bảo tối thiểu:** Không phiên nào bị đổi trạng thái hoặc áp dụng chỉ vì được đưa vào so sánh.
+- **Đảm bảo khi thành công:** Bảng so sánh cho biết phiên hiện hành và các khác biệt giữa các phiên.
+- **Main flow:**
+  1. Hệ thống hiển thị các phiên phân tích của cùng vụ việc.
+  2. Nhân viên chọn các phiên cần so sánh.
+  3. Hệ thống so sánh đầu vào, model, tình tiết, chart ứng viên, evidence, yếu tố và tỷ lệ nếu có.
+  4. AI giải thích khác biệt khi có căn cứ; dữ liệu không xác định được phải ghi rõ.
+  5. Nhân viên mở kết quả chi tiết ngoài Chat nếu bắt đầu từ Chat.
+- **Alternative flow:** 2a. Chỉ có một phiên → hiển thị trạng thái chưa đủ dữ liệu và không tạo kết luận thay thế.
+- **Exception flow:** Phiên thiếu dữ liệu → giữ phần có thể so sánh và đánh dấu phần thiếu; không suy đoán.
+- **Postcondition:** Kết quả so sánh được xem; phiên hiện hành không đổi.
+- **Business rules:** BR-78; BR-239; BR-274; BR-276.
+- **NFR:** Giữ thứ tự tiêu chí giữa các phiên và hiển thị rõ phiên hiện hành.
+- **Open issues:** Chưa chốt số phiên tối đa trong một lần so sánh.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 ---
 
@@ -640,10 +656,11 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Trigger:** Người dùng gửi câu hỏi về vụ việc qua AI Chat.
 - **Main flow:**
   1. Hệ thống mở AI Chat theo vụ việc hiện tại và ngữ cảnh được phép.
-  2. Nhân viên nhập câu hỏi hoặc chọn gợi ý hỏi đáp.
-  3. Hệ thống dùng ngữ cảnh được phép của vụ việc hiện tại để tạo câu trả lời.
-  4. AI trả lời, nêu căn cứ hoặc nói rõ dữ liệu còn thiếu.
-  5. Hệ thống lưu câu hỏi và câu trả lời vào lịch sử vụ việc; không thay đổi dữ liệu nghiệp vụ.
+  2. Nhân viên nhập câu hỏi hoặc chọn chip câu hỏi/thao tác theo ngữ cảnh.
+  3. Hệ thống phân loại yêu cầu; câu hỏi được gửi ngay, còn thao tác được chuyển sang UC tương ứng và tạo bản nháp.
+  4. AI trả lời theo cấu trúc trả lời, căn cứ và dữ liệu còn thiếu; kết quả chi tiết được dẫn tới màn hình ngoài Chat.
+  5. Nếu thiếu dữ liệu, AI hỏi cụ thể và kèm lựa chọn hợp lệ, nhập câu trả lời khác hoặc `Để xử lý sau`.
+  6. Hệ thống lưu câu hỏi, câu trả lời và context tại thời điểm phát sinh; không thay đổi dữ liệu nếu chưa có xác nhận thao tác.
 - **Alternative flow:**
   - 2a. Nhân viên hỏi về mốc video → AI liên kết câu trả lời với mốc/keyframe nếu có.
   - 3a. Câu hỏi thiếu dữ kiện → AI nêu dữ kiện cần bổ sung rồi kết thúc; không suy đoán.
@@ -651,7 +668,7 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Exception flow:**
   - 3b. AI timeout hoặc không khả dụng → giữ câu hỏi, báo lỗi và cho thử lại; không thay đổi dữ liệu.
 - **Postcondition:** Câu hỏi/trả lời được lưu; dữ liệu nghiệp vụ không thay đổi.
-- **Business rules:** BR-168, BR-169, BR-172–174, BR-176. Yêu cầu thao tác có bản nháp và xác nhận thuộc UC riêng.
+- **Business rules:** BR-168; BR-169; BR-172; BR-173; BR-174; BR-176; BR-227; BR-228; BR-230; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-275; BR-276; BR-278. Yêu cầu thao tác có bản nháp và xác nhận thuộc UC riêng.
 - **NFR:** Phân biệt câu hỏi người dùng, câu trả lời AI và dữ liệu nguồn.
 - **Open issues:** Chưa chốt quyền xem lịch sử chat giữa các vai trò.
 - **Traceability:** IA `Hỏi đáp với AI theo vụ việc`; màn `SCR-CASE-DETAIL`. Flow hiện có đang gộp hai nhánh và cần rà sau khi duyệt UC-50–55.
@@ -754,13 +771,26 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Đảm bảo khi thành công:** Kết quả do người dùng xác nhận được lưu cùng người thao tác, thời điểm và căn cứ.
 - **Precondition:** Chat đang gắn với một vụ việc.
 - **Trigger:** Nhân viên đính kèm video trong chat.
-- **Main flow:** 1. Nhân viên chọn tệp. 2. Hệ thống kiểm tra định dạng, thời lượng và dung lượng. 3. Hệ thống lưu tệp theo nguồn. 4. AI xác nhận có thể dùng tệp. 5. Nhân viên chọn chạy phân tích.
-- **Alternative flow:** Nhân viên chỉ tải tệp, chưa chạy AI → tệp ở trạng thái chờ.
-- **Exception flow:** File không hợp lệ bị từ chối, không đưa vào nguồn vụ việc.
-- **Postcondition:** Video được gắn vào vụ việc hoặc bị từ chối.
-- **Business rules:** Video tải qua AI Chat được thêm vào nguồn vụ việc; file phải được kiểm tra và user xác nhận trước khi dùng cho AI.
+- **Main flow:**
+  1. Nhân viên đính kèm video và chọn hoặc mô tả nguồn camera.
+  2. Hệ thống tải video vào vùng tạm, kiểm tra định dạng, thời lượng, dung lượng và giới hạn nguồn.
+  3. AI được phân tích video tạm để tạo trạng thái/tóm tắt; kết quả này chưa thay đổi vụ việc.
+  4. Chat tạo card video tạm gồm tệp, nguồn, trạng thái kiểm tra và tóm tắt AI.
+  5. Nhân viên xác nhận thêm video trên card mới nhất.
+  6. Hệ thống gắn video vào nguồn vụ việc, ghi lịch sử và đồng bộ màn hình video.
+  7. Chat hỏi riêng `Chạy lại phân tích` hoặc `Để sau`.
+- **Alternative flow:**
+  - 1a. Người dùng chưa chọn nguồn → Chat hỏi nguồn và gợi ý các nguồn hợp lệ → quay lại bước 2.
+  - 2a. Nguồn đã có video → card chuyển thành thay video, hiển thị video hiện tại và video mới → tiếp tục bước 5.
+  - 5a. Nhân viên hủy bản nháp → bỏ video tạm, giữ vụ việc hiện tại.
+  - 7a. Nhân viên xác nhận chạy lại → chuyển UC-06/UC-41/UC-42 theo bước bị ảnh hưởng.
+- **Exception flow:**
+  - 2b. File không hợp lệ hoặc vượt giới hạn → từ chối riêng file, không gắn vào nguồn.
+  - 6a. Dữ liệu thay đổi hoặc lưu lỗi → giữ video hiện tại, không báo thêm/thay thành công.
+- **Postcondition:** Video được gắn/thay sau xác nhận hoặc vụ việc giữ nguyên.
+- **Business rules:** BR-25; BR-26; BR-28; BR-60; BR-61; BR-62; BR-63; BR-64; BR-65; BR-66; BR-67; BR-68; BR-69; BR-70; BR-227; BR-228; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-268; BR-269; BR-270; BR-271.
 - **NFR:** Hiển thị tiến trình tải.
-- **Open issues:** Chưa chốt giới hạn số tệp đính kèm mỗi tin nhắn.
+- **Open issues:** Chưa chốt số tệp có thể đính kèm trong một tin nhắn; tổng vụ việc vẫn tối đa bốn video và mỗi nguồn một video.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
 ---
@@ -893,7 +923,7 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Open issues:** Chưa chốt có cần người khác xác nhận bằng chứng thủ công hay không.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-53 trong [bản dự thảo UC thao tác Chat](docs/ai-chat-action-use-cases-draft.md); UC này giữ các điều kiện nghiệp vụ đích. Chưa đồng bộ thay đổi này vào runtime.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-53 trong [gói import UC AI Chat](docs/business-hub-import/02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
 
 ---
 
@@ -920,7 +950,7 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Open issues:** Chưa chốt có cho phép thêm yếu tố phía khách hàng hay chỉ phía đối phương.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-54 trong [bản dự thảo UC thao tác Chat](docs/ai-chat-action-use-cases-draft.md); UC này giữ các điều kiện nghiệp vụ đích. Chưa đồng bộ thay đổi này vào runtime.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-54 trong [gói import UC AI Chat](docs/business-hub-import/02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
 
 ---
 
@@ -936,15 +966,15 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Mức:** User goal
 - **Đảm bảo tối thiểu:** Dữ liệu và phiên bản trước được giữ; thao tác thất bại không tự thay đổi quyết định nghiệp vụ.
 - **Đảm bảo khi thành công:** Kết quả do người dùng xác nhận được lưu cùng người thao tác, thời điểm và căn cứ.
-- **Precondition:** Có ít nhất hai chart ứng viên hoặc chart được tìm thủ công.
+- **Precondition:** Phiên phân tích hiện tại có ít nhất hai chart ứng viên hoặc chart được tìm thủ công trong cùng phạm vi so sánh.
 - **Trigger:** Nhân viên bấm `Compare`.
 - **Main flow:** 1. Hệ thống hiển thị các chart cạnh nhau. 2. Hệ thống so sánh tình huống, điều kiện, mức phù hợp và tỷ lệ cơ sở. 3. Nhân viên mở dữ liệu gốc từng chart. 4. Nhân viên chọn một chart. 5. Hệ thống chuyển chart đã chọn sang bước chứng cứ.
 - **Alternative flow:** Nhân viên bỏ so sánh → quay lại danh sách chart.
 - **Exception flow:** Không có chart phù hợp thì chuyển sang UC-40 tìm scenario thủ công.
 - **Postcondition:** Một chart được chọn hoặc không có thay đổi.
-- **Business rules:** So sánh theo mô tả tiêu chí, thời điểm xảy ra, mã chart và mức độ phù hợp. AI không tự chọn chart.
+- **Business rules:** BR-11; BR-35; BR-80; BR-205; BR-229; BR-273. So sánh chỉ dùng ứng viên của phiên hiện tại; AI không tự chọn chart.
 - **NFR:** Bảng so sánh phải giữ cùng thứ tự tiêu chí giữa các chart.
-- **Open issues:** Chưa chốt số chart tối đa trong một lần so sánh.
+- **Open issues:** Không đặt giới hạn riêng; đưa toàn bộ ứng viên AI trả về của phiên hiện tại vào phạm vi so sánh.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
 ---
@@ -988,11 +1018,17 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Đảm bảo khi thành công:** Kết quả do người dùng xác nhận được lưu cùng người thao tác, thời điểm và căn cứ.
 - **Precondition:** Đã chọn scenario và có video hợp lệ.
 - **Trigger:** Nhân viên bấm replay reasoning ở bước Evidence.
-- **Main flow:** 1. Hệ thống ghi nhận yêu cầu. 2. AI đối chiếu lại điều kiện với video. 3. AI cập nhật evidence/keyframe đề xuất. 4. Hệ thống hiển thị tiến trình và kết quả. 5. Nhân viên chọn/loại evidence.
+- **Main flow:**
+  1. Nhân viên xác nhận chạy lại bước evidence theo chart hiện hành.
+  2. Hệ thống dùng kết quả cố định của bước trước và các video/context hiện hành làm đầu vào.
+  3. AI tạo một phiên evidence ứng viên mới cùng lập luận, nguồn, range, moment, keyframe và độ tin cậy.
+  4. Chat hiển thị tóm tắt và card xử lý evidence; màn hình evidence ngoài Chat hiển thị format chi tiết của cùng phiên.
+  5. Nhân viên chọn, loại trừ, sửa hoặc để xử lý sau từng evidence ứng viên.
+  6. Sau xác nhận, hệ thống cập nhật bộ evidence hiện hành, giữ phiên cũ và đồng bộ màn hình.
 - **Alternative flow:** Đang có job chạy → hệ thống không tạo job trùng.
 - **Exception flow:** AI lỗi thì giữ evidence cũ và cho chạy lại.
-- **Postcondition:** Một phiên reasoning bước 2 mới được lưu; evidence cũ vẫn truy xuất được.
-- **Business rules:** AI chạy lại evidence theo chart đã chọn và range/keyframe hiện có; evidence cũ giữ thành phiên trước; user chọn/bỏ chọn kết quả mới.
+- **Postcondition:** Phiên evidence mới được lưu; evidence hiện hành chỉ đổi theo quyết định đã xác nhận và phiên cũ vẫn truy xuất được.
+- **Business rules:** BR-34; BR-42; BR-77; BR-97; BR-98; BR-99; BR-100; BR-101; BR-102; BR-212; BR-213; BR-214; BR-215; BR-224; BR-225; BR-239; BR-250; BR-251; BR-252; BR-253; BR-254; BR-255; BR-272; BR-281.
 - **NFR:** Phải hiển thị thời điểm, trạng thái và nguồn phiên mới.
 - **Open issues:** Chưa chốt thời gian timeout của job.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
@@ -1013,16 +1049,22 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Đảm bảo khi thành công:** Kết quả do người dùng xác nhận được lưu cùng người thao tác, thời điểm và căn cứ.
 - **Precondition:** Có scenario, evidence và báo cáo nguồn.
 - **Trigger:** Nhân viên bấm replay reasoning ở bước Thương lượng.
-- **Main flow:** 1. Hệ thống lấy evidence đang được chọn. 2. AI map evidence với modifier rules. 3. AI đề xuất yếu tố theo bên ảnh hưởng và mức KNIA. 4. Hệ thống hiển thị card ở trạng thái chưa đồng thuận. 5. Nhân viên kiểm tra và kéo card vào lane phù hợp.
+- **Main flow:**
+  1. Nhân viên xác nhận chạy lại bước yếu tố theo chart và evidence hiện hành.
+  2. Hệ thống lấy đúng evidence đang được chọn và các rule KNIA tương ứng.
+  3. AI tạo phiên yếu tố ứng viên mới; mỗi yếu tố bắt đầu ở `Pending`, có căn cứ, điểm quy về khách hàng và quan hệ với yếu tố hiện hành.
+  4. Chat hiển thị card từng yếu tố và hành động `Đồng thuận`, `Loại trừ`, `Để xử lý sau`, `Yêu cầu AI sửa` và `Đồng thuận tất cả`; màn hình ngoài Chat hiển thị cùng phiên theo format lane hiện có.
+  5. Nhân viên xử lý từng card, dùng câu lệnh tự nhiên hoặc xác nhận card tổng hợp.
+  6. Hệ thống cập nhật trạng thái/tỷ lệ theo các quyết định đã xác nhận, giữ phiên cũ và đồng bộ màn hình.
 - **Alternative flow:** Không có evidence được chọn → hệ thống yêu cầu chọn evidence trước khi chạy.
 - **Exception flow:** AI lỗi thì giữ yếu tố và tỷ lệ trước đó, cho chạy lại.
-- **Postcondition:** Phiên reasoning bước 3 mới được lưu; tỷ lệ không đổi nếu chưa có đồng thuận.
-- **Business rules:** AI chạy lại yếu tố tăng/giảm theo evidence đã chọn; phiên cũ giữ nguyên; yếu tố mới mặc định ở `Đang thương lượng`, chỉ `Đồng thuận` tính tỷ lệ.
+- **Postcondition:** Phiên yếu tố mới được lưu; tỷ lệ chỉ đổi theo yếu tố đã được người dùng xác nhận `Agreed`.
+- **Business rules:** BR-13; BR-14; BR-15; BR-16; BR-17; BR-18; BR-19; BR-20; BR-21; BR-77; BR-216; BR-217; BR-218; BR-219; BR-220; BR-224; BR-225; BR-239; BR-256; BR-257; BR-258; BR-259; BR-260; BR-261; BR-262; BR-272; BR-282.
 - **NFR:** Lập luận mỗi card phải truy về evidence/rule nguồn.
 - **Open issues:** Chưa chốt có cho phép chạy lại sau khi đã xác nhận tỷ lệ cuối hay không.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-54 (nhánh yêu cầu chạy lại; thực hiện theo UC-42) trong [bản dự thảo UC thao tác Chat](docs/ai-chat-action-use-cases-draft.md); UC này giữ các điều kiện nghiệp vụ đích. Chưa đồng bộ thay đổi này vào runtime.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-54 (nhánh yêu cầu chạy lại; thực hiện theo UC-42) trong [gói import UC AI Chat](docs/business-hub-import/02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
 
 ---
 
@@ -1050,9 +1092,10 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
   4. Nhân viên lưu thay đổi.
   5. Hệ thống ghi nhật ký và đánh dấu kết quả liên quan cần xem xét lại.
 - **Alternative flow:** 2a. Nhân viên hủy sửa → giữ nguyên dữ liệu hiện tại.
-- **Exception flow:** Sau khi sửa, hiển thị popup hỏi user có muốn chạy lại AI; chỉ chạy khi user xác nhận.
+- **Alternative flow:** 5a. Chỉ sửa thời gian, địa điểm hoặc mã hợp đồng → không hỏi chạy lại AI.
+- **Exception flow:** 5b. Sửa summary hoặc video → hỏi riêng `Chạy lại phân tích` hoặc `Để sau`; chỉ chạy khi người dùng xác nhận.
 - **Postcondition:** Thông tin hồ sơ được cập nhật hoặc giữ nguyên.
-- **Business rules:** Được sửa thời gian tai nạn, địa điểm, summary và nguồn video; không sửa mã vụ việc, policy number, khách hàng hoặc biển số.
+- **Business rules:** BR-221; BR-222; BR-223; BR-244; BR-245; BR-246. Được sửa thời gian, địa điểm, mã hợp đồng và summary khi vụ việc chưa kết thúc; mã vụ việc tự sinh không sửa; biển số và tên khách hàng chỉ đổi theo tra cứu mã hợp đồng; video thuộc UC-03/UC-29.
 - **NFR:** Không làm mất dữ liệu cũ; lưu người sửa, thời điểm và giá trị trước/sau.
 - **Open issues:** Chưa chốt trường nào được sửa sau khi đã chốt tỷ lệ.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
@@ -1070,19 +1113,19 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Phạm vi:** AMS B2B / hệ thống hỗ trợ xử lý bồi thường.
 - **Mức:** User goal
 - **Đảm bảo tối thiểu:** Dữ liệu và phiên bản trước được giữ; thao tác thất bại không tự thay đổi quyết định nghiệp vụ.
-- **Đảm bảo khi thành công:** Kết quả do người dùng xác nhận được lưu cùng người thao tác, thời điểm và căn cứ.
+- **Đảm bảo khi thành công:** Nhân viên xem được reasoning dạng text và điều kiện KNIA mà không làm thay đổi kết quả AI.
 - **Precondition:** Có kết quả AI hoặc chart ứng viên.
 - **Trigger:** Nhân viên mở reasoning hoặc chi tiết điều kiện của một chart.
 - **Main flow:**
-  1. Hệ thống hiển thị tình tiết AI đã nhận diện.
-  2. Hệ thống hiển thị rationale, mức tin cậy và điểm chưa chắc chắn.
-  3. Nhân viên mở mốc video, keyframe hoặc evidence liên quan.
-  4. Hệ thống hiển thị điều kiện áp dụng và tỷ lệ lỗi cơ sở của chart.
-  5. Nhân viên đối chiếu và quyết định dùng thông tin để chọn chart.
-- **Alternative flow:** 3a. Không có evidence truy ngược → hệ thống đánh dấu thiếu căn cứ để nhân viên kiểm tra thủ công.
+  1. Hệ thống hiển thị dạng text các tình tiết AI đã nhận diện.
+  2. Hệ thống phân biệt dữ kiện AI nhận diện, dữ kiện người dùng bổ sung và dữ liệu KNIA.
+  3. Hệ thống hiển thị reasoning, điều kiện KNIA đã khớp/chưa khớp, mức tin cậy và điểm chưa chắc chắn.
+  4. Hệ thống hiển thị tỷ lệ lỗi cơ sở của chart.
+  5. Nhân viên dùng nội dung để hỗ trợ quyết định chọn chart; reasoning không được sửa.
+- **Alternative flow:** 3a. Một dữ kiện không xác định được → hiển thị `Không xác định` trong phần text; không khóa hoặc ngăn xem/chọn chart ứng viên.
 - **Exception flow:** Reasoning không khả dụng thì báo trạng thái lỗi và giữ kết quả AI.
 - **Postcondition:** Nhân viên có đủ căn cứ để chọn hoặc loại chart; AI không tự chốt lựa chọn.
-- **Business rules:** Mỗi bước hiển thị tóm tắt ngắn và có thể mở chi tiết; không hiển thị evidence/keyframe trong UC này và user không sửa reasoning.
+- **Business rules:** BR-75; BR-76; BR-94; BR-278. Reasoning nằm ngoài AI Chat, chỉ hiển thị text, không hiển thị evidence/keyframe và người dùng không sửa reasoning.
 - **NFR:** Rationale phải phân biệt rõ AI nhận diện, dữ kiện người dùng bổ sung và dữ liệu KNIA.
 - **Open issues:** Chưa chốt cách hiển thị phiên bản model và ngưỡng tin cậy.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
@@ -1106,14 +1149,14 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Main flow:**
   1. Hệ thống hiển thị các phiên chat theo thời gian.
   2. Nhân viên chọn một phiên.
-  3. Hệ thống hiển thị câu hỏi, câu trả lời, context và phiên phân tích liên quan.
-  4. Nhân viên mở mốc video hoặc evidence được dẫn chiếu nếu có.
-- **Alternative flow:** 2a. Nhân viên tiếp tục từ phiên cũ → hệ thống mở chat với context được phép.
+  3. Hệ thống hiển thị câu hỏi, câu trả lời, context và trạng thái card `Đã áp dụng`, `Đã hủy` hoặc `Đã thay thế` tại thời điểm phát sinh.
+  4. Nhân viên mở mốc video hoặc evidence được dẫn chiếu nếu có; card cũ không thể xác nhận lại.
+- **Alternative flow:** 2a. Nhân viên tiếp tục từ phiên cũ → hệ thống giữ nội dung/context cũ để xem nhưng dùng dữ liệu vụ việc hiện tại cho câu hỏi hoặc thao tác mới.
 - **Exception flow:** Phiên cũ thiếu nguồn thì vẫn hiển thị nội dung đã lưu và cảnh báo không thể truy ngược.
 - **Postcondition:** Lịch sử được xem; không tự thay đổi chart, evidence hoặc tỷ lệ.
-- **Business rules:** Thuộc nhóm AI Chat ở Bước 1; hiển thị toàn bộ câu hỏi, câu trả lời và context; user có thể mở phiên cũ và tiếp tục hỏi.
+- **Business rules:** BR-172; BR-233; BR-234; BR-277. Hiển thị toàn bộ câu hỏi, câu trả lời, context và trạng thái card; thao tác mới phải dùng dữ liệu vụ việc hiện tại.
 - **NFR:** Phân biệt rõ câu hỏi người dùng, câu trả lời AI và dữ liệu nguồn.
-- **Open issues:** Chưa chốt thời hạn lưu lịch sử chat và quyền xem giữa các đơn vị.
+- **Open issues:** Lịch sử Chat được lưu không giới hạn; quyền xem giữa các đơn vị chưa chốt.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
 ---

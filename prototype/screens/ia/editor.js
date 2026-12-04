@@ -1175,6 +1175,19 @@
     viewSwitch.append(treeView, excelView);
     const addModuleButton = button("+ Module", addModule);
     addModuleButton.classList.add("ia-add-module");
+    const importMarkdown = button("Nhập Markdown", () => window.HubMarkdownImport?.open?.({
+      type: "ia",
+      getCurrent: async () => rows,
+      getReferences: async () => ({
+        usecases: new Set(window.useCaseImportApi?.ids?.() || []),
+        ia: new Set(rows.map((item) => item.functionId)),
+        flowNodes: new Set(typeof FLOW_NODE_NAMES !== "undefined" ? Object.keys(FLOW_NODE_NAMES) : []),
+        rules: new Set((window.businessRulesApi?.list?.() || []).map((item) => item.id)),
+        flows: new Set((window.flowData || []).map((item) => item.id)),
+      }),
+      onCommit: async (next) => window.HubMarkdownImport.commitLinked("ia", next),
+    }));
+    importMarkdown.classList.add("ia-markdown-import");
     const counts = make("div", "ia-counts");
     counts.id = "ia-counts";
     const toolbarTop = make("div", "ia-toolbar-top");
@@ -1190,7 +1203,7 @@
     const headActions = make("div", "ia-head-actions");
     importExcel.textContent = "Nhập Excel";
     exportExcel.textContent = "Xuất CSV";
-    headActions.append(importExcel, exportExcel, addModuleButton);
+    headActions.append(importMarkdown, importExcel, exportExcel, addModuleButton);
     if (backBtn) headActions.append(backBtn);
     head.append(headActions);
     toolbarTop.append(viewSwitch, allFilter, missingFilter, blockerFilter, status, ownerSelect, module, columnsBtn, expand, counts);
