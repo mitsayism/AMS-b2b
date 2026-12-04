@@ -49,3 +49,20 @@ The current UCs already express the distinct actor goals. A new UC for “edit e
 
 - Authority and wording for final ratio confirmation remain governed by UC-14/BR-119–124.
 - Existing unresolved report/notification UCs remain unchanged.
+
+## Implementation result — 2026-12-04
+
+- `UC-23` now separates text-only answers from confirmed action intents, with draft, confirm/cancel, stale-version, permission and retry handling.
+- `UC-07`, `UC-09`, `UC-14`, `UC-37`, `UC-38`, `UC-42` retain their business goals and expose AI Chat as an alternate entry point.
+- `BR-227`–`BR-231` are present in the canonical catalog. The Flow action nodes reference the relevant rules, including the automatic-analysis boundary.
+- `flow-ai-chat-actions` is present in `flow-source.json`; the runtime migration adds it to an existing IndexedDB workspace without overwriting user-edited flows.
+- Business Rule and Use Case runtime migrations merge missing seed content into server state instead of replacing existing records. IA migration attaches `UC-23`, `SCR-CASE-DETAIL`, and `flow-ai-chat-actions` to the persisted AI Chat row.
+
+## Verification
+
+- JavaScript syntax checks passed for modified screen files.
+- `flow-source.json` parses as JSON; AI Chat flow has 8 nodes and 9 edges with no dangling references.
+- Canonical Business Rule seed contains 206 rules and all `BR-227`–`BR-231` IDs.
+- Local API is online. Existing server state contains 201 rules; additive migration will add only the five new AI Chat rules.
+- Browser smoke test on the repository server (`127.0.0.1:8771`) confirmed the updated UC-23, IA link and 206-rule catalog. The standalone Playwright test package is unavailable.
+- The older local server on `127.0.0.1:8770` serves `Documents/AMS/business-hub-mockup`, a different checkout; it cannot verify this repository change.

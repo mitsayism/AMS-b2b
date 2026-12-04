@@ -158,7 +158,16 @@
     selectedId = rules[0]?.id || null;
     renderFilters(); renderTable(); renderSidebar();
     const stored = await hubStore?.load(stateKey, null);
-    if (stored && Array.isArray(stored) && stored.length) rules = structuredClone(stored);
+    if (stored && Array.isArray(stored) && stored.length) {
+      rules = structuredClone(stored);
+      const known = new Set(rules.map((rule) => rule.id));
+      const added = seedRules.filter((rule) => Number(rule.id.slice(3)) >= 227 && !known.has(rule.id));
+      if (added.length) {
+        rules.push(...structuredClone(added));
+        rules.sort((a, b) => Number(a.id.slice(3)) - Number(b.id.slice(3)));
+        await hubStore.save(stateKey, rules);
+      }
+    }
     else if (!localStorage.getItem(catalogVersion)) await hubStore?.save(stateKey, rules);
     localStorage.setItem(catalogVersion, 'true');
     const demoMode = new URLSearchParams(location.search).get('br');

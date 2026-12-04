@@ -6738,7 +6738,10 @@
           "laneId": "lane-ai-chat-user",
           "x": 100,
           "y": 70,
-          "childFlowId": null
+          "childFlowId": null,
+          "businessRuleIds": [
+            "BR-168"
+          ]
         },
         {
           "id": "node-ai-chat-classify",
@@ -6747,7 +6750,10 @@
           "laneId": "lane-ai-chat-ai",
           "x": 100,
           "y": 180,
-          "childFlowId": null
+          "childFlowId": null,
+          "businessRuleIds": [
+            "BR-227"
+          ]
         },
         {
           "id": "node-ai-chat-answer",
@@ -6756,7 +6762,12 @@
           "laneId": "lane-ai-chat-ai",
           "x": -80,
           "y": 320,
-          "childFlowId": null
+          "childFlowId": null,
+          "businessRuleIds": [
+            "BR-169",
+            "BR-172",
+            "BR-229"
+          ]
         },
         {
           "id": "node-ai-chat-draft",
@@ -6765,7 +6776,11 @@
           "laneId": "lane-ai-chat-ai",
           "x": 260,
           "y": 320,
-          "childFlowId": null
+          "childFlowId": null,
+          "businessRuleIds": [
+            "BR-170",
+            "BR-228"
+          ]
         },
         {
           "id": "node-ai-chat-confirm",
@@ -6774,7 +6789,11 @@
           "laneId": "lane-ai-chat-user",
           "x": 260,
           "y": 470,
-          "childFlowId": null
+          "childFlowId": null,
+          "businessRuleIds": [
+            "BR-171",
+            "BR-228"
+          ]
         },
         {
           "id": "node-ai-chat-apply",
@@ -6783,7 +6802,12 @@
           "laneId": "lane-ai-chat-ai",
           "x": 260,
           "y": 610,
-          "childFlowId": null
+          "childFlowId": null,
+          "businessRuleIds": [
+            "BR-170",
+            "BR-230",
+            "BR-231"
+          ]
         },
         {
           "id": "node-ai-chat-cancel",
@@ -6792,7 +6816,10 @@
           "laneId": "lane-ai-chat-user",
           "x": 460,
           "y": 610,
-          "childFlowId": null
+          "childFlowId": null,
+          "businessRuleIds": [
+            "BR-228"
+          ]
         },
         {
           "id": "node-ai-chat-end",
@@ -6801,7 +6828,10 @@
           "laneId": "lane-ai-chat-ai",
           "x": 260,
           "y": 750,
-          "childFlowId": null
+          "childFlowId": null,
+          "businessRuleIds": [
+            "BR-172"
+          ]
         }
       ],
       "edges": [

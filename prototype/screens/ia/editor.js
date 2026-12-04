@@ -22,6 +22,7 @@
     "flow-1794476152933": "Tự tìm & chọn tình huống va chạm thủ công",
     "flow-1794476918425": "Chọn 1 tình huống từ gợi ý của AI",
     "flow-1794477451920": "Thương lượng tỷ lệ lỗi",
+    "flow-ai-chat-actions": "AI Chat: trả lời hoặc thực hiện thao tác",
   };
   let rows = [],
     progressState = {},
@@ -1213,6 +1214,23 @@
     if (!localStorage.getItem(iaVersion)) {
       await hubStore.save("ia", rows);
       localStorage.setItem(iaVersion, "true");
+    }
+    // Additive migration: preserve the user's IA rows/progress, but attach the
+    // canonical AI Chat entry point to an older persisted chat row.
+    const chatRow = rows.find((row) =>
+      row.levels?.some((level) => /Trao đổi|Hỏi đáp/.test(String(level))) &&
+      row.levels?.some((level) => /AI Chat/.test(String(level)))
+    );
+    if (chatRow) {
+      const next = {
+        uc: [...new Set([...(chatRow.uc || []), "UC-23"])],
+        screens: [...new Set([...(chatRow.screens || []), "SCR-CASE-DETAIL"])],
+        flows: [...new Set([...(chatRow.flows || []), "flow-ai-chat-actions"])],
+      };
+      if (JSON.stringify(next) !== JSON.stringify({ uc: chatRow.uc || [], screens: chatRow.screens || [], flows: chatRow.flows || [] })) {
+        Object.assign(chatRow, next);
+        await persist();
+      }
     }
     const savedProgress = await hubStore.load("progress", {});
     if (savedProgress && typeof savedProgress === "object") progressState = savedProgress;

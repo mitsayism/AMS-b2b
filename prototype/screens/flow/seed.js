@@ -124,6 +124,45 @@ async function loadPrototypeFlow(frame) {
       db.close();
       localStorage.setItem(requirementAlignmentKey, "true");
     }
+    const chatFlowKey = "business-hub-ai-chat-flow-20261204-v1";
+    if (!localStorage.getItem(chatFlowKey)) {
+      const response = await fetch("flow-source.json", { cache: "no-store" });
+      if (!response.ok) throw Error("Không đọc được Flow AI Chat");
+      const source = await response.json();
+      const db = await new Promise((resolve, reject) => {
+        const r = indexedDB.open("swimlane_workspace_db", 1);
+        r.onsuccess = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
+      });
+      const current = await new Promise((resolve, reject) => {
+        const r = db.transaction("workspace", "readonly").objectStore("workspace").get("current_workspace");
+        r.onsuccess = () => resolve(r.result);
+        r.onerror = () => reject(r.error);
+      });
+      if (current?.flows && source.flows?.["flow-ai-chat-actions"]) {
+        current.flows["flow-ai-chat-actions"] ||= source.flows["flow-ai-chat-actions"];
+        const target = current.flows["flow-root-1794464204170"];
+        const from = source.flows["flow-root-1794464204170"];
+        if (target && from) {
+          const node = from.nodes.find((item) => item.id === "node-ai-chat-entry");
+          const edge = from.edges.find((item) => item.id === "edge-ai-chat-entry");
+          if (node && !target.nodes.some((item) => item.id === node.id)) target.nodes.push(node);
+          if (edge && !target.edges.some((item) => item.id === edge.id)) target.edges.push(edge);
+          const prior = target.edges.find((item) => item.source === "node-1794480036107-430-536" && item.target === "node-1794480036107-431-87");
+          if (prior) prior.target = "node-ai-chat-entry";
+        }
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction("workspace", "readwrite");
+          tx.objectStore("workspace").put(current, "current_workspace");
+          tx.oncomplete = resolve;
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error);
+        });
+        localStorage.setItem("swimlane_workspace_sync_v1", JSON.stringify(current));
+        localStorage.setItem(chatFlowKey, "true");
+      }
+      db.close();
+    }
     const controlStateKey = "business-hub-flow-controls-v1";
     const readControls = () => { try { return JSON.parse(localStorage.getItem(controlStateKey) || "{}"); } catch { return {}; } };
     const saveControls = (next) => { try { localStorage.setItem(controlStateKey, JSON.stringify(next)); } catch {} };

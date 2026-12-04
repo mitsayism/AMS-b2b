@@ -224,6 +224,8 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Open issues:** Chưa chốt quyền sửa chart gốc KNIA.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
+- **AI Chat entry point:** Sau khi người dùng xác nhận bản nháp yêu cầu chọn chart, hệ thống thực hiện cùng quy tắc chọn chart; đổi chart đánh dấu downstream cần rà soát.
+
 ---
 
 ### UC-08 · Xem dữ liệu gốc chart
@@ -283,6 +285,8 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **NFR:** Không cắt ảnh keyframe trong vùng mở rộng; danh sách có scroll riêng.
 - **Open issues:** Chưa chốt có bắt buộc lý do khi loại trừ hay không.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
+
+- **AI Chat entry point:** Yêu cầu loại trừ hoặc khôi phục evidence từ Chat chỉ được thực hiện sau xác nhận; loại trừ không phải xóa.
 
 ---
 
@@ -427,6 +431,8 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **NFR:** Lưu lịch sử kéo lane, người thao tác, thời điểm và tỷ lệ trước/sau.
 - **Open issues:** Chưa chốt actor có quyền chốt thay điều tra viên và cơ chế xác nhận từ đối phương.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
+
+- **AI Chat entry point:** Chat chỉ tạo đề xuất yếu tố/tỷ lệ và bản nháp; popup xác nhận cuối vẫn do reviewer hoặc điều tra viên phụ trách thực hiện.
 
 ---
 
@@ -622,29 +628,44 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 
 **Module:** Phân tích và chọn chart
 
-- **Mục tiêu:** Hỏi AI về video, tình tiết, chart hoặc lập luận trong vụ việc hiện tại.
+- **Mục tiêu:** Hỏi AI về vụ việc hoặc yêu cầu AI chuẩn bị một thay đổi nghiệp vụ có thể xác nhận.
 - **Primary actor:** Nhân viên bảo hiểm.
 - **Secondary actor:** AI Chat; dữ liệu vụ việc và phiên phân tích.
-- **Stakeholders & lợi ích:** Nhân viên cần giải thích nhanh; Reviewer cần lưu vết câu hỏi và câu trả lời.
+- **Stakeholders & lợi ích:** Nhân viên cần giải thích nhanh hoặc giảm thao tác lặp; Reviewer cần lịch sử câu hỏi, bản nháp và xác nhận.
 - **Phạm vi:** AMS B2B / hệ thống hỗ trợ xử lý bồi thường.
 - **Mức:** User goal
-- **Đảm bảo tối thiểu:** Dữ liệu và phiên bản trước được giữ; thao tác thất bại không tự thay đổi quyết định nghiệp vụ.
-- **Đảm bảo khi thành công:** Kết quả do người dùng xác nhận được lưu cùng người thao tác, thời điểm và căn cứ.
+- **Đảm bảo tối thiểu:** Dữ liệu và phiên bản trước được giữ; thao tác thất bại hoặc chưa xác nhận không thay đổi quyết định nghiệp vụ.
+- **Đảm bảo khi thành công:** Câu trả lời hoặc thay đổi đã xác nhận được lưu cùng người thao tác, thời điểm, phiên bản và căn cứ.
 - **Precondition:** Người dùng đã mở một vụ việc; có thể chưa có kết quả AI.
-- **Trigger:** Người dùng mở AI Chat và gửi câu hỏi.
+- **Trigger:** Người dùng mở AI Chat và gửi câu hỏi hoặc yêu cầu thao tác.
 - **Main flow:**
-  1. Hệ thống mở khung chat theo vụ việc hiện tại.
-  2. Nhân viên nhập câu hỏi hoặc chọn gợi ý.
-  3. Hệ thống gửi câu hỏi cùng ngữ cảnh được phép.
-  4. AI trả lời, nêu căn cứ hoặc trạng thái chưa đủ dữ kiện.
-  5. Hệ thống lưu tin nhắn vào lịch sử vụ việc.
-- **Alternative flow:** 2a. Nhân viên hỏi về một mốc video → AI liên kết câu trả lời với mốc/keyframe nếu có.
-- **Exception flow:** AI không phản hồi thì giữ câu hỏi, báo lỗi và cho thử lại.
-- **Postcondition:** Câu hỏi và câu trả lời được lưu; không tự thay đổi chart, bằng chứng hoặc tỷ lệ.
-- **Business rules:** AI Chat hỗ trợ video, tình tiết, chart, evidence, reasoning và lập luận thương lượng. Chart/evidence có thể áp dụng theo yêu cầu; tỷ lệ luôn cần user xác nhận. Câu hỏi/trả lời được lưu.
-- **NFR:** Phải hiển thị trạng thái đang xử lý và phân biệt nội dung AI với nội dung người dùng.
-- **Open issues:** Chưa chốt giới hạn lịch sử chat và model sử dụng.
-- **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
+  1. Hệ thống mở AI Chat theo vụ việc hiện tại và ngữ cảnh được phép.
+  2. Nhân viên nhập câu hỏi hoặc yêu cầu.
+  3. Hệ thống phân loại yêu cầu thành `text-only` hoặc `action intent`.
+  4. Với `text-only`, AI trả lời, nêu căn cứ hoặc báo thiếu dữ liệu; hệ thống lưu câu hỏi và câu trả lời, không thay đổi dữ liệu.
+  5. Với `action intent`, hệ thống kiểm tra đối tượng, quyền và phiên bản hiện tại.
+  6. AI tạo bản nháp thay đổi, nêu dữ liệu trước/sau và tác động downstream nếu có.
+  7. Nhân viên xem bản nháp và xác nhận hoặc hủy.
+  8. Khi xác nhận, hệ thống chuyển thao tác sang UC nghiệp vụ tương ứng, lưu thay đổi và nhật ký; chạy lại phân tích nếu rule của UC yêu cầu.
+- **Alternative flow:**
+  - 2a. Nhân viên hỏi về mốc video → AI liên kết câu trả lời với mốc/keyframe nếu có.
+  - 4a. Câu hỏi thiếu dữ kiện → AI nêu dữ kiện cần bổ sung, không tạo bản nháp.
+  - 8a. Yêu cầu chọn chart → chuyển UC-07.
+  - 8b. Yêu cầu loại trừ/khôi phục evidence → chuyển UC-09.
+  - 8c. Yêu cầu thêm/sửa evidence → chuyển UC-37.
+  - 8d. Yêu cầu thêm/sửa yếu tố → chuyển UC-38 hoặc UC-14.
+  - 8e. Yêu cầu phân tích lại yếu tố → chuyển UC-42.
+- **Exception flow:**
+  - 3a. Intent mơ hồ hoặc không xác định được đối tượng → yêu cầu người dùng làm rõ.
+  - 5a. Không có quyền, phiên bản đã thay đổi hoặc đối tượng không còn tồn tại → hủy bản nháp và giữ trạng thái đã xác nhận.
+  - 6a. AI timeout hoặc không khả dụng → giữ câu hỏi, không tạo thay đổi.
+  - 7a. Nhân viên hủy hoặc bản nháp hết hạn → bỏ bản nháp, không ghi thay đổi.
+  - 8f. Lưu hoặc phân tích lại lỗi → giữ bản trước, báo lỗi và cho thử lại.
+- **Postcondition:** Câu hỏi/trả lời được lưu; chỉ action intent đã xác nhận mới làm thay đổi dữ liệu.
+- **Business rules:** AI Chat chỉ dùng dữ liệu vụ việc hiện tại. Text-only không mutate. Action intent phải có bản nháp và xác nhận rõ ràng. AI phân tích tự động chỉ đề xuất, không tự áp dụng. Tỷ lệ cuối vẫn do reviewer/điều tra viên phụ trách xác nhận.
+- **NFR:** Phân biệt câu hỏi người dùng, câu trả lời AI, bản nháp, xác nhận và dữ liệu nguồn.
+- **Open issues:** Quyền cụ thể của từng nhóm người dùng tiếp tục theo UC nghiệp vụ đích.
+- **Traceability:** Flow `flow-ai-chat-actions`; IA `Hỏi đáp với AI theo vụ việc`; màn `SCR-CASE-DETAIL`; BR-168–176, BR-227–231.
 
 ---
 
@@ -883,6 +904,8 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Open issues:** Chưa chốt có cần người khác xác nhận bằng chứng thủ công hay không.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
+- **AI Chat entry point:** Chat có thể tạo bản nháp evidence thủ công gồm title, mô tả, range/moment/keyframe; người dùng phải xác nhận trước khi lưu.
+
 ---
 
 ### UC-38 · Thêm yếu tố điều chỉnh thủ công
@@ -907,6 +930,8 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **NFR:** Card phải hiển thị nguồn, bên ảnh hưởng và người tạo.
 - **Open issues:** Chưa chốt có cho phép thêm yếu tố phía khách hàng hay chỉ phía đối phương.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
+
+- **AI Chat entry point:** Chat có thể tạo bản nháp yếu tố gồm bên ảnh hưởng, mức %p, lý do và căn cứ; sau xác nhận, yếu tố bắt đầu ở Pending.
 
 ---
 
@@ -1007,6 +1032,8 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **NFR:** Lập luận mỗi card phải truy về evidence/rule nguồn.
 - **Open issues:** Chưa chốt có cho phép chạy lại sau khi đã xác nhận tỷ lệ cuối hay không.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
+
+- **AI Chat entry point:** Chat chỉ yêu cầu chạy lại reasoning bước 3 sau khi người dùng xác nhận; dùng evidence đã chọn và giữ phiên cũ.
 
 ---
 
@@ -1117,9 +1144,3 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - `UC-44 · Tra cứu hợp đồng khi tạo vụ việc`: không có trong scope đã chốt.
 - `UC-45 · Xác nhận summary và nộp hồ sơ phân tích`: summary là field trong UC-02, không có bước xác nhận riêng.
 - `UC-49 · Quản lý keyframe thủ công`: gộp vào UC-37 vì keyframe/moment chỉ được thao tác khi thêm/sửa evidence.
-
-## AI Chat action extension
-
-`UC-23` có hai nhánh. Yêu cầu `text-only` chỉ trả lời, nêu căn cứ hoặc báo thiếu dữ liệu và không mutate. Yêu cầu `action intent` phải xác định đối tượng, tạo bản nháp, hiển thị dữ liệu trước/sau, chờ người dùng xác nhận rồi mới chuyển sang UC đích. Hủy, intent mơ hồ, thiếu quyền, phiên bản cũ, timeout hoặc lỗi lưu đều giữ trạng thái đã xác nhận trước đó.
-
-Các UC đích được tái sử dụng: `UC-07` chọn chart, `UC-09` loại trừ/khôi phục evidence, `UC-14` điều chỉnh/chốt tỷ lệ, `UC-37` evidence thủ công, `UC-38` yếu tố thủ công và `UC-42` reasoning bước 3.

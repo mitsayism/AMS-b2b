@@ -1010,6 +1010,7 @@
       ),
     );
     ucOverrides = await hubStore.load("usecases", {});
+    const chatCanonical = Object.fromEntries(["UC-07", "UC-09", "UC-14", "UC-23", "UC-37", "UC-38", "UC-42"].map((id) => [id, structuredClone(UC_DATA[id])]));
     let rulesMigrated = false;
     Object.entries(ucOverrides).forEach(([id, value]) => {
       if (value === null) delete UC_DATA[id];
@@ -1028,6 +1029,28 @@
         UC_DATA[id] = value;
       }
     });
+    const chatUcs = ["UC-07", "UC-09", "UC-14", "UC-23", "UC-37", "UC-38", "UC-42"];
+    let chatUpdated = false;
+    for (const id of chatUcs) {
+      const canonical = chatCanonical[id];
+      if (!canonical || !UC_DATA[id]) continue;
+      const current = UC_DATA[id];
+      if (id === "UC-23") {
+        if (current.body.includes("**Main flow:**") && !current.body.includes("`action intent`")) {
+          UC_DATA[id] = { ...current, body: canonical.body, businessRuleIds: canonical.businessRuleIds };
+          ucOverrides[id] = UC_DATA[id];
+          chatUpdated = true;
+        }
+      } else {
+        const addition = canonical.body.split("\n").find((line) => line.startsWith("- **AI Chat entry point:**"));
+        if (addition && !current.body.includes("**AI Chat entry point:**")) {
+          UC_DATA[id] = { ...current, body: `${current.body.trimEnd()}\n${addition}` };
+          ucOverrides[id] = UC_DATA[id];
+          chatUpdated = true;
+        }
+      }
+    }
+    if (chatUpdated) await hubStore.save("usecases", ucOverrides);
     if (rulesMigrated) await hubStore.save("usecases", ucOverrides);
     renderGroups();
     currentUC = UC_DATA["UC-05"]
