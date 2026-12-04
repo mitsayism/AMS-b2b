@@ -2241,6 +2241,15 @@
           "x": 120,
           "y": 1297,
           "childFlowId": "flow-1794480472029"
+        },
+        {
+          "id": "node-ai-chat-entry",
+          "type": "task",
+          "label": "Trao đổi với AI Chat\n& phân loại yêu cầu",
+          "laneId": "lane-1794480036107-425-195",
+          "x": 360,
+          "y": 220,
+          "childFlowId": "flow-ai-chat-actions"
         }
       ],
       "edges": [
@@ -2271,7 +2280,7 @@
         {
           "id": "edge-1794480036108-451-624",
           "source": "node-1794480036107-430-536",
-          "target": "node-1794480036107-431-87",
+          "target": "node-ai-chat-entry",
           "lineStyle": "solid",
           "lineShape": "step",
           "arrow": "one-way",
@@ -2701,6 +2710,16 @@
             "x": 1356,
             "y": 653
           }
+        },
+        {
+          "id": "edge-ai-chat-entry",
+          "source": "node-ai-chat-entry",
+          "target": "node-1794480036107-431-87",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Tiếp tục phân tích",
+          "color": "#475569"
         }
       ],
       "groups": [
@@ -6681,6 +6700,200 @@
             "x": 384,
             "y": 984
           }
+        }
+      ],
+      "groups": []
+    },
+    "flow-ai-chat-actions": {
+      "id": "flow-ai-chat-actions",
+      "name": "AI Chat: trả lời hoặc thực hiện thao tác",
+      "orientation": "vertical",
+      "parentFlowId": "flow-root-1794464204170",
+      "source": {
+        "type": "group",
+        "id": "group-ai-chat-actions"
+      },
+      "nameLocked": false,
+      "createdAt": 1795000000000,
+      "updatedAt": 1795000000000,
+      "lanes": [
+        {
+          "id": "lane-ai-chat-user",
+          "name": "Nhân viên bảo hiểm",
+          "color": "#ecfeff",
+          "order": 0
+        },
+        {
+          "id": "lane-ai-chat-ai",
+          "name": "AI Chat & AMS",
+          "color": "#f0f9ff",
+          "order": 1
+        }
+      ],
+      "nodes": [
+        {
+          "id": "node-ai-chat-start",
+          "type": "start",
+          "label": "Nhận câu hỏi hoặc\nyêu cầu thao tác",
+          "laneId": "lane-ai-chat-user",
+          "x": 100,
+          "y": 70,
+          "childFlowId": null
+        },
+        {
+          "id": "node-ai-chat-classify",
+          "type": "decision",
+          "label": "Text-only\nhay action intent?",
+          "laneId": "lane-ai-chat-ai",
+          "x": 100,
+          "y": 180,
+          "childFlowId": null
+        },
+        {
+          "id": "node-ai-chat-answer",
+          "type": "task",
+          "label": "Trả lời, nêu căn cứ\n& lưu hội thoại",
+          "laneId": "lane-ai-chat-ai",
+          "x": -80,
+          "y": 320,
+          "childFlowId": null
+        },
+        {
+          "id": "node-ai-chat-draft",
+          "type": "task",
+          "label": "Tạo bản nháp thay đổi\n& nêu tác động",
+          "laneId": "lane-ai-chat-ai",
+          "x": 260,
+          "y": 320,
+          "childFlowId": null
+        },
+        {
+          "id": "node-ai-chat-confirm",
+          "type": "decision",
+          "label": "Người dùng\nxác nhận bản nháp?",
+          "laneId": "lane-ai-chat-user",
+          "x": 260,
+          "y": 470,
+          "childFlowId": null
+        },
+        {
+          "id": "node-ai-chat-apply",
+          "type": "task",
+          "label": "Chuyển UC đích,\nlưu thay đổi & nhật ký",
+          "laneId": "lane-ai-chat-ai",
+          "x": 260,
+          "y": 610,
+          "childFlowId": null
+        },
+        {
+          "id": "node-ai-chat-cancel",
+          "type": "task",
+          "label": "Bỏ bản nháp,\ngiữ trạng thái cũ",
+          "laneId": "lane-ai-chat-user",
+          "x": 460,
+          "y": 610,
+          "childFlowId": null
+        },
+        {
+          "id": "node-ai-chat-end",
+          "type": "end",
+          "label": "Hoàn tất hoặc\nkhông thay đổi",
+          "laneId": "lane-ai-chat-ai",
+          "x": 260,
+          "y": 750,
+          "childFlowId": null
+        }
+      ],
+      "edges": [
+        {
+          "id": "edge-ai-chat-1",
+          "source": "node-ai-chat-start",
+          "target": "node-ai-chat-classify",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569"
+        },
+        {
+          "id": "edge-ai-chat-2",
+          "source": "node-ai-chat-classify",
+          "target": "node-ai-chat-answer",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Text-only",
+          "color": "#475569"
+        },
+        {
+          "id": "edge-ai-chat-3",
+          "source": "node-ai-chat-classify",
+          "target": "node-ai-chat-draft",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Action intent",
+          "color": "#475569"
+        },
+        {
+          "id": "edge-ai-chat-4",
+          "source": "node-ai-chat-answer",
+          "target": "node-ai-chat-end",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569"
+        },
+        {
+          "id": "edge-ai-chat-5",
+          "source": "node-ai-chat-draft",
+          "target": "node-ai-chat-confirm",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569"
+        },
+        {
+          "id": "edge-ai-chat-6",
+          "source": "node-ai-chat-confirm",
+          "target": "node-ai-chat-apply",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Xác nhận",
+          "color": "#475569"
+        },
+        {
+          "id": "edge-ai-chat-7",
+          "source": "node-ai-chat-confirm",
+          "target": "node-ai-chat-cancel",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "Hủy / hết hạn",
+          "color": "#475569"
+        },
+        {
+          "id": "edge-ai-chat-8",
+          "source": "node-ai-chat-apply",
+          "target": "node-ai-chat-end",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569"
+        },
+        {
+          "id": "edge-ai-chat-9",
+          "source": "node-ai-chat-cancel",
+          "target": "node-ai-chat-end",
+          "lineStyle": "solid",
+          "lineShape": "step",
+          "arrow": "one-way",
+          "label": "",
+          "color": "#475569"
         }
       ],
       "groups": []

@@ -1117,3 +1117,9 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - `UC-44 · Tra cứu hợp đồng khi tạo vụ việc`: không có trong scope đã chốt.
 - `UC-45 · Xác nhận summary và nộp hồ sơ phân tích`: summary là field trong UC-02, không có bước xác nhận riêng.
 - `UC-49 · Quản lý keyframe thủ công`: gộp vào UC-37 vì keyframe/moment chỉ được thao tác khi thêm/sửa evidence.
+
+## AI Chat action extension
+
+`UC-23` có hai nhánh. Yêu cầu `text-only` chỉ trả lời, nêu căn cứ hoặc báo thiếu dữ liệu và không mutate. Yêu cầu `action intent` phải xác định đối tượng, tạo bản nháp, hiển thị dữ liệu trước/sau, chờ người dùng xác nhận rồi mới chuyển sang UC đích. Hủy, intent mơ hồ, thiếu quyền, phiên bản cũ, timeout hoặc lỗi lưu đều giữ trạng thái đã xác nhận trước đó.
+
+Các UC đích được tái sử dụng: `UC-07` chọn chart, `UC-09` loại trừ/khôi phục evidence, `UC-14` điều chỉnh/chốt tỷ lệ, `UC-37` evidence thủ công, `UC-38` yếu tố thủ công và `UC-42` reasoning bước 3.
