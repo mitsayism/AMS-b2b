@@ -1205,7 +1205,7 @@
     side.hidden = true;
     wrap.append(host, side);
     sheet.replaceWith(summaryHost, actions, wrap);
-    const iaVersion = "ia-catalog-20261203-v7";
+    const iaVersion = "ia-catalog-20261204-v8";
     const savedIa = await hubStore.load("ia", null);
     rows = localStorage.getItem(iaVersion)
       ? (savedIa || original)
