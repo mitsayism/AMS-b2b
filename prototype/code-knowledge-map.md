@@ -154,3 +154,5 @@ Prototype nhúng `smt-ratio-prototype/` đồng bộ GitHub tại commit `c12fac
 - IA audit/update 2026-12-03: IA canonical data now has 54 function rows. Added evidence edit/delete/restore, factor edit/delete, list refresh, and step-specific rerun wording; merged keyframe into evidence, reasoning with application conditions, video comparison, and initial summary submission. Synced IA state and exported `AMS_B2B_IA_updated_2026-12-03.xlsx`.
 
 - AI Chat additive state migration: `screens/usecase/features.js` updates saved UC-23/entry points, `screens/business-rules.js` appends BR-227–231 to saved catalog, `screens/ia/editor.js` links the saved AI Chat row, and `screens/flow/seed.js` inserts the new flow into IndexedDB. `business-rules-data.js` exports the canonical catalog to `window.BUSINESS_RULES_DATA` before the screen loads.
+
+- AI Chat action UC draft: `docs/ai-chat-action-use-cases-draft.md` defines UC-50–55 by business object; UC-23 remains text-only until the draft is approved.

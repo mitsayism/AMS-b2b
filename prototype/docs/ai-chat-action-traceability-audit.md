@@ -52,6 +52,8 @@ The current UCs already express the distinct actor goals. A new UC for “edit e
 
 ## Implementation result — 2026-12-04
 
+The follow-up design decision is recorded separately in `docs/ai-chat-action-use-cases-draft.md`: Chat mutations are split by business object into draft UCs `UC-50`–`UC-55`. These are documentation-only IDs pending approval; no runtime artifact has been changed for them.
+
 - `UC-23` now separates text-only answers from confirmed action intents, with draft, confirm/cancel, stale-version, permission and retry handling.
 - `UC-07`, `UC-09`, `UC-14`, `UC-37`, `UC-38`, `UC-42` retain their business goals and expose AI Chat as an alternate entry point.
 - `BR-227`–`BR-231` are present in the canonical catalog. The Flow action nodes reference the relevant rules, including the automatic-analysis boundary.

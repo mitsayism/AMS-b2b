@@ -224,7 +224,7 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Open issues:** Chưa chốt quyền sửa chart gốc KNIA.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Sau khi người dùng xác nhận bản nháp yêu cầu chọn chart, hệ thống thực hiện cùng quy tắc chọn chart; đổi chart đánh dấu downstream cần rà soát.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-52 trong [bản dự thảo UC thao tác Chat](docs/ai-chat-action-use-cases-draft.md); UC này giữ các điều kiện nghiệp vụ đích. Chưa đồng bộ thay đổi này vào runtime.
 
 ---
 
@@ -286,7 +286,7 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Open issues:** Chưa chốt có bắt buộc lý do khi loại trừ hay không.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Yêu cầu loại trừ hoặc khôi phục evidence từ Chat chỉ được thực hiện sau xác nhận; loại trừ không phải xóa.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-53 trong [bản dự thảo UC thao tác Chat](docs/ai-chat-action-use-cases-draft.md); UC này giữ các điều kiện nghiệp vụ đích. Chưa đồng bộ thay đổi này vào runtime.
 
 ---
 
@@ -432,7 +432,7 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Open issues:** Chưa chốt actor có quyền chốt thay điều tra viên và cơ chế xác nhận từ đối phương.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Chat chỉ tạo đề xuất yếu tố/tỷ lệ và bản nháp; popup xác nhận cuối vẫn do reviewer hoặc điều tra viên phụ trách thực hiện.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-55 / UC-54 trong [bản dự thảo UC thao tác Chat](docs/ai-chat-action-use-cases-draft.md); UC này giữ các điều kiện nghiệp vụ đích. Chưa đồng bộ thay đổi này vào runtime.
 
 ---
 
@@ -624,48 +624,37 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 
 ---
 
-### UC-23 · Trao đổi với AI Chat
+### UC-23 · Hỏi đáp với AI Chat
 
 **Module:** Phân tích và chọn chart
 
-- **Mục tiêu:** Hỏi AI về vụ việc hoặc yêu cầu AI chuẩn bị một thay đổi nghiệp vụ có thể xác nhận.
+- **Mục tiêu:** Nhận câu trả lời, giải thích hoặc so sánh bằng lời về vụ việc hiện tại.
 - **Primary actor:** Nhân viên bảo hiểm.
 - **Secondary actor:** AI Chat; dữ liệu vụ việc và phiên phân tích.
-- **Stakeholders & lợi ích:** Nhân viên cần giải thích nhanh hoặc giảm thao tác lặp; Reviewer cần lịch sử câu hỏi, bản nháp và xác nhận.
+- **Stakeholders & lợi ích:** Nhân viên cần giải thích nhanh; Reviewer cần lịch sử câu hỏi và căn cứ trả lời.
 - **Phạm vi:** AMS B2B / hệ thống hỗ trợ xử lý bồi thường.
 - **Mức:** User goal
 - **Đảm bảo tối thiểu:** Dữ liệu và phiên bản trước được giữ; thao tác thất bại hoặc chưa xác nhận không thay đổi quyết định nghiệp vụ.
-- **Đảm bảo khi thành công:** Câu trả lời hoặc thay đổi đã xác nhận được lưu cùng người thao tác, thời điểm, phiên bản và căn cứ.
+- **Đảm bảo khi thành công:** Câu hỏi và câu trả lời được lưu cùng vụ việc, thời điểm và căn cứ nếu có.
 - **Precondition:** Người dùng đã mở một vụ việc; có thể chưa có kết quả AI.
-- **Trigger:** Người dùng mở AI Chat và gửi câu hỏi hoặc yêu cầu thao tác.
+- **Trigger:** Người dùng gửi câu hỏi về vụ việc qua AI Chat.
 - **Main flow:**
   1. Hệ thống mở AI Chat theo vụ việc hiện tại và ngữ cảnh được phép.
-  2. Nhân viên nhập câu hỏi hoặc yêu cầu.
-  3. Hệ thống phân loại yêu cầu thành `text-only` hoặc `action intent`.
-  4. Với `text-only`, AI trả lời, nêu căn cứ hoặc báo thiếu dữ liệu; hệ thống lưu câu hỏi và câu trả lời, không thay đổi dữ liệu.
-  5. Với `action intent`, hệ thống kiểm tra đối tượng, quyền và phiên bản hiện tại.
-  6. AI tạo bản nháp thay đổi, nêu dữ liệu trước/sau và tác động downstream nếu có.
-  7. Nhân viên xem bản nháp và xác nhận hoặc hủy.
-  8. Khi xác nhận, hệ thống chuyển thao tác sang UC nghiệp vụ tương ứng, lưu thay đổi và nhật ký; chạy lại phân tích nếu rule của UC yêu cầu.
+  2. Nhân viên nhập câu hỏi hoặc chọn gợi ý hỏi đáp.
+  3. Hệ thống dùng ngữ cảnh được phép của vụ việc hiện tại để tạo câu trả lời.
+  4. AI trả lời, nêu căn cứ hoặc nói rõ dữ liệu còn thiếu.
+  5. Hệ thống lưu câu hỏi và câu trả lời vào lịch sử vụ việc; không thay đổi dữ liệu nghiệp vụ.
 - **Alternative flow:**
   - 2a. Nhân viên hỏi về mốc video → AI liên kết câu trả lời với mốc/keyframe nếu có.
-  - 4a. Câu hỏi thiếu dữ kiện → AI nêu dữ kiện cần bổ sung, không tạo bản nháp.
-  - 8a. Yêu cầu chọn chart → chuyển UC-07.
-  - 8b. Yêu cầu loại trừ/khôi phục evidence → chuyển UC-09.
-  - 8c. Yêu cầu thêm/sửa evidence → chuyển UC-37.
-  - 8d. Yêu cầu thêm/sửa yếu tố → chuyển UC-38 hoặc UC-14.
-  - 8e. Yêu cầu phân tích lại yếu tố → chuyển UC-42.
+  - 3a. Câu hỏi thiếu dữ kiện → AI nêu dữ kiện cần bổ sung rồi kết thúc; không suy đoán.
+  - 2b. Nội dung là yêu cầu tạo/sửa/loại trừ dữ liệu → chuyển sang UC thao tác qua AI Chat tương ứng trong tài liệu dự thảo UC-50–55; không xử lý như câu hỏi thuần.
 - **Exception flow:**
-  - 3a. Intent mơ hồ hoặc không xác định được đối tượng → yêu cầu người dùng làm rõ.
-  - 5a. Không có quyền, phiên bản đã thay đổi hoặc đối tượng không còn tồn tại → hủy bản nháp và giữ trạng thái đã xác nhận.
-  - 6a. AI timeout hoặc không khả dụng → giữ câu hỏi, không tạo thay đổi.
-  - 7a. Nhân viên hủy hoặc bản nháp hết hạn → bỏ bản nháp, không ghi thay đổi.
-  - 8f. Lưu hoặc phân tích lại lỗi → giữ bản trước, báo lỗi và cho thử lại.
-- **Postcondition:** Câu hỏi/trả lời được lưu; chỉ action intent đã xác nhận mới làm thay đổi dữ liệu.
-- **Business rules:** AI Chat chỉ dùng dữ liệu vụ việc hiện tại. Text-only không mutate. Action intent phải có bản nháp và xác nhận rõ ràng. AI phân tích tự động chỉ đề xuất, không tự áp dụng. Tỷ lệ cuối vẫn do reviewer/điều tra viên phụ trách xác nhận.
-- **NFR:** Phân biệt câu hỏi người dùng, câu trả lời AI, bản nháp, xác nhận và dữ liệu nguồn.
-- **Open issues:** Quyền cụ thể của từng nhóm người dùng tiếp tục theo UC nghiệp vụ đích.
-- **Traceability:** Flow `flow-ai-chat-actions`; IA `Hỏi đáp với AI theo vụ việc`; màn `SCR-CASE-DETAIL`; BR-168–176, BR-227–231.
+  - 3b. AI timeout hoặc không khả dụng → giữ câu hỏi, báo lỗi và cho thử lại; không thay đổi dữ liệu.
+- **Postcondition:** Câu hỏi/trả lời được lưu; dữ liệu nghiệp vụ không thay đổi.
+- **Business rules:** BR-168, BR-169, BR-172–174, BR-176. Yêu cầu thao tác có bản nháp và xác nhận thuộc UC riêng.
+- **NFR:** Phân biệt câu hỏi người dùng, câu trả lời AI và dữ liệu nguồn.
+- **Open issues:** Chưa chốt quyền xem lịch sử chat giữa các vai trò.
+- **Traceability:** IA `Hỏi đáp với AI theo vụ việc`; màn `SCR-CASE-DETAIL`. Flow hiện có đang gộp hai nhánh và cần rà sau khi duyệt UC-50–55.
 
 ---
 
@@ -904,7 +893,7 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Open issues:** Chưa chốt có cần người khác xác nhận bằng chứng thủ công hay không.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Chat có thể tạo bản nháp evidence thủ công gồm title, mô tả, range/moment/keyframe; người dùng phải xác nhận trước khi lưu.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-53 trong [bản dự thảo UC thao tác Chat](docs/ai-chat-action-use-cases-draft.md); UC này giữ các điều kiện nghiệp vụ đích. Chưa đồng bộ thay đổi này vào runtime.
 
 ---
 
@@ -931,7 +920,7 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Open issues:** Chưa chốt có cho phép thêm yếu tố phía khách hàng hay chỉ phía đối phương.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Chat có thể tạo bản nháp yếu tố gồm bên ảnh hưởng, mức %p, lý do và căn cứ; sau xác nhận, yếu tố bắt đầu ở Pending.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-54 trong [bản dự thảo UC thao tác Chat](docs/ai-chat-action-use-cases-draft.md); UC này giữ các điều kiện nghiệp vụ đích. Chưa đồng bộ thay đổi này vào runtime.
 
 ---
 
@@ -1033,7 +1022,7 @@ Tài liệu mô tả các mục tiêu nghiệp vụ của hệ thống AMS B2B. 
 - **Open issues:** Chưa chốt có cho phép chạy lại sau khi đã xác nhận tỷ lệ cuối hay không.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Chat chỉ yêu cầu chạy lại reasoning bước 3 sau khi người dùng xác nhận; dùng evidence đã chọn và giữ phiên cũ.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-54 (nhánh yêu cầu chạy lại; thực hiện theo UC-42) trong [bản dự thảo UC thao tác Chat](docs/ai-chat-action-use-cases-draft.md); UC này giữ các điều kiện nghiệp vụ đích. Chưa đồng bộ thay đổi này vào runtime.
 
 ---
 
