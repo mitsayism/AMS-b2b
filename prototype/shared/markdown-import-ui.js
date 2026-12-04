@@ -88,13 +88,22 @@
     const inspect = async () => {
       const selected = file.files?.[0];
       if (!selected) return;
-      fileName = selected.name;
-      name.textContent = fileName;
-      parsed = Importer.parse(await selected.text(), type);
-      const current = await getCurrent();
-      diffs = Importer.diffRecords(current, parsed.records, type);
-      refWarnings = missingReferenceWarnings(parsed.records, type, await getReferences?.() || {});
-      draw();
+      try {
+        fileName = selected.name;
+        name.textContent = fileName;
+        results.innerHTML = '<div class="md-import-empty">Đang kiểm tra file…</div>';
+        parsed = Importer.parse(await selected.text(), type);
+        const current = await getCurrent();
+        diffs = Importer.diffRecords(current, parsed.records, type);
+        refWarnings = missingReferenceWarnings(parsed.records, type, await getReferences?.() || {});
+        draw();
+      } catch (error) {
+        parsed = null; diffs = []; refWarnings = [];
+        summary.hidden = true;
+        confirm.disabled = true;
+        results.innerHTML = `<div class="md-import-empty is-error"><b>Không thể đọc file.</b><br>${UI.escapeHtml(error?.message || String(error))}</div>`;
+        console.error("Markdown import inspect failed", error);
+      }
     };
     choose.addEventListener("click", () => file.click());
     file.addEventListener("change", inspect);
@@ -102,12 +111,19 @@
     confirm.addEventListener("click", async () => {
       confirm.disabled = true;
       confirm.textContent = "Đang lưu…";
-      const current = await getCurrent();
-      const merged = Importer.mergeRecords(current, parsed.records, type, mode.value);
-      if (merged.conflicts.length) { confirm.textContent = "Nhập dữ liệu"; draw(); return; }
-      const ok = await onCommit(parsed.records, { fileName, mode: mode.value, parsed, diffs });
-      if (ok === false) { confirm.textContent = "Thử lưu lại"; confirm.disabled = false; return; }
-      close();
+      try {
+        const current = await getCurrent();
+        const merged = Importer.mergeRecords(current, parsed.records, type, mode.value);
+        if (merged.conflicts.length) { confirm.textContent = "Nhập dữ liệu"; draw(); return; }
+        const ok = await onCommit(parsed.records, { fileName, mode: mode.value, parsed, diffs });
+        if (ok === false) throw new Error("Hệ thống không xác nhận đã lưu dữ liệu.");
+        close();
+      } catch (error) {
+        results.insertAdjacentHTML("afterbegin", `<div class="md-import-empty is-error"><b>Không thể nhập dữ liệu.</b><br>${UI.escapeHtml(error?.message || String(error))}</div>`);
+        confirm.textContent = "Thử lưu lại";
+        confirm.disabled = false;
+        console.error("Markdown import commit failed", error);
+      }
     });
     show();
   }
