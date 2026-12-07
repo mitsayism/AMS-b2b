@@ -772,7 +772,7 @@
       ...(row.levels || []), row.description, row.uc, row.screens, row.flows,
       row.status || "Chưa làm", row.note,
     ].map(csvCell).join(",")));
-    const blob = new Blob(["\\ufeff" + lines.join("\\r\\n")], { type: "text/csv;charset=utf-8" });
+    const blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
     const link = document.createElement("a");
     link.href = URL.createObjectURL(blob);
     link.download = "ia-function-catalog.csv";
@@ -786,15 +786,15 @@
       const char = text[i], next = text[i + 1];
       if (char === '"' && quoted && next === '"') { cell += '"'; i += 1; }
       else if (char === '"') quoted = !quoted;
-      else if ((char === "," || char === "\\t") && !quoted) { row.push(cell); cell = ""; }
-      else if ((char === "\\n" || char === "\\r") && !quoted) { if (char === "\\r" && next === "\\n") i += 1; row.push(cell); out.push(row.splice(0)); cell = ""; }
+      else if ((char === "," || char === "\t") && !quoted) { row.push(cell); cell = ""; }
+      else if ((char === "\n" || char === "\r") && !quoted) { if (char === "\r" && next === "\n") i += 1; row.push(cell); out.push(row.splice(0)); cell = ""; }
       else cell += char;
     }
     if (cell.length || row.length) { row.push(cell); out.push(row); }
     return out.filter((r) => r.some((v) => v.trim()));
   };
   const importIaExcel = async (file) => {
-    const matrix = parseCsv((await file.text()).replace(/^\\ufeff/, ""));
+    const matrix = parseCsv((await file.text()).replace(/^\ufeff/, ""));
     if (matrix.length < 2) return alert("File Excel chưa có dòng chức năng.");
     const header = matrix[0].map((x) => x.trim().toLowerCase());
     const index = (name) => header.indexOf(name.toLowerCase());
@@ -802,9 +802,9 @@
     const next = matrix.slice(1).map((cells) => ({
       levels: ["Module", "Sub module", "Nhóm chức năng", "Chức năng"].map((name) => get(cells, name)),
       description: get(cells, "Mô tả"),
-      uc: get(cells, "Use case").split(/[;\\n]/).map((x) => x.trim()).filter(Boolean),
-      screens: get(cells, "Màn hình").split(/[;\\n]/).map((x) => x.trim()).filter(Boolean),
-      flows: get(cells, "Flow").split(/[;\\n]/).map((x) => x.trim()).filter(Boolean),
+      uc: get(cells, "Use case").split(/[;\n]/).map((x) => x.trim()).filter(Boolean),
+      screens: get(cells, "Màn hình").split(/[;\n]/).map((x) => x.trim()).filter(Boolean),
+      flows: get(cells, "Flow").split(/[;\n]/).map((x) => x.trim()).filter(Boolean),
       status: get(cells, "Trạng thái") || "Chưa làm",
       note: get(cells, "Ghi chú / CR"),
     })).filter((row) => row.levels[3] || row.description);
