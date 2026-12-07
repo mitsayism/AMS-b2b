@@ -11,28 +11,29 @@
 - **Đảm bảo tối thiểu:** Không có vụ việc mới khi người dùng hủy, dữ liệu chưa đủ, video chưa sẵn sàng hoặc lưu thất bại.
 - **Đảm bảo khi thành công:** Một vụ việc được tạo trực tiếp với mã tự sinh, dữ liệu đã xác nhận, ít nhất một video sẵn sàng và lịch sử nguồn nhập.
 - **Main flow:**
-  1. Nhân viên mô tả vụ việc tự nhiên, nhập trực tiếp trên card hoặc đính kèm video.
-  2. Hệ thống tra cứu mã hợp đồng, tự điền biển số và tên khách hàng, kiểm tra trường bắt buộc và trạng thái video.
-  3. Trong lúc video tải/xử lý, AI tạo tóm tắt riêng từng video và tóm tắt tổng hợp từ các video đã sẵn sàng.
-  4. AI tạo card bản nháp, phân biệt dữ liệu người dùng nhập, dữ liệu tự điền và nội dung AI đề xuất; trường thiếu được hỏi lại kèm gợi ý trả lời.
-  5. Nhân viên sửa bằng card hoặc Chat; mỗi lần sửa tạo card mới và card cũ không còn xác nhận được.
-  6. Hệ thống cảnh báo vụ việc nghi trùng nếu có và yêu cầu xác nhận tiếp tục.
-  7. Nhân viên bấm `Xác nhận tạo` trên card mới nhất.
-  8. Hệ thống kiểm tra lại dữ liệu, tạo vụ việc trực tiếp, ghi nhật ký và đồng bộ màn hình vụ việc.
+  1. Nhân viên mô tả yêu cầu tạo vụ việc bằng ngôn ngữ tự nhiên và đính kèm video nếu có.
+  2. AI xác định mục tiêu thao tác, hỏi lần lượt các thông tin còn thiếu hoặc chưa rõ và nhận câu trả lời của nhân viên qua Chat.
+  3. Hệ thống tra cứu mã hợp đồng, tự điền biển số và tên khách hàng, đồng thời kiểm tra dữ liệu bắt buộc và trạng thái video.
+  4. Trong lúc video tải hoặc xử lý, AI tạo tóm tắt riêng từng video và tóm tắt tổng hợp từ các video đã sẵn sàng.
+  5. AI chỉ tạo biểu mẫu xác nhận sau khi đã xác định được yêu cầu và đủ dữ liệu bắt buộc; biểu mẫu phân biệt dữ liệu người dùng nhập, dữ liệu tự điền và nội dung AI đề xuất.
+  6. Nhân viên kiểm tra biểu mẫu xác nhận chỉ đọc. Nếu muốn thay đổi, nhân viên nhập yêu cầu sửa trong Chat; AI hỏi bổ sung khi cần và tạo biểu mẫu xác nhận mới, biểu mẫu cũ không còn hiệu lực.
+  7. Hệ thống hiển thị cảnh báo vụ việc nghi trùng trên biểu mẫu mới nhất nếu có.
+  8. Nhân viên bấm `Xác nhận tạo` trên biểu mẫu mới nhất.
+  9. Hệ thống kiểm tra lại dữ liệu, tạo vụ việc, ghi nhật ký và đồng bộ màn hình vụ việc.
 - **Alternative flow:**
   - 3a. AI không tạo được tóm tắt → nhân viên nhập tóm tắt thủ công → tiếp tục bước 4.
-  - 4a. Nhân viên chọn `Để xử lý sau` cho dữ liệu tùy chọn → card giữ trường trống → tiếp tục bước 5.
+  - 2a. Nhân viên trả lời `Để xử lý sau` cho dữ liệu tùy chọn → AI giữ trường trống và tiếp tục hỏi các dữ liệu bắt buộc.
   - 6a. Nhân viên không chấp nhận cảnh báo trùng → hủy bản nháp → kết thúc không thành công.
-  - 7a. Nhân viên hủy bản nháp → không tạo vụ việc → kết thúc không thành công.
+  - 8a. Nhân viên yêu cầu hủy qua Chat → không tạo vụ việc → kết thúc không thành công.
 - **Exception flow:**
-  - 2a. Mã hợp đồng không tìm thấy hoặc dữ liệu bắt buộc thiếu → hỏi lại, không cho xác nhận, quay lại bước 1.
-  - 3b. Chưa có video `Sẵn sàng` → giữ card ở trạng thái chưa thể xác nhận, quay lại bước 1.
-  - 8a. Dữ liệu thay đổi hoặc lưu lỗi → giữ bản nháp, không tạo vụ việc và cho thử lại.
+  - 3a. Mã hợp đồng không tìm thấy → AI yêu cầu kiểm tra hoặc nhập lại, chưa tạo biểu mẫu xác nhận.
+  - 4a. Chưa có video `Sẵn sàng` → AI thông báo dữ liệu còn thiếu và tiếp tục chờ hoặc hỏi người dùng xử lý.
+  - 9a. Dữ liệu thay đổi hoặc lưu lỗi → giữ biểu mẫu chưa áp dụng, không tạo vụ việc và cho thử lại.
 - **Postcondition:** Vụ việc mới tồn tại và màn hình chính hiển thị cùng dữ liệu đã xác nhận; hoặc không có thay đổi.
-- **Business rules:** BR-22; BR-25; BR-26; BR-29; BR-57; BR-58; BR-63; BR-64; BR-66; BR-227; BR-228; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-240; BR-241; BR-242; BR-243.
-- **NFR:** Hiển thị tiến trình video và AI; lưu nguồn dữ liệu, card đã xác nhận, người xác nhận và thời điểm.
+- **Business rules:** BR-22; BR-25; BR-26; BR-29; BR-57; BR-58; BR-63; BR-64; BR-66; BR-227; BR-228; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-240; BR-241; BR-242; BR-243; BR-284.
+- **NFR:** Hiển thị tiến trình video và AI; lưu nguồn dữ liệu, biểu mẫu đã xác nhận, người xác nhận và thời điểm.
 - **Open issues:** Phạm vi thời gian dùng để xác định vụ việc nghi trùng chưa được phê duyệt.
-- **Traceability:** UC-02; UC-23; UC-29; IA/Flow/Screen TBD.
+- **Traceability:** IA `Tương tác với AI Chat / Yêu cầu và thực hiện thao tác nghiệp vụ`; Flow `flow-ai-chat-actions`; màn `SCR-CASE-DETAIL`; related UC `UC-02; UC-23; UC-29`.
 
 ## UC-51 · Sửa thông tin vụ việc qua AI Chat
 
@@ -45,28 +46,30 @@
 - **Precondition:** Vụ việc tồn tại, chưa kết thúc hoặc khóa và người dùng được phép sửa.
 - **Trigger:** Nhân viên yêu cầu sửa thông tin hoặc chọn chip thao tác sửa.
 - **Đảm bảo tối thiểu:** Dữ liệu đã lưu giữ nguyên nếu bản nháp bị hủy, lỗi hoặc đã cũ.
-- **Đảm bảo khi thành công:** Chỉ các trường còn trong card xác nhận được cập nhật; lịch sử giữ giá trị trước/sau.
+- **Đảm bảo khi thành công:** Chỉ các trường có trong biểu mẫu xác nhận mới nhất được cập nhật; lịch sử giữ giá trị trước/sau.
 - **Main flow:**
-  1. Nhân viên mô tả các thay đổi bằng Chat hoặc sửa trực tiếp trên card.
-  2. Hệ thống xác định trường được phép sửa và tạo card giá trị hiện tại → giá trị mới.
-  3. Nếu đổi mã hợp đồng, hệ thống tra cứu lại và hiển thị đồng thời biển số, tên khách hàng trước/sau; hai trường tự điền không sửa độc lập.
-  4. Nhân viên sửa tiếp, loại từng trường khỏi bản nháp hoặc trả lời câu hỏi còn thiếu.
-  5. Nhân viên xác nhận cập nhật trên card mới nhất.
-  6. Hệ thống kiểm tra lại phiên bản, lưu các trường được xác nhận, ghi nhật ký và đồng bộ màn hình vụ việc.
-  7. Nếu summary thay đổi, Chat hỏi riêng `Chạy lại phân tích` hoặc `Để sau`; không tự chạy lại.
+  1. Nhân viên mô tả thông tin cần sửa bằng Chat.
+  2. AI xác định vụ việc, trường cần sửa và giá trị mong muốn; AI tiếp tục hỏi cho đến khi đối tượng và nội dung thay đổi được xác định rõ.
+  3. Nếu đổi mã hợp đồng, hệ thống tra cứu lại biển số và tên khách hàng; hai trường tự điền không được sửa độc lập.
+  4. AI tạo biểu mẫu xác nhận chỉ đọc, hiển thị giá trị hiện tại và giá trị mới của từng trường.
+  5. Nếu muốn thay đổi nội dung, nhân viên nhập prompt sửa trong Chat; AI hỏi bổ sung nếu cần và tạo biểu mẫu xác nhận mới, biểu mẫu cũ không còn hiệu lực.
+  6. Nhân viên bấm `Xác nhận cập nhật` trên biểu mẫu mới nhất.
+  7. Hệ thống kiểm tra lại phiên bản, lưu các trường được xác nhận, ghi nhật ký và đồng bộ màn hình vụ việc.
+  8. Nếu tóm tắt diễn biến thay đổi, AI hỏi riêng `Chạy lại phân tích` hoặc `Để sau`; phiên phân tích không tự chạy.
 - **Alternative flow:**
   - 1a. Yêu cầu thay video → chuyển UC-29/UC-03 → kết thúc UC này.
-  - 4a. Nhân viên hủy bản nháp → giữ dữ liệu cũ → kết thúc không thành công.
-  - 7a. Nhân viên chọn chạy lại → chuyển UC-06, UC-41 hoặc UC-42 theo bước bị ảnh hưởng.
+  - 5a. Nhân viên yêu cầu bỏ một trường khỏi thay đổi → AI tạo biểu mẫu mới không chứa trường đó.
+  - 6a. Nhân viên yêu cầu hủy qua Chat → giữ dữ liệu cũ → kết thúc không thành công.
+  - 8a. Nhân viên chọn chạy lại → chuyển UC-06, UC-41 hoặc UC-42 theo bước bị ảnh hưởng.
 - **Exception flow:**
-  - 2a. Vụ việc đã kết thúc/khóa hoặc trường không được sửa → từ chối thao tác, không tạo card có thể xác nhận.
+  - 2a. Vụ việc đã kết thúc/khóa hoặc trường không được sửa → từ chối thao tác, không tạo biểu mẫu có thể xác nhận.
   - 3a. Mã hợp đồng mới không tra cứu được → không cho xác nhận thay đổi mã hợp đồng.
-  - 6a. Phiên bản đã thay đổi hoặc lưu lỗi → không ghi đè, tạo lại card từ dữ liệu hiện tại.
+  - 7a. Phiên bản đã thay đổi hoặc lưu lỗi → không ghi đè; AI tạo lại biểu mẫu xác nhận từ dữ liệu hiện tại.
 - **Postcondition:** Vụ việc và màn hình chính có phiên thông tin mới hoặc giữ nguyên.
-- **Business rules:** BR-221; BR-222; BR-223; BR-227; BR-228; BR-229; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-244; BR-245; BR-246.
+- **Business rules:** BR-221; BR-222; BR-223; BR-227; BR-228; BR-229; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-244; BR-245; BR-246; BR-284.
 - **NFR:** Ghi người sửa, thời điểm, giá trị trước/sau và lựa chọn chạy lại AI.
 - **Open issues:** Ảnh hưởng của thay đổi thời gian, địa điểm và mã hợp đồng đến dữ liệu export sẽ rà khi nghiệp vụ export được chốt.
-- **Traceability:** UC-03; UC-06; UC-23; UC-46; IA/Flow/Screen TBD.
+- **Traceability:** IA `Tương tác với AI Chat / Yêu cầu và thực hiện thao tác nghiệp vụ`; Flow `flow-ai-chat-actions`; màn `SCR-CASE-DETAIL`; related UC `UC-03; UC-06; UC-23; UC-46`.
 
 ## UC-52 · Chọn hoặc đổi chart qua AI Chat
 
@@ -82,124 +85,93 @@
 - **Đảm bảo khi thành công:** Đúng một chart KNIA được áp dụng; chart và dữ liệu phụ thuộc cũ vẫn truy xuất được.
 - **Main flow:**
   1. Nhân viên mô tả tình huống, nhập mã chart hoặc chọn chip thao tác.
-  2. Hệ thống tìm chart trong KNIA; khi có nhiều kết quả, Chat yêu cầu người dùng chọn một chart.
-  3. Nếu chọn lần đầu, card hiển thị chart, điều kiện, nguồn và tỷ lệ cơ sở; nếu đổi chart, card hiển thị chart/tỷ lệ trước–sau và ảnh hưởng đến evidence, yếu tố, tỷ lệ.
-  4. Nhân viên yêu cầu AI sửa lựa chọn hoặc xác nhận card mới nhất.
-  5. Hệ thống kiểm tra lại chart và phiên vụ việc, áp dụng chart, giữ lịch sử cũ và tạo phạm vi downstream mới.
-  6. Màn hình chart/evidence bên ngoài Chat đồng bộ với lựa chọn đã xác nhận.
+  2. AI hỏi làm rõ tình huống hoặc chart cần chọn; khi có nhiều kết quả KNIA khớp, AI yêu cầu người dùng chọn hoặc mô tả thêm cho đến khi xác định được một chart đích.
+  3. AI tạo biểu mẫu xác nhận chỉ đọc. Lần chọn đầu hiển thị chart, điều kiện, nguồn và tỷ lệ cơ sở; lần đổi chart hiển thị chart/tỷ lệ trước–sau và ảnh hưởng đến evidence, yếu tố và tỷ lệ.
+  4. Nếu muốn đổi lựa chọn, nhân viên nhập prompt sửa trong Chat; AI tiếp tục làm rõ và tạo biểu mẫu mới, biểu mẫu cũ không còn hiệu lực.
+  5. Nhân viên bấm `Xác nhận chọn chart` hoặc `Xác nhận đổi chart` trên biểu mẫu mới nhất.
+  6. Hệ thống kiểm tra lại chart và phiên vụ việc, áp dụng chart, giữ lịch sử cũ và tạo phạm vi downstream mới.
+  7. Màn hình chart/evidence bên ngoài Chat đồng bộ với lựa chọn đã xác nhận.
 - **Alternative flow:**
   - 1a. Chart người dùng yêu cầu không thuộc ứng viên AI nhưng tồn tại trong KNIA → hiển thị như chart bình thường → tiếp tục bước 3.
-  - 4a. Nhân viên hủy bản nháp → giữ chart cũ → kết thúc không thành công.
+  - 5a. Nhân viên yêu cầu hủy qua Chat → giữ chart cũ → kết thúc không thành công.
 - **Exception flow:**
   - 2a. Không tìm thấy chart trong KNIA → yêu cầu kiểm tra mã hoặc tìm lại; AI không tạo chart mới.
-  - 5a. Chart/KNIA/vụ việc đã thay đổi hoặc lưu lỗi → không áp dụng và tạo lại card từ dữ liệu hiện tại.
+  - 6a. Chart, KNIA hoặc vụ việc đã thay đổi hoặc lưu lỗi → không áp dụng; AI tạo lại biểu mẫu từ dữ liệu hiện tại.
 - **Postcondition:** Có một chart đang áp dụng và màn hình chính dùng cùng chart; hoặc không thay đổi.
-- **Business rules:** BR-11; BR-30; BR-31; BR-43; BR-80; BR-85; BR-86; BR-87; BR-88; BR-89; BR-205; BR-206; BR-207; BR-208; BR-209; BR-210; BR-211; BR-227; BR-228; BR-229; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-247; BR-248; BR-249.
-- **NFR:** Lưu mã, phiên bản, nguồn KNIA, card xác nhận và người thao tác.
+- **Business rules:** BR-11; BR-30; BR-31; BR-43; BR-80; BR-85; BR-86; BR-87; BR-88; BR-89; BR-205; BR-206; BR-207; BR-208; BR-209; BR-210; BR-211; BR-227; BR-228; BR-229; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-247; BR-248; BR-249; BR-284.
+- **NFR:** Lưu mã, phiên bản, nguồn KNIA, biểu mẫu xác nhận và người thao tác.
 - **Open issues:** Chưa chốt có cho bỏ chart hiện hành mà chưa chọn chart thay thế hay không.
-- **Traceability:** UC-07; UC-08; UC-23; UC-39; UC-40; IA/Flow/Screen TBD.
+- **Traceability:** IA `Tương tác với AI Chat / Yêu cầu và thực hiện thao tác nghiệp vụ`; Flow `flow-ai-chat-actions`; màn `SCR-CASE-DETAIL`; related UC `UC-07; UC-08; UC-23; UC-39; UC-40`.
 
 ## UC-53 · Quản lý evidence qua AI Chat
 
-- **Mục tiêu:** Thêm, sửa, loại trừ hoặc khôi phục evidence của chart hiện hành qua Chat.
+- **Mục tiêu:** Thêm, sửa, loại trừ hoặc khôi phục một hoặc nhiều evidence của chart hiện hành qua Chat.
 - **Primary actor:** Nhân viên bảo hiểm phụ trách.
 - **Secondary actor:** AI Chat; kho video/evidence.
 - **Stakeholders & lợi ích:** Nhân viên cần evidence đúng; reviewer cần nguồn, phiên bản và lịch sử trạng thái.
 - **Phạm vi:** AMS B2B / hệ thống hỗ trợ xử lý bồi thường.
 - **Mức:** User goal.
 - **Precondition:** Vụ việc đang xử lý, có chart hiện hành và video liên quan.
-- **Trigger:** Nhân viên mô tả evidence hoặc yêu cầu sửa/loại trừ/khôi phục evidence.
+- **Trigger:** Nhân viên mô tả một hoặc nhiều evidence hoặc yêu cầu sửa/loại trừ/khôi phục evidence.
 - **Đảm bảo tối thiểu:** Evidence hiện hành không bị ghi đè hoặc xóa cứng khi chưa xác nhận hay lưu lỗi.
-- **Đảm bảo khi thành công:** Evidence mới, phiên sửa hoặc trạng thái mới được lưu và đồng bộ ngoài Chat.
+- **Đảm bảo khi thành công:** Danh sách evidence mới, phiên sửa hoặc trạng thái mới được lưu và đồng bộ ngoài Chat.
 - **Main flow:**
-  1. Nhân viên mô tả tự nhiên thao tác và evidence, ví dụ tình tiết và giây xảy ra.
-  2. Hệ thống xác định evidence đích; nếu có nhiều kết quả khớp, Chat hiển thị keyframe, nguồn, moment, lập luận và trạng thái để người dùng chọn một evidence.
-  3. AI tự điền nguồn, lập luận, `range`, `moment`, keyframe và độ tin cậy từ dữ liệu xác định được; trường chưa xác định được hỏi lại.
-  4. Card evidence cho phép xem video tại mốc, mở rộng timeline và sửa lập luận, nguồn, `range`, `moment`; độ tin cậy không được sửa.
-  5. Nhân viên yêu cầu AI sửa, sửa trực tiếp hoặc chọn thao tác thêm/cập nhật/loại trừ/khôi phục.
-  6. AI tạo card phiên bản mới; nhân viên xác nhận card mới nhất.
+  1. Nhân viên mô tả tự nhiên một hoặc nhiều thao tác và evidence, ví dụ các tình tiết và giây xảy ra.
+  2. AI xác định danh sách thao tác và evidence đích; nếu có nhiều kết quả khớp, AI hỏi người dùng chọn hoặc mô tả thêm cho từng evidence.
+  3. AI điền nguồn, lập luận, `range`, `moment`, keyframe và độ tin cậy từ dữ liệu xác định được; AI tiếp tục hỏi trong Chat đối với các trường bắt buộc chưa xác định.
+  4. AI tạo biểu mẫu xác nhận evidence chỉ đọc, cho phép xem video tại mốc và mở rộng timeline để kiểm tra nhưng không sửa trực tiếp dữ liệu.
+  5. Nếu muốn thay đổi lập luận, nguồn, `range`, `moment` hoặc thao tác của một hay nhiều evidence, nhân viên nhập prompt sửa trong Chat; AI hỏi bổ sung khi cần và tạo biểu mẫu mới, biểu mẫu cũ không còn hiệu lực.
+  6. Nhân viên bấm nút xác nhận thao tác thêm, cập nhật, loại trừ hoặc khôi phục cho danh sách evidence trên biểu mẫu mới nhất.
   7. Hệ thống kiểm tra nguồn, mốc, phiên chart và dữ liệu bắt buộc, lưu thay đổi, giữ lịch sử và đồng bộ màn evidence.
 - **Alternative flow:**
   - 3a. AI không tính được độ tin cậy → hiển thị `Không xác định` → tiếp tục bước 4.
-  - 4a. Nhân viên đổi nguồn camera → hệ thống đánh giá lại `range`, `moment`, keyframe và độ tin cậy → quay lại bước 4.
-  - 5a. Loại trừ evidence → chỉ đổi trạng thái sử dụng, giữ nội dung và lịch sử.
-  - 5b. Khôi phục evidence → đưa evidence lại vào bộ đang sử dụng sau xác nhận.
-  - 6a. Nhân viên hủy bản nháp → giữ evidence hiện hành → kết thúc không thành công.
+  - 5a. Nhân viên yêu cầu đổi nguồn camera qua Chat → hệ thống đánh giá lại `range`, `moment`, keyframe và độ tin cậy → tạo biểu mẫu mới.
+  - 6a. Loại trừ một hoặc nhiều evidence → chỉ đổi trạng thái sử dụng, giữ nội dung và lịch sử của từng evidence.
+  - 6b. Khôi phục evidence → đưa evidence lại vào bộ đang sử dụng sau xác nhận.
+  - 6c. Nhân viên yêu cầu hủy qua Chat → giữ evidence hiện hành → kết thúc không thành công.
 - **Exception flow:**
   - 3b. Không xác định được nguồn, lập luận, `range` hoặc `moment` → không cho xác nhận, hỏi người dùng bổ sung.
-  - 7a. Evidence thuộc phiên chart cũ, dữ liệu đổi hoặc lưu lỗi → không áp dụng và tạo lại card.
+  - 7a. Evidence thuộc phiên chart cũ, dữ liệu đổi hoặc lưu lỗi → không áp dụng; AI tạo lại biểu mẫu xác nhận.
 - **Postcondition:** Bộ evidence hiện hành thay đổi có lịch sử hoặc giữ nguyên.
-- **Business rules:** BR-32; BR-42; BR-72; BR-97; BR-98; BR-99; BR-100; BR-101; BR-102; BR-226; BR-227; BR-228; BR-229; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-250; BR-251; BR-252; BR-253; BR-254; BR-255.
-- **NFR:** Card thu gọn phải xem nhanh; card mở rộng phải cho kiểm tra video/mốc mà không mất ngữ cảnh Chat.
+- **Business rules:** BR-32; BR-42; BR-72; BR-97; BR-98; BR-99; BR-100; BR-101; BR-102; BR-226; BR-227; BR-228; BR-229; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-250; BR-251; BR-252; BR-253; BR-254; BR-255; BR-284; BR-286.
+- **NFR:** Biểu mẫu thu gọn phải xem nhanh; phần mở rộng phải cho kiểm tra video/mốc mà không mất ngữ cảnh Chat.
 - **Open issues:** Không có.
-- **Traceability:** UC-09; UC-23; UC-37; UC-41; IA/Flow/Screen TBD.
+- **Traceability:** IA `Tương tác với AI Chat / Yêu cầu và thực hiện thao tác nghiệp vụ`; Flow `flow-ai-chat-actions`; màn `SCR-CASE-DETAIL`; related UC `UC-09; UC-23; UC-37; UC-41`.
 
 ## UC-54 · Quản lý yếu tố điều chỉnh qua AI Chat
 
-- **Mục tiêu:** Thêm, sửa, đồng thuận, loại trừ hoặc khôi phục yếu tố điều chỉnh qua Chat.
+- **Mục tiêu:** Thêm, sửa, đồng thuận, loại trừ hoặc khôi phục một hoặc nhiều yếu tố điều chỉnh qua Chat.
 - **Primary actor:** Nhân viên bảo hiểm phụ trách.
 - **Secondary actor:** AI Chat; thư viện KNIA; hệ thống tính tỷ lệ.
 - **Stakeholders & lợi ích:** Nhân viên cần yếu tố có căn cứ; reviewer cần tác động `%p` và lịch sử quyết định.
 - **Phạm vi:** AMS B2B / hệ thống hỗ trợ xử lý bồi thường.
 - **Mức:** User goal.
 - **Precondition:** Vụ việc đang xử lý, có chart và bộ evidence hiện hành.
-- **Trigger:** Nhân viên mô tả thao tác yếu tố hoặc chọn chip thao tác.
+- **Trigger:** Nhân viên mô tả thao tác cho một hoặc nhiều yếu tố hoặc chọn chip thao tác.
 - **Đảm bảo tối thiểu:** Bộ yếu tố và tỷ lệ hiện hành giữ nguyên khi chưa xác nhận hoặc lưu lỗi.
-- **Đảm bảo khi thành công:** Yếu tố có phiên/trạng thái mới; tỷ lệ được tính lại nếu trạng thái mới là `Agreed`.
+- **Đảm bảo khi thành công:** Danh sách yếu tố có phiên/trạng thái mới; tỷ lệ được tính lại từ các yếu tố chuyển sang `Agreed`.
 - **Main flow:**
-  1. Nhân viên mô tả yếu tố, bên ảnh hưởng, thao tác hoặc kết quả mong muốn bằng Chat.
-  2. Hệ thống tìm yếu tố/mức `%p` trong KNIA và evidence liên quan; khi có nhiều kết quả, người dùng chọn yếu tố đích.
-  3. AI tạo card gồm yếu tố, điều kiện KNIA, căn cứ, điểm quy về khách hàng, trạng thái trước/sau và tác động tỷ lệ trước/sau.
-  4. Nhân viên yêu cầu AI sửa, sửa dữ liệu được phép hoặc chọn `Thêm ở Pending`, `Thêm và đồng thuận`, `Đồng thuận`, `Loại trừ`, `Khôi phục`.
-  5. AI tạo card mới; nhân viên xác nhận card mới nhất.
+  1. Nhân viên mô tả một hoặc nhiều yếu tố, bên ảnh hưởng, thao tác hoặc kết quả mong muốn bằng Chat.
+  2. AI tìm danh sách yếu tố và mức `%p` trong KNIA cùng evidence liên quan; AI hỏi người dùng cho đến khi xác định rõ từng yếu tố, bên ảnh hưởng, thao tác và dữ liệu bắt buộc.
+  3. AI tạo một biểu mẫu xác nhận tổng hợp chỉ đọc gồm danh sách yếu tố, điều kiện KNIA, căn cứ, điểm quy về khách hàng, trạng thái trước/sau và tác động tỷ lệ trước/sau; biểu mẫu chỉ có một hành động xác nhận cho toàn bộ danh sách.
+  4. Nếu muốn sửa yếu tố, trạng thái, căn cứ hoặc thao tác của một hay nhiều yếu tố, nhân viên nhập prompt sửa trong Chat; AI hỏi bổ sung nếu cần và tạo biểu mẫu mới, biểu mẫu cũ không còn hiệu lực.
+  5. Nhân viên bấm nút xác nhận duy nhất trên biểu mẫu mới nhất để áp dụng toàn bộ danh sách thao tác `Thêm ở Pending`, `Thêm và đồng thuận`, `Đồng thuận`, `Loại trừ` hoặc `Khôi phục`.
   6. Hệ thống kiểm tra phiên chart/evidence và rule KNIA, lưu trạng thái/phiên mới, tính lại tỷ lệ nếu cần và đồng bộ lane/tỷ lệ ngoài Chat.
 - **Alternative flow:**
   - 2a. Không có yếu tố KNIA phù hợp → báo không tìm thấy, cho bổ sung lập luận/evidence hoặc tìm lại; không tạo yếu tố/điểm mới.
-  - 4a. Nhân viên yêu cầu `Đồng thuận tất cả` → hệ thống tạo card tổng hợp các yếu tố `Pending` và yêu cầu xác nhận hàng loạt.
-  - 4b. Nhân viên nhập câu lệnh xử lý nhiều yếu tố → AI tạo card tổng hợp; câu lệnh không tự áp dụng.
-  - 4c. Khôi phục yếu tố `Excluded` → người dùng chọn về `Pending` hoặc `Agreed`.
-  - 5a. Nhân viên hủy bản nháp → giữ bộ yếu tố và tỷ lệ cũ.
+  - 2a. Nhân viên yêu cầu `Đồng thuận tất cả` → AI tạo biểu mẫu tổng hợp các yếu tố `Pending` và yêu cầu xác nhận hàng loạt.
+  - 2b. Nhân viên nhập câu lệnh xử lý nhiều yếu tố → AI làm rõ phạm vi rồi tạo biểu mẫu tổng hợp; câu lệnh không tự áp dụng.
+  - 5a. Khôi phục yếu tố `Excluded` → biểu mẫu xác nhận phải nêu trạng thái đích là `Pending` hoặc `Agreed`.
+  - 5b. Nhân viên yêu cầu hủy qua Chat → giữ bộ yếu tố và tỷ lệ cũ.
 - **Exception flow:**
   - 2b. Mức `%p` không thuộc KNIA hoặc thiếu căn cứ bắt buộc → không cho xác nhận.
-  - 6a. Phiên chart/evidence thay đổi, thiếu quyền hoặc lưu lỗi → không áp dụng và tạo lại card.
+  - 6a. Phiên chart/evidence thay đổi, thiếu quyền hoặc lưu lỗi → không áp dụng; AI tạo lại biểu mẫu xác nhận.
 - **Postcondition:** Bộ yếu tố và tỷ lệ hiện hành được cập nhật có lịch sử hoặc giữ nguyên.
-- **Business rules:** BR-13; BR-14; BR-15; BR-16; BR-17; BR-18; BR-19; BR-20; BR-21; BR-116; BR-201; BR-202; BR-203; BR-204; BR-217; BR-218; BR-219; BR-220; BR-227; BR-228; BR-229; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-256; BR-257; BR-258; BR-259; BR-260; BR-261; BR-262; BR-282.
+- **Business rules:** BR-13; BR-14; BR-15; BR-16; BR-17; BR-18; BR-19; BR-20; BR-21; BR-116; BR-201; BR-202; BR-203; BR-204; BR-217; BR-218; BR-219; BR-220; BR-227; BR-228; BR-229; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-256; BR-257; BR-258; BR-259; BR-260; BR-261; BR-262; BR-282; BR-284; BR-287; BR-288.
 - **NFR:** Lưu nguồn KNIA, evidence, người xác nhận, thời điểm, giá trị trước/sau và quan hệ phiên bản.
 - **Open issues:** Chưa chốt `Đồng thuận tất cả` là giao dịch toàn bộ hay áp dụng phần hợp lệ khi có yếu tố không đủ điều kiện.
-- **Traceability:** UC-14; UC-23; UC-38; UC-42; IA/Flow/Screen TBD.
+- **Traceability:** IA `Tương tác với AI Chat / Yêu cầu và thực hiện thao tác nghiệp vụ`; Flow `flow-ai-chat-actions`; màn `SCR-CASE-DETAIL`; related UC `UC-14; UC-23; UC-38; UC-42`.
 
-## UC-55 · Xác nhận tỷ lệ lỗi qua AI Chat
-
-- **Mục tiêu:** Tính, điều chỉnh và xác nhận tỷ lệ lỗi cuối trực tiếp trong Chat.
-- **Primary actor:** Nhân viên bảo hiểm phụ trách hoặc điều tra viên có thẩm quyền.
-- **Secondary actor:** AI Chat; hệ thống tính tỷ lệ.
-- **Stakeholders & lợi ích:** Người xác nhận cần phép tính rõ; doanh nghiệp cần snapshot quyết định; khách hàng cần tỷ lệ cuối có căn cứ.
-- **Phạm vi:** AMS B2B / hệ thống hỗ trợ xử lý bồi thường.
-- **Mức:** User goal.
-- **Precondition:** Có chart đang áp dụng, ít nhất một evidence được chọn và bộ yếu tố hiện hành.
-- **Trigger:** Người dùng yêu cầu AI tính/đề xuất tỷ lệ hoặc chọn chip thao tác tỷ lệ.
-- **Đảm bảo tối thiểu:** Tỷ lệ cuối hiện hành giữ nguyên nếu card bị hủy, lỗi hoặc chưa xác nhận.
-- **Đảm bảo khi thành công:** Tỷ lệ lỗi cuối được xác nhận và áp dụng trực tiếp từ card Chat, có snapshot đầy đủ.
-- **Main flow:**
-  1. Hệ thống lấy chart, tỷ lệ cơ sở, evidence và các yếu tố `Agreed` của phiên hiện hành.
-  2. AI tạo card gồm chart, tỷ lệ cơ sở, từng yếu tố/căn cứ, tổng điểm, `Kết quả tính từ yếu tố` và `Tỷ lệ cuối sẽ áp dụng`; card ghi rõ chưa được xác nhận.
-  3. Chat hướng dẫn người dùng xác nhận hoặc trả lời tỷ lệ khách hàng mong muốn kèm lý do khi không đồng ý.
-  4. Nếu người dùng yêu cầu thay đổi, AI tính tỷ lệ đối phương để tổng bằng 100%, giữ kết quả tính ban đầu và tạo card mới với tỷ lệ/lý do mới.
-  5. Nhân viên bấm hành động xác nhận tỷ lệ trên card mới nhất.
-  6. Hệ thống kiểm tra lại phiên chart/evidence/yếu tố, lưu tỷ lệ cuối và snapshot, rồi đồng bộ màn hình tỷ lệ.
-- **Alternative flow:**
-  - 3a. Người dùng đồng ý kết quả tính → xác nhận card đầu tiên → tiếp tục bước 6.
-  - 3b. Người dùng muốn thay yếu tố → chuyển UC-54 → tạo lại card tỷ lệ từ dữ liệu mới.
-  - 5a. Người dùng hủy card → giữ tỷ lệ hiện hành.
-- **Exception flow:**
-  - 1a. Không còn evidence được chọn hoặc chart không hợp lệ → không tạo card có thể xác nhận.
-  - 4a. Tỷ lệ mới khác kết quả tính nhưng thiếu lý do → hỏi lại và không cho xác nhận.
-  - 6a. Phiên dữ liệu đã đổi hoặc phép tính/lưu lỗi → không áp dụng, giữ tỷ lệ cũ và tạo lại card.
-- **Postcondition:** Tỷ lệ lỗi cuối mới được áp dụng và màn hình chính hiển thị cùng snapshot; hoặc không thay đổi.
-- **Business rules:** BR-12; BR-13; BR-14; BR-15; BR-16; BR-17; BR-18; BR-19; BR-42; BR-117; BR-118; BR-119; BR-120; BR-121; BR-122; BR-123; BR-124; BR-170; BR-175; BR-227; BR-228; BR-229; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-263; BR-264; BR-265; BR-266; BR-267.
-- **NFR:** Card phải phân biệt kết quả AI và quyết định người dùng; lưu người xác nhận, thời điểm và lịch sử card.
-- **Open issues:** Không có.
-- **Traceability:** UC-14; UC-18; UC-23; IA/Flow/Screen TBD.
 
 ## UC-56 · Dùng gợi ý nhanh theo ngữ cảnh
 
@@ -217,7 +189,7 @@
   1. Hệ thống xác định màn hình, bước, trạng thái vụ việc và dữ liệu còn thiếu.
   2. Hệ thống hiển thị chip câu hỏi và chip thao tác hợp lệ theo ngữ cảnh.
   3. Nhân viên chọn một chip.
-  4. Nếu là chip câu hỏi, hệ thống gửi ngay câu hỏi tới UC-23; nếu là chip thao tác, hệ thống mở UC thao tác và tạo bản nháp đầu tiên.
+  4. Nếu là chip câu hỏi, hệ thống gửi câu hỏi tới UC-23; nếu là chip thao tác, hệ thống mở UC tương ứng để AI làm rõ yêu cầu và thu thập dữ liệu còn thiếu trước khi tạo biểu mẫu xác nhận.
   5. Sau khi người dùng đổi màn/bước hoặc xác nhận thay đổi, hệ thống tính lại danh sách gợi ý.
 - **Alternative flow:** 3a. Nhân viên không dùng chip → nhập câu hỏi/yêu cầu tự nhiên → chuyển UC phù hợp.
 - **Exception flow:** 1a. Không có gợi ý hợp lệ → không hiển thị chip thao tác; người dùng vẫn được nhập Chat tự nhiên.
@@ -225,4 +197,4 @@
 - **Business rules:** BR-227; BR-237; BR-238; BR-275; BR-283.
 - **NFR:** Chip câu hỏi và chip thao tác phải phân biệt được bằng nhãn/biểu tượng, không chỉ bằng màu.
 - **Open issues:** Không có.
-- **Traceability:** UC-23; UC-50–UC-55; IA/Flow/Screen TBD.
+- **Traceability:** IA `Tương tác với AI Chat / Yêu cầu và thực hiện thao tác nghiệp vụ`; Flow `flow-ai-chat-actions`; màn `SCR-CASE-DETAIL`; related UC `UC-23; UC-50–UC-54`.

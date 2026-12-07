@@ -9,7 +9,7 @@
 - **Phạm vi:** AMS B2B / hệ thống hỗ trợ xử lý bồi thường.
 - **Mức:** User goal
 - **Đảm bảo tối thiểu:** Dữ liệu và phiên bản trước được giữ; thao tác thất bại không tự thay đổi quyết định nghiệp vụ.
-- **Đảm bảo khi thành công:** Kết quả do người dùng xác nhận được lưu cùng người thao tác, thời điểm và căn cứ.
+- **Đảm bảo khi thành công:** Danh sách thao tác video đã xác nhận được lưu cùng người thao tác, thời điểm và căn cứ.
 - **Precondition:** Nhân viên đã đăng nhập.
 - **Trigger:** Nhân viên mở màn hình danh sách vụ việc.
 - **Main flow:**
@@ -218,7 +218,7 @@
 - **Open issues:** Chưa chốt quyền sửa chart gốc KNIA.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-52 trong [gói import UC AI Chat](docs/business-hub-import/02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-52 trong [gói import UC AI Chat](./02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
 
 ---
 
@@ -280,7 +280,7 @@
 - **Open issues:** Chưa chốt có bắt buộc lý do khi loại trừ hay không.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-53 trong [gói import UC AI Chat](docs/business-hub-import/02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-53 trong [gói import UC AI Chat](./02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
 
 ---
 
@@ -392,44 +392,39 @@
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 ---
 
-## UC-14 · Điều chỉnh và chốt tỷ lệ lỗi
+## UC-14 · Điều chỉnh và thương lượng tỷ lệ lỗi
 
 **Module:** Điều chỉnh và thương lượng
 
-- **Mục tiêu:** Đánh giá, thương lượng và chốt tỷ lệ lỗi cuối dựa trên các yếu tố đã được xử lý.
+- **Mục tiêu:** Đánh giá và cập nhật các yếu tố điều chỉnh để hệ thống tính tỷ lệ lỗi hiện tại.
 - **Primary actor:** Nhân viên bảo hiểm.
-- **Secondary actor:** Bảo hiểm đối phương hoặc người có thẩm quyền chốt; AI hỗ trợ lập luận.
-- **Stakeholders & lợi ích:** Hai bên cần tỷ lệ có căn cứ; khách hàng cần kết quả rõ ràng; doanh nghiệp cần truy vết quyết định.
+- **Secondary actor:** AI hỗ trợ phân tích yếu tố; dữ liệu KNIA và bằng chứng.
+- **Stakeholders & lợi ích:** Nhân viên cần tỷ lệ tính minh bạch; doanh nghiệp cần truy vết căn cứ và lịch sử thay đổi yếu tố.
 - **Phạm vi:** AMS B2B / hệ thống hỗ trợ xử lý bồi thường.
 - **Mức:** User goal
-- **Đảm bảo tối thiểu:** Dữ liệu và phiên bản trước được giữ; thao tác thất bại không tự thay đổi quyết định nghiệp vụ.
-- **Đảm bảo khi thành công:** Kết quả do người dùng xác nhận được lưu cùng người thao tác, thời điểm và căn cứ.
-- **Precondition:** Đã chọn chart, có evidence và bộ yếu tố điều chỉnh.
+- **Đảm bảo tối thiểu:** Dữ liệu và trạng thái yếu tố trước đó được giữ nếu phép tính hoặc thao tác cập nhật thất bại.
+- **Đảm bảo khi thành công:** Trạng thái các yếu tố và tỷ lệ tính hiện tại được cập nhật, lưu lịch sử và hiển thị nhất quán.
+- **Precondition:** Đã chọn tình huống KNIA, có bằng chứng và bộ yếu tố điều chỉnh.
 - **Trigger:** Nhân viên mở màn hình điều chỉnh và thương lượng tỷ lệ lỗi.
 - **Main flow:**
-  1. Hệ thống hiển thị tỷ lệ cơ sở, các yếu tố và lane trạng thái.
-  2. Nhân viên mở từng yếu tố để xem lập luận và căn cứ.
-  3. Nhân viên kéo yếu tố sang `Đang thương lượng`, `Đồng thuận` hoặc `Không áp dụng`.
-  4. Hệ thống tính lại tỷ lệ dự kiến từ các yếu tố `Đồng thuận`.
-  5. Nhân viên trao đổi, cập nhật lập luận và điều chỉnh trạng thái nếu cần.
-  6. Nhân viên kiểm tra tỷ lệ dự kiến và nhập tỷ lệ chốt nếu khác dự kiến.
-  7. Hệ thống kiểm tra dữ liệu bắt buộc và yêu cầu xác nhận.
-  8. Nhân viên xác nhận tỷ lệ lỗi cuối.
-  9. Hệ thống lưu tỷ lệ chốt, trạng thái yếu tố, phiên bản và nhật ký.
-- **Alternative flow:** 3a. Nhân viên chuyển yếu tố về `Không áp dụng` → yếu tố bị loại khỏi phép tính.
-- **Alternative flow:** 6a. Tỷ lệ chốt trùng tỷ lệ dự kiến → nhân viên chỉ cần xác nhận.
-- **Exception flow:** Nếu phép tính lỗi hoặc dữ liệu không đọc được: báo lỗi, giữ tỷ lệ trước đó, cho thử lại.
-- **Exception flow:** 7a. Thiếu lý do khi thay đổi tỷ lệ → không cho chốt.
-- **Postcondition:** Tỷ lệ lỗi cuối và trạng thái các yếu tố được lưu; hoặc tỷ lệ vẫn ở trạng thái dự kiến.
-- **Business rules:** BR-13; BR-14; BR-15; BR-16; BR-17; BR-18; BR-19; BR-20; BR-21; BR-42; BR-116; BR-117; BR-118; BR-119; BR-121; BR-122; BR-123; BR-124; BR-175; BR-263; BR-264; BR-265; BR-266; BR-267. Luồng thủ công dùng popup; luồng AI Chat xác nhận tỷ lệ cuối trực tiếp trên card và không mở popup thứ hai.
-- **NFR:** Lưu lịch sử kéo lane, người thao tác, thời điểm và tỷ lệ trước/sau.
-- **Open issues:** Chưa chốt actor có quyền chốt thay điều tra viên và cơ chế xác nhận từ đối phương.
-- **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
+  1. Hệ thống hiển thị tỷ lệ cơ sở, danh sách yếu tố, căn cứ và trạng thái hiện tại.
+  2. Nhân viên xem lập luận và căn cứ của từng yếu tố.
+  3. Nhân viên chuyển yếu tố sang `Pending`, `Agreed` hoặc `Excluded`, hoặc sửa/thêm yếu tố theo quyền.
+  4. Hệ thống quy đổi điểm về phía khách hàng và tính lại tỷ lệ từ các yếu tố `Agreed`.
+  5. Nhân viên tiếp tục cập nhật yếu tố trực tiếp hoặc yêu cầu AI hỗ trợ qua UC-54.
+  6. Hệ thống lưu trạng thái yếu tố, tỷ lệ tính hiện tại và lịch sử thay đổi.
+- **Alternative flow:** 3a. Nhân viên chuyển yếu tố sang `Excluded` → yếu tố bị loại khỏi phép tính nhưng vẫn được giữ trong lịch sử.
+- **Alternative flow:** 5a. Nhân viên để yếu tố ở `Pending` → yếu tố chưa tác động tỷ lệ hiện tại và được tiếp tục xử lý sau.
+- **Exception flow:** Nếu phép tính lỗi hoặc dữ liệu đầu vào không đọc được, hệ thống giữ tỷ lệ trước đó, thông báo lỗi và cho phép thử lại.
+- **Postcondition:** Bộ yếu tố và tỷ lệ tính hiện tại được lưu; không phát sinh thao tác xác nhận hoặc chốt tỷ lệ lỗi cuối.
+- **Business rules:** BR-13; BR-14; BR-15; BR-16; BR-17; BR-18; BR-19; BR-20; BR-21; BR-116; BR-118; BR-220; BR-262.
+- **NFR:** Lưu lịch sử trạng thái yếu tố, người thao tác, thời điểm và tỷ lệ trước/sau mỗi thay đổi.
+- **Open issues:** Không có.
+- **Traceability:** UC-23; UC-38; UC-42; UC-54; IA/Flow/Screen TBD.
 
-- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-55 / UC-54 trong [gói import UC AI Chat](docs/business-hub-import/02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
+- **AI Chat entry point:** Luồng Chat hỗ trợ thêm, sửa, loại trừ hoặc đồng thuận yếu tố tại UC-54 trong [gói import UC AI Chat](./02-use-cases-ai-chat.md).
 
 ---
-
 ## UC-16 · Soạn và gửi thông báo khách hàng
 
 **Module:** Báo cáo và thông báo
@@ -625,7 +620,7 @@
 
 ## UC-23 · Hỏi đáp với AI Chat
 
-**Module:** Phân tích và chọn chart
+**Module:** Tương tác với AI Chat
 
 - **Mục tiêu:** Nhận câu trả lời, giải thích hoặc so sánh bằng lời về vụ việc hiện tại.
 - **Primary actor:** Nhân viên bảo hiểm.
@@ -654,7 +649,7 @@
 - **Business rules:** BR-168; BR-169; BR-172; BR-173; BR-174; BR-176; BR-227; BR-228; BR-230; BR-234; BR-235; BR-236; BR-237; BR-238; BR-239; BR-275; BR-276; BR-278. Yêu cầu thao tác có bản nháp và xác nhận thuộc UC riêng.
 - **NFR:** Phân biệt câu hỏi người dùng, câu trả lời AI và dữ liệu nguồn.
 - **Open issues:** Chưa chốt quyền xem lịch sử chat giữa các vai trò.
-- **Traceability:** IA `Hỏi đáp với AI theo vụ việc`; màn `SCR-CASE-DETAIL`. Flow hiện có đang gộp hai nhánh và cần rà sau khi duyệt UC-50–55.
+- **Traceability:** IA `Tương tác với AI Chat / Hỏi đáp và giải thích bằng văn bản`; Flow `flow-ai-chat-actions`; màn `SCR-CASE-DETAIL`.
 
 ---
 
@@ -744,7 +739,7 @@
 
 **Module:** Phân tích và chọn chart
 
-- **Mục tiêu:** Bổ sung video trực tiếp trong cuộc trao đổi với AI.
+- **Mục tiêu:** Thêm, thay hoặc xóa một hoặc nhiều video trực tiếp trong cuộc trao đổi với AI.
 - **Primary actor:** Nhân viên bảo hiểm.
 - **Secondary actor:** AI Chat; kho video.
 - **Stakeholders & lợi ích:** Nhân viên giảm thao tác chuyển màn; AI nhận được nguồn bổ sung.
@@ -755,23 +750,24 @@
 - **Precondition:** Chat đang gắn với một vụ việc.
 - **Trigger:** Nhân viên đính kèm video trong chat.
 - **Main flow:**
-  1. Nhân viên đính kèm video và chọn hoặc mô tả nguồn camera.
-  2. Hệ thống tải video vào vùng tạm, kiểm tra định dạng, thời lượng, dung lượng và giới hạn nguồn.
-  3. AI được phân tích video tạm để tạo trạng thái/tóm tắt; kết quả này chưa thay đổi vụ việc.
-  4. Chat tạo card video tạm gồm tệp, nguồn, trạng thái kiểm tra và tóm tắt AI.
-  5. Nhân viên xác nhận thêm video trên card mới nhất.
-  6. Hệ thống gắn video vào nguồn vụ việc, ghi lịch sử và đồng bộ màn hình video.
-  7. Chat hỏi riêng `Chạy lại phân tích` hoặc `Để sau`.
+  1. Nhân viên đính kèm một hoặc nhiều video và mô tả yêu cầu bằng Chat.
+  2. AI hỏi nguồn camera và các thông tin còn thiếu cho đến khi xác định được danh sách thao tác thêm, thay hoặc xóa video.
+  3. Hệ thống tải video vào vùng tạm, kiểm tra định dạng, thời lượng, dung lượng và giới hạn nguồn.
+  4. AI phân tích video tạm để tạo trạng thái và tóm tắt; kết quả này chưa thay đổi vụ việc.
+  5. AI tạo biểu mẫu xác nhận chỉ đọc gồm từng tệp, nguồn, trạng thái kiểm tra, tóm tắt AI và thao tác sẽ thực hiện.
+  6. Nếu muốn thay đổi nguồn hoặc thao tác của một hay nhiều video, nhân viên nhập prompt sửa trong Chat; AI hỏi bổ sung nếu cần và tạo biểu mẫu mới, biểu mẫu cũ không còn hiệu lực.
+  7. Nhân viên bấm nút xác nhận cho danh sách video trên biểu mẫu mới nhất.
+  8. Hệ thống thêm, thay hoặc xóa các video tương ứng, ghi lịch sử và đồng bộ màn hình video.
+  9. Chat hỏi riêng `Chạy lại phân tích` hoặc `Để sau`.
 - **Alternative flow:**
-  - 1a. Người dùng chưa chọn nguồn → Chat hỏi nguồn và gợi ý các nguồn hợp lệ → quay lại bước 2.
-  - 2a. Nguồn đã có video → card chuyển thành thay video, hiển thị video hiện tại và video mới → tiếp tục bước 5.
-  - 5a. Nhân viên hủy bản nháp → bỏ video tạm, giữ vụ việc hiện tại.
-  - 7a. Nhân viên xác nhận chạy lại → chuyển UC-06/UC-41/UC-42 theo bước bị ảnh hưởng.
+  - 2a. Nguồn đã có video → biểu mẫu xác nhận phải hiển thị từng video hiện tại và video mới cùng thao tác thay thế.
+  - 7a. Nhân viên yêu cầu hủy qua Chat → bỏ video tạm, giữ vụ việc hiện tại.
+  - 9a. Nhân viên xác nhận chạy lại → chuyển UC-06/UC-41/UC-42 theo bước bị ảnh hưởng.
 - **Exception flow:**
   - 2b. File không hợp lệ hoặc vượt giới hạn → từ chối riêng file, không gắn vào nguồn.
-  - 6a. Dữ liệu thay đổi hoặc lưu lỗi → giữ video hiện tại, không báo thêm/thay thành công.
-- **Postcondition:** Video được gắn/thay sau xác nhận hoặc vụ việc giữ nguyên.
-- **Business rules:** BR-25; BR-26; BR-28; BR-60; BR-61; BR-62; BR-63; BR-64; BR-65; BR-66; BR-67; BR-68; BR-69; BR-70; BR-227; BR-228; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-268; BR-269; BR-270; BR-271.
+  - 8a. Dữ liệu thay đổi hoặc lưu lỗi → giữ video hiện tại, không báo thêm/thay thành công và tạo lại biểu mẫu nếu người dùng tiếp tục.
+- **Postcondition:** Các video được thêm, thay hoặc xóa sau xác nhận; hoặc vụ việc giữ nguyên.
+- **Business rules:** BR-25; BR-26; BR-28; BR-60; BR-61; BR-62; BR-63; BR-64; BR-65; BR-66; BR-67; BR-68; BR-69; BR-70; BR-227; BR-228; BR-230; BR-231; BR-232; BR-233; BR-234; BR-235; BR-236; BR-268; BR-269; BR-270; BR-271; BR-284; BR-285.
 - **NFR:** Hiển thị tiến trình tải.
 - **Open issues:** Chưa chốt số tệp có thể đính kèm trong một tin nhắn; tổng vụ việc vẫn tối đa bốn video và mỗi nguồn một video.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
@@ -906,7 +902,7 @@
 - **Open issues:** Chưa chốt có cần người khác xác nhận bằng chứng thủ công hay không.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-53 trong [gói import UC AI Chat](docs/business-hub-import/02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-53 trong [gói import UC AI Chat](./02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
 
 ---
 
@@ -933,7 +929,7 @@
 - **Open issues:** Chưa chốt có cho phép thêm yếu tố phía khách hàng hay chỉ phía đối phương.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-54 trong [gói import UC AI Chat](docs/business-hub-import/02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-54 trong [gói import UC AI Chat](./02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
 
 ---
 
@@ -987,25 +983,25 @@
 
 ---
 
-## UC-41 · Chạy lại AI reasoning bước 2
+## UC-41 · Chạy lại phân tích AI bước 2
 
 **Module:** Đối chiếu bằng chứng
 
-- **Mục tiêu:** Tái kiểm tra evidence và điều kiện KNIA của scenario đã chọn.
+- **Mục tiêu:** Chạy lại phân tích bằng chứng tại bước 2 bằng các thông tin đã có của vụ việc.
 - **Primary actor:** Nhân viên bảo hiểm.
-- **Secondary actor:** AI reasoning; video/evidence store.
-- **Stakeholders & lợi ích:** Nhân viên cần bộ evidence mới nhất; Reviewer cần lịch sử reasoning.
+- **Secondary actor:** AI phân tích bằng chứng; kho video và bằng chứng.
+- **Stakeholders & lợi ích:** Nhân viên cần bộ bằng chứng mới nhất; Reviewer cần lịch sử các phiên phân tích.
 - **Phạm vi:** AMS B2B / hệ thống hỗ trợ xử lý bồi thường.
 - **Mức:** User goal
 - **Đảm bảo tối thiểu:** Dữ liệu và phiên bản trước được giữ; thao tác thất bại không tự thay đổi quyết định nghiệp vụ.
 - **Đảm bảo khi thành công:** Kết quả do người dùng xác nhận được lưu cùng người thao tác, thời điểm và căn cứ.
 - **Precondition:** Đã chọn scenario và có video hợp lệ.
-- **Trigger:** Nhân viên bấm replay reasoning ở bước Evidence.
+- **Trigger:** Nhân viên chọn chạy lại phân tích AI tại bước Bằng chứng.
 - **Main flow:**
   1. Nhân viên xác nhận chạy lại bước evidence theo chart hiện hành.
-  2. Hệ thống dùng kết quả cố định của bước trước và các video/context hiện hành làm đầu vào.
+  2. Hệ thống dùng tình huống đã chọn ở bước trước cùng video và thông tin bối cảnh hiện có làm đầu vào; không chạy lại bước chọn tình huống.
   3. AI tạo một phiên evidence ứng viên mới cùng lập luận, nguồn, range, moment, keyframe và độ tin cậy.
-  4. Chat hiển thị tóm tắt và card xử lý evidence; màn hình evidence ngoài Chat hiển thị format chi tiết của cùng phiên.
+  4. Chat hiển thị tóm tắt và biểu mẫu xử lý evidence chỉ đọc; người dùng yêu cầu sửa bằng Chat, còn màn hình evidence ngoài Chat hiển thị format chi tiết của cùng phiên.
   5. Nhân viên chọn, loại trừ, sửa hoặc để xử lý sau từng evidence ứng viên.
   6. Sau xác nhận, hệ thống cập nhật bộ evidence hiện hành, giữ phiên cũ và đồng bộ màn hình.
 - **Alternative flow:** Đang có job chạy → hệ thống không tạo job trùng.
@@ -1018,36 +1014,36 @@
 
 ---
 
-## UC-42 · Chạy lại AI reasoning bước 3
+## UC-42 · Chạy lại phân tích AI bước 3
 
 **Module:** Điều chỉnh và thương lượng
 
-- **Mục tiêu:** Tái tính các yếu tố điều chỉnh và lập luận thương lượng.
+- **Mục tiêu:** Chạy lại phân tích yếu tố điều chỉnh tại bước 3 bằng các thông tin đã có của vụ việc.
 - **Primary actor:** Nhân viên bảo hiểm.
-- **Secondary actor:** AI reasoning; evidence và KNIA rule store.
+- **Secondary actor:** AI phân tích yếu tố điều chỉnh; kho bằng chứng và quy tắc KNIA.
 - **Stakeholders & lợi ích:** Nhân viên cần danh sách yếu tố cập nhật; Reviewer cần biết nguồn đề xuất.
 - **Phạm vi:** AMS B2B / hệ thống hỗ trợ xử lý bồi thường.
 - **Mức:** User goal
 - **Đảm bảo tối thiểu:** Dữ liệu và phiên bản trước được giữ; thao tác thất bại không tự thay đổi quyết định nghiệp vụ.
 - **Đảm bảo khi thành công:** Kết quả do người dùng xác nhận được lưu cùng người thao tác, thời điểm và căn cứ.
 - **Precondition:** Có scenario, evidence và báo cáo nguồn.
-- **Trigger:** Nhân viên bấm replay reasoning ở bước Thương lượng.
+- **Trigger:** Nhân viên chọn chạy lại phân tích AI tại bước Điều chỉnh tỷ lệ.
 - **Main flow:**
   1. Nhân viên xác nhận chạy lại bước yếu tố theo chart và evidence hiện hành.
-  2. Hệ thống lấy đúng evidence đang được chọn và các rule KNIA tương ứng.
+  2. Hệ thống dùng tình huống hiện hành, các bằng chứng đang được chọn và quy tắc KNIA tương ứng làm đầu vào; không chạy lại bước chọn tình huống hoặc phân tích bằng chứng.
   3. AI tạo phiên yếu tố ứng viên mới; mỗi yếu tố bắt đầu ở `Pending`, có căn cứ, điểm quy về khách hàng và quan hệ với yếu tố hiện hành.
-  4. Chat hiển thị card từng yếu tố và hành động `Đồng thuận`, `Loại trừ`, `Để xử lý sau`, `Yêu cầu AI sửa` và `Đồng thuận tất cả`; màn hình ngoài Chat hiển thị cùng phiên theo format lane hiện có.
-  5. Nhân viên xử lý từng card, dùng câu lệnh tự nhiên hoặc xác nhận card tổng hợp.
+  4. Chat hiển thị biểu mẫu chỉ đọc cho từng yếu tố cùng hành động xác nhận `Đồng thuận`, `Loại trừ`, `Để xử lý sau` và `Đồng thuận tất cả`; màn hình ngoài Chat hiển thị cùng phiên theo format lane hiện có.
+  5. Nhân viên nhập yêu cầu sửa bằng Chat hoặc xác nhận biểu mẫu mới nhất; mỗi yêu cầu sửa tạo biểu mẫu mới và vô hiệu hóa biểu mẫu cũ.
   6. Hệ thống cập nhật trạng thái/tỷ lệ theo các quyết định đã xác nhận, giữ phiên cũ và đồng bộ màn hình.
 - **Alternative flow:** Không có evidence được chọn → hệ thống yêu cầu chọn evidence trước khi chạy.
 - **Exception flow:** AI lỗi thì giữ yếu tố và tỷ lệ trước đó, cho chạy lại.
 - **Postcondition:** Phiên yếu tố mới được lưu; tỷ lệ chỉ đổi theo yếu tố đã được người dùng xác nhận `Agreed`.
 - **Business rules:** BR-13; BR-14; BR-15; BR-16; BR-17; BR-18; BR-19; BR-20; BR-21; BR-77; BR-216; BR-217; BR-218; BR-219; BR-220; BR-224; BR-225; BR-239; BR-256; BR-257; BR-258; BR-259; BR-260; BR-261; BR-262; BR-272; BR-282.
-- **NFR:** Lập luận mỗi card phải truy về evidence/rule nguồn.
-- **Open issues:** Chưa chốt có cho phép chạy lại sau khi đã xác nhận tỷ lệ cuối hay không.
+- **NFR:** Lập luận mỗi biểu mẫu phải truy về evidence/rule nguồn.
+- **Open issues:** Không có.
 - **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
 
-- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-54 (nhánh yêu cầu chạy lại; thực hiện theo UC-42) trong [gói import UC AI Chat](docs/business-hub-import/02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
+- **AI Chat entry point:** Luồng Chat được mô tả riêng tại UC-54 (nhánh yêu cầu chạy lại; thực hiện theo UC-42) trong [gói import UC AI Chat](./02-use-cases-ai-chat.md); UC này giữ các điều kiện nghiệp vụ đích.
 
 ---
 
@@ -1117,7 +1113,7 @@
 
 ## UC-48 · Xem lịch sử AI Chat
 
-**Module:** Phân tích và chọn chart
+**Module:** Tương tác với AI Chat
 
 - **Mục tiêu:** Xem lại các trao đổi AI và context đã dùng trong vụ việc.
 - **Primary actor:** Nhân viên bảo hiểm.
@@ -1140,7 +1136,7 @@
 - **Business rules:** BR-172; BR-233; BR-234; BR-277. Hiển thị toàn bộ câu hỏi, câu trả lời, context và trạng thái card; thao tác mới phải dùng dữ liệu vụ việc hiện tại.
 - **NFR:** Phân biệt rõ câu hỏi người dùng, câu trả lời AI và dữ liệu nguồn.
 - **Open issues:** Lịch sử Chat được lưu không giới hạn; quyền xem giữa các đơn vị chưa chốt.
-- **Traceability:** TBD — cần hoàn tất liên kết Flow/IA/Prototype trong Business Hub
+- **Traceability:** IA `Tương tác với AI Chat / Xem lịch sử hội thoại AI Chat`; Flow `flow-ai-chat-actions`; màn `SCR-CASE-DETAIL`.
 
 ---
 
@@ -1149,7 +1145,6 @@
 
 ## Các mục đã loại khỏi phạm vi
 
-- `UC-15 · Xác nhận tỷ lệ chốt`: đã gộp vào UC-14.
 - `UC-26 · Hoàn tác thao tác vụ việc`: không có trong scope đã chốt.
 - `UC-27 · Xóa vụ việc`: đã loại khỏi danh sách.
 - `UC-30 · Tra cứu nguồn KNIA từ chart`: là chức năng con của UC-40.

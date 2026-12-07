@@ -31,6 +31,7 @@ Mở `start-business-hub.command` bằng double-click. Giữ cửa sổ Terminal
 - `screens/usecase/`: storyboard và form Use case.
 - `screens/prototype/`: workspace và business comments.
 - `screens/ia/`: IA editor.
+- Tài liệu nghiệp vụ bàn giao và bộ file upload được quản lý ngoài source code tại `Documents/AMS/business-hub-docs/`.
 
 
 SMT Ratio static workflow configuration lives in `smt-ratio-prototype/smt-ratio-config.js`; step logic remains in `smt-ratio-workflows.js`.
